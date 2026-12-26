@@ -1,18 +1,20 @@
 <script setup>
-import { projects } from '../data/portfolio'
+import { useI18n } from 'vue-i18n'
 import MockAssignments from './MockAssignments.vue'
 import MockChart from './MockChart.vue'
 import MockPhones from './MockPhones.vue'
 import TechDetails from './TechDetails.vue'
+
+const { t, tm } = useI18n()
 
 const mocks = { assignments: MockAssignments, phones: MockPhones, chart: MockChart }
 </script>
 
 <template>
   <section id="work" v-reveal>
-    <div class="sec-label"><span class="n">§</span> Selected projects</div>
+    <div class="sec-label"><span class="n">§</span> {{ t('ui.sections.projects') }}</div>
 
-    <article v-for="p in projects" :key="p.title" class="project" :class="p.mock === 'phones' ? 'with-phones' : 'with-window'">
+    <article v-for="p in tm('projects')" :key="p.title" class="project" :class="p.mock === 'phones' ? 'with-phones' : 'with-window'">
       <div class="intro">
         <p class="ctx">{{ p.ctx }}</p>
         <h2 class="display">{{ p.title }}</h2>
@@ -26,17 +28,17 @@ const mocks = { assignments: MockAssignments, phones: MockPhones, chart: MockCha
 
       <div class="body">
         <div>
-          <h3>My part</h3>
+          <h3>{{ t('ui.myPart') }}</h3>
           <p>{{ p.part }}</p>
         </div>
         <div>
-          <h3>What I built</h3>
+          <h3>{{ t('ui.built') }}</h3>
           <ul>
             <li v-for="b in p.built" :key="b">{{ b }}</li>
           </ul>
         </div>
         <p class="stack">{{ p.stack.join(' · ') }}</p>
-        <v-btn v-if="p.page" class="more" :href="p.page" color="primary" variant="outlined">Read the case study →</v-btn>
+        <v-btn v-if="p.page" class="more" :href="p.page" color="primary" variant="outlined">{{ t('ui.readCase') }}</v-btn>
         <TechDetails v-if="p.details" :items="p.details" />
       </div>
     </article>

@@ -1,12 +1,16 @@
 <script setup>
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 defineProps({ items: { type: Array, required: true } })
 </script>
 
 <template>
   <details class="tech">
-    <summary>Technical details</summary>
+    <summary>{{ t('ui.details') }}</summary>
 
-    <article v-for="(d, n) in items" :key="n" class="entry">
+    <article v-for="(d, n) in items" :key="n" class="entry" lang="en">
       <h3 v-if="d.title">{{ d.title }}</h3>
 
       <div class="rows">

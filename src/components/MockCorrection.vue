@@ -1,10 +1,12 @@
 <script setup>
-import { mockCorrection as m } from '../data/portfolio'
+import { useI18n } from 'vue-i18n'
 import MockWindow from './MockWindow.vue'
+
+const m = useI18n().tm('mockCorrection')
 </script>
 
 <template>
-  <MockWindow :alt="m.alt" :nav="m.nav" active="Corrections">
+  <MockWindow :alt="m.alt" :nav="m.nav" :active="m.active">
     <div class="head"><b>{{ m.title }}</b><span>{{ m.subtitle }}</span></div>
     <div class="cols">
       <div class="table">

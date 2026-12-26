@@ -1,12 +1,14 @@
 <script setup>
-import { openSource } from '../data/portfolio'
+import { useI18n } from 'vue-i18n'
+
+const { t, tm } = useI18n()
 </script>
 
 <template>
   <section id="oss" v-reveal>
-    <div class="sec-label"><span class="n">★</span> Open source</div>
+    <div class="sec-label"><span class="n">★</span> {{ t('ui.sections.openSource') }}</div>
 
-    <v-card v-for="o in openSource" :key="o.title" class="os-card mb-4" flat>
+    <v-card v-for="o in tm('openSource')" :key="o.title" class="os-card mb-4" flat>
       <v-card-item>
         <v-card-title class="os-title">{{ o.title }}</v-card-title>
         <v-card-subtitle class="os-sub">{{ o.tagline }}</v-card-subtitle>

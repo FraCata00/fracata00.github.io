@@ -1,10 +1,12 @@
 <script setup>
-import { mockPayment as m } from '../data/portfolio'
+import { useI18n } from 'vue-i18n'
 import MockWindow from './MockWindow.vue'
+
+const m = useI18n().tm('mockPayment')
 </script>
 
 <template>
-  <MockWindow :alt="m.alt" :nav="m.nav" active="Billing">
+  <MockWindow :alt="m.alt" :nav="m.nav" :active="m.active">
     <div class="head"><b>{{ m.title }}</b><span>{{ m.period }}</span></div>
     <div v-for="r in m.rows" :key="r.day" class="row" :class="{ out: !r.included }">
       <span class="box">{{ r.included ? '✓' : '' }}</span>

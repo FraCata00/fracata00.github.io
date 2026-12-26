@@ -1,7 +1,10 @@
 <script setup>
 import { mdiEmailOutline, mdiLinkedin } from '@mdi/js'
-import { profile, heroMeta } from '../data/portfolio'
+import { useI18n } from 'vue-i18n'
 import undrawDeveloper from '../assets/undraw_developer.svg'
+
+const { t, tm } = useI18n()
+const profile = tm('profile')
 </script>
 
 <template>
@@ -12,7 +15,7 @@ import undrawDeveloper from '../assets/undraw_developer.svg'
         <div class="avatar-blob">
           <img
             :src="undrawDeveloper"
-            alt="Developer illustration"
+            :alt="t('hero.image')"
             width="270"
             height="270"
             decoding="async"
@@ -21,17 +24,14 @@ import undrawDeveloper from '../assets/undraw_developer.svg'
       </div>
       <div class="hero-text">
         <div class="eyebrow">{{ profile.role }}&nbsp;· {{ profile.yoe }}&nbsp;· {{ profile.location }}</div>
-        <h1 class="display hero-title">
-          Francesco builds the software behind <em>data-heavy</em> services.
-        </h1>
-        <p class="lede">
-          I'm a full-stack developer in Turin, mostly with Python and Django. I work on products
-          people use every day, from the database to the web app to the phone in their hand.
-        </p>
+        <i18n-t keypath="hero.title" tag="h1" class="display hero-title" scope="global">
+          <template #em><em>{{ t('hero.em') }}</em></template>
+        </i18n-t>
+        <p class="lede">{{ t('hero.lede') }}</p>
 
         <div class="tw-flex tw-flex-wrap tw-gap-3 tw-mt-7">
           <v-btn class="email-btn" :href="`mailto:${profile.email}`" color="primary" variant="flat" :prepend-icon="mdiEmailOutline">
-            Email me
+            {{ t('hero.email') }}
           </v-btn>
           <v-btn :href="profile.linkedin" target="_blank" rel="noopener" color="primary" variant="outlined"
             :prepend-icon="mdiLinkedin">
@@ -40,7 +40,7 @@ import undrawDeveloper from '../assets/undraw_developer.svg'
         </div>
 
         <div class="meta">
-          <span v-for="m in heroMeta" :key="m.label">
+          <span v-for="m in tm('heroMeta')" :key="m.label">
             <b>{{ m.label }}</b> ·
             <a v-if="m.href" :href="m.href" target="_blank" rel="noopener">{{ m.value }}</a>
             <template v-else>{{ m.value }}</template>

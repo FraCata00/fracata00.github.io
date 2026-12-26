@@ -1,17 +1,19 @@
 <script setup>
-import { toolbox } from '../data/portfolio'
+import { useI18n } from 'vue-i18n'
+
+const { t, tm } = useI18n()
 </script>
 
 <template>
   <section id="toolbox" v-reveal>
-    <div class="sec-label"><span class="n">$</span> Toolbox</div>
+    <div class="sec-label"><span class="n">$</span> {{ t('ui.sections.toolbox') }}</div>
     <v-row>
-      <v-col v-for="g in toolbox" :key="g.h" cols="12" sm="6" md="3">
+      <v-col v-for="g in tm('toolbox')" :key="g.h" cols="12" sm="6" md="3">
         <h3 class="tw-font-mono tw-text-[12px] tw-tracking-[0.12em] tw-uppercase tw-text-accent tw-mb-1.5">
           {{ g.h }}
         </h3>
         <v-list density="compact" class="tool-list" bg-color="transparent">
-          <v-list-item v-for="t in g.items" :key="t" :title="t" />
+          <v-list-item v-for="tool in g.items" :key="tool" :title="tool" />
         </v-list>
       </v-col>
     </v-row>

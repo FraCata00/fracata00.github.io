@@ -1,0 +1,54 @@
+<script setup>
+import { mockCorrection as m } from '../data/portfolio'
+import MockWindow from './MockWindow.vue'
+</script>
+
+<template>
+  <MockWindow :alt="m.alt" :nav="m.nav" active="Corrections">
+    <div class="head"><b>{{ m.title }}</b><span>{{ m.subtitle }}</span></div>
+    <div class="cols">
+      <div class="table">
+        <div class="row labels"><span v-for="c in m.columns" :key="c">{{ c }}</span></div>
+        <div v-for="r in m.rows" :key="r.day" class="row">
+          <span class="day">{{ r.day }}</span>
+          <span>{{ r.original }}</span>
+          <span :class="{ changed: r.corrected !== r.original }">{{ r.corrected }}</span>
+        </div>
+      </div>
+      <div class="options">
+        <p>{{ m.question }}</p>
+        <span v-for="o in m.options" :key="o" class="option" :class="{ on: o === m.selected }"><i />{{ o }}</span>
+      </div>
+    </div>
+  </MockWindow>
+</template>
+
+<style scoped>
+.head { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; font-size: 18px; margin-bottom: 10px; }
+.head b { font-weight: 600; }
+.head span { color: var(--ink-soft); font-size: 14.5px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: 32px; padding-bottom: 10px; }
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule-soft);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.row > :first-child { text-align: left; }
+.labels { border-top: 0; padding-top: 4px; color: var(--ink-soft); font-size: 13px; }
+.day { font-weight: 600; }
+.changed { color: var(--accent2); font-weight: 600; }
+.options { display: flex; flex-direction: column; gap: 8px; }
+.options p { padding: 4px 0; color: var(--ink-soft); font-size: 13px; }
+.option { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--rule); border-radius: 8px; font-size: 14px; }
+.option i { flex: none; width: 13px; height: 13px; border: 1px solid var(--ink-soft); border-radius: 50%; }
+.option.on { border-color: var(--accent); }
+.option.on i { border: 4px solid var(--accent); }
+
+@media (max-width: 768px) {
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
+</style>

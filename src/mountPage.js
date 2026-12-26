@@ -5,8 +5,8 @@ import reveal from './directives/reveal'
 import './assets/fonts.css'
 import './assets/main.css'
 
-export function mountPage(page) {
-  createApp(page)
+export function mountPage(page, props) {
+  createApp(page, props)
     .use(vuetify)
     .directive('reveal', reveal)
     .mount('#app')

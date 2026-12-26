@@ -1,4 +1,5 @@
 import { mountPage } from './mountPage'
-import InterpretingPlatform from './InterpretingPlatform.vue'
+import CaseStudy from './CaseStudy.vue'
+import { interpretingPlatform } from './data/portfolio'
 
-mountPage(InterpretingPlatform)
+mountPage(CaseStudy, { study: interpretingPlatform })

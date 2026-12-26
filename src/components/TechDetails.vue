@@ -26,11 +26,6 @@ defineProps({ items: { type: Array, required: true } })
         <pre tabindex="0" v-html="d.code" />
         <figcaption>{{ d.caption }}</figcaption>
       </figure>
-
-      <div v-if="d.chips" class="tw-flex tw-flex-wrap tw-gap-2 tw-mt-5 max-[600px]:tw-gap-1.5">
-        <!-- eslint-disable-next-line vue/no-v-html -->
-        <span v-for="ch in d.chips" :key="ch" class="chip-x" v-html="ch" />
-      </div>
     </article>
   </details>
 </template>
@@ -103,28 +98,16 @@ figcaption {
   color: var(--ink-soft);
   margin-top: 8px;
 }
-.chip-x {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px;
-  color: var(--accent2);
-  background: var(--paper2);
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  padding: 5px 11px;
-}
-
 /* syntax-highlight tokens inside the v-html code block */
 pre :deep(.tk) { color: #d7826b; }
 pre :deep(.ts) { color: #9cc78d; }
 pre :deep(.tc) { color: #8a8276; font-style: italic; }
 pre :deep(.tf) { color: #e0b35a; }
 pre :deep(.tn) { color: #cbb3e0; }
-.chip-x :deep(b) { color: var(--ink); font-weight: 500; }
 
 @media (max-width: 600px) {
   .rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .k { padding-top: 10px; }
   pre { font-size: 12px; padding: 12px 14px; }
-  .chip-x { font-size: 11.5px; padding: 4px 9px; }
 }
 </style>

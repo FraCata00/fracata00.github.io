@@ -31,7 +31,8 @@ const m = useI18n().tm('mockAssignments')
 }
 .time { font-weight: 600; font-variant-numeric: tabular-nums; }
 .lang { display: flex; align-items: center; gap: 7px; color: var(--ink-soft); }
-.status { white-space: nowrap;
+.status {
+  white-space: nowrap;
   justify-self: end;
   font-size: 12.5px;
   padding: 3px 10px;

@@ -29,7 +29,7 @@ export default createVuetify({
         colors: {
           background: '#1c1a17',
           surface: '#242119',
-          primary: '#d4614a',
+          primary: '#d8674f',
           secondary: '#4da585',
           'on-background': '#e8e2d9',
           'on-surface': '#e8e2d9',

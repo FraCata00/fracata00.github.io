@@ -12,13 +12,10 @@ const { t, tm } = useI18n()
 
     <v-row class="mt-3">
       <v-col v-for="l in tm('contacts')" :key="l.label" cols="12" sm="6">
-        <a v-if="l.href" :href="l.href" target="_blank" rel="noopener" class="contact-link">
+        <a :href="l.href" :target="l.href.startsWith('http') ? '_blank' : undefined" rel="noopener" class="contact-link">
           <span><span class="lab">{{ l.kind }} ·</span> {{ l.label }}</span>
           <span class="arr" aria-hidden="true">↗</span>
         </a>
-        <span v-else class="contact-link placeholder">
-          <span class="lab">{{ l.kind }} ·</span> {{ l.label }}
-        </span>
       </v-col>
     </v-row>
 
@@ -77,16 +74,6 @@ a.contact-link:hover .arr {
     opacity: 1;
     transform: none;
   }
-}
-
-.contact-link.placeholder {
-  color: var(--ink-soft);
-}
-
-.contact-link.placeholder::before {
-  content: '✎ ';
-  color: var(--accent);
-  opacity: 0.6;
 }
 
 .colophon {

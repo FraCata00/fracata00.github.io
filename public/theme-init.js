@@ -1,13 +1,13 @@
 // Apply the saved theme before paint to avoid a flash of the wrong theme.
-// Loaded by index.html and 404.html; keep in sync with src/composables/useAppTheme.js.
+// Loaded by every HTML page; keep in sync with src/composables/useAppTheme.js.
 (function () {
+  var m = null;
   try {
-    var m = localStorage.getItem('theme');
-    if (['light', 'dark', 'system'].indexOf(m) === -1) m = 'system';
-    var dark = m === 'dark' ||
-      (m === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    m = localStorage.getItem('theme');
   } catch {
-    // Storage blocked: main.css falls back to the light theme.
+    // Storage blocked: follow the system theme.
   }
+  var dark = m === 'dark' ||
+    (m !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
 })();

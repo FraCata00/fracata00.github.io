@@ -24,7 +24,7 @@
   --ink-soft:  #9e968d;
   --rule:      #3a3630;
   --rule-soft: #2e2b26;
-  --accent:    #d4614a;
+  --accent:    #d8674f;
   --accent2:   #4da585;
   --code-bg:   #0f0e0c;
   --code-fg:   #ebe4d6;
@@ -94,7 +94,7 @@ html {
 
 .content { max-width: var(--frame); }
 
-/* The page column (App.vue) carries the rails as its own borders, closing
+/* The page column (PageShell.vue) carries the rails as its own borders, closing
    corner brackets at the bottom, and the section counter. */
 .page {
   position: relative;
@@ -232,6 +232,7 @@ code {
 
 .sec-label {
   font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
   font-size: 12.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;

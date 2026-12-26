@@ -20,7 +20,8 @@ export default {
           }
         })
       },
-      { threshold: 0.12 },
+      // Not a share of the element: a tall section on a short screen would never reach it.
+      { rootMargin: '0px 0px -60px 0px' },
     )
     io.observe(el)
     el._revealObserver = io

@@ -13,7 +13,7 @@ Read the code as it is today, not only the commit messages: every technology and
 
 ## 2. Draft
 
-Pick one problem with a real trade-off. Add it to `src/data/portfolio.js`, under the `details` of its project in `projects`.
+Pick one problem with a real trade-off. Add it to `src/data/en.js`, under the `details` of its project in `projects`, or of its case study if the project has its own `page`. The rest of the text also needs an Italian version in `src/data/it.js`; `details` stay in English.
 
 A technical entry has:
 

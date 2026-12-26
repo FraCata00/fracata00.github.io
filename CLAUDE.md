@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Francesco Cataldo's portfolio: a static site (Vue 3, Vuetify, Tailwind 3, Vite) in plain JavaScript, served by GitHub Pages. Pushing to `main` deploys it.
+Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind 3, Vite) in plain JavaScript, served by GitHub Pages. Pushing to `main` deploys it.
 
 ## Checks
 
@@ -9,9 +9,10 @@ Francesco Cataldo's portfolio: a static site (Vue 3, Vuetify, Tailwind 3, Vite) 
 ## Content
 
 - The repo and its history are public. Describe client work anonymously: the domain and the problem, with invented code and generic model names.
-- Site copy is in English and lives in `src/data/portfolio.js`. The hero title and lede are the exception: they are in `HeroSection.vue`.
-- The role and stack are repeated in the `<head>` of `index.html` (meta tags, JSON-LD) and in the social image (`scripts/og-preview.svg`, exported to `public/preview.png`). Change them together.
-- A long case study has its own page, a real HTML file without a router: `work/<slug>/index.html` (its own meta tags and the same CSP), an entry in `vite.config.js`, an entry script `src/<slug>.js` that passes its text from `portfolio.js` to `CaseStudy.vue`, a URL in `public/sitemap.xml` and a social image. In `projects`, `page` links to it and replaces `details`.
+- The site is in English (`/`) and Italian (`/it/`). All the copy lives in `src/data/en.js` and `src/data/it.js`, which have the same keys: change them together (`npm run lint` fails if a key is missing). `src/i18n.js` sets the vue-i18n locale from the `lang` of the page. Use `t()` for single strings and `tm()` for lists and objects; `t()` treats `{`, `}`, `@` and `|` as syntax, `tm()` returns them as they are.
+- The technical `details` stay in English on the Italian pages too.
+- The role and stack are repeated in the `<head>` of `index.html` and `it/index.html` (meta tags, JSON-LD) and in the social images (`scripts/og-preview*.svg`, exported to `public/preview*.png`). Change them together.
+- A long case study has its own page, a real HTML file per language without a router: `work/<slug>/index.html` and `it/work/<slug>/index.html` (their own meta tags, `hreflang` links and the same CSP), their entries in `vite.config.js`, an entry script `src/<slug>.js` that passes the key of its text to `CaseStudy.vue`, both URLs in `public/sitemap.xml` and a social image per language. In `projects`, `page` links to it and replaces `details`.
 - `projects` is written for any reader, HR included. Technical text goes in `details`, closed by default. The screens (`Mock*.vue`) are recreated with invented data.
 - To add or rewrite a case study, use the `case-study` skill.
 
@@ -25,8 +26,8 @@ Francesco Cataldo's portfolio: a static site (Vue 3, Vuetify, Tailwind 3, Vite) 
 
 ## Security
 
-- The CSP in every HTML page (`index.html`, `work/*/index.html`, `public/404.html`) allows only the site's own files. Put scripts in a file, install fonts from Fontsource, and serve images from the repo.
-- `v-html` in `TechDetails.vue` is safe because its content is written by hand in `portfolio.js`. Keep it for that content only.
+- The CSP in every HTML page (`index.html`, `work/*/index.html`, the same under `it/`, `public/404.html`) allows only the site's own files. Put scripts in a file, install fonts from Fontsource, and serve images from the repo.
+- `v-html` in `TechDetails.vue` is safe because its content is written by hand in `src/data/`. Keep it for that content only.
 - GitHub Actions are pinned to a commit SHA, with the version in a comment.
 - Files in `public/` are published as they are. Check PDFs and images for personal data and metadata first.
 

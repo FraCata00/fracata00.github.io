@@ -27,6 +27,7 @@ Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind
 ## Styling
 
 - Colours are the CSS variables at the top of `src/assets/main.css`. Tailwind maps to them. Update the copies too: `src/plugins/vuetify.js` (light), the Vuetify block in `main.css` (dark) and `public/404.html`.
+- Fonts are `var(--serif)` and `var(--sans)`, defined in `src/assets/fonts.css` with fallbacks scaled to the same width. If a font changes, measure its fallbacks again.
 - Tailwind classes take the `tw-` prefix, because unprefixed utilities belong to Vuetify.
 - Dark mode is `data-theme` on `<html>`, for Vuetify too: its theme never changes. The variables switch by themselves, so `dark:` variants are rarely needed.
 - `.page > *` draws the divider and the section number. A new section only has to be a direct child of `PageShell` in `App.vue`, plus a link in `AppBar.vue`.

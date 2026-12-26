@@ -202,7 +202,7 @@ onUnmounted(() => {
 }
 
 .brand {
-  font-family: 'Fraunces Variable', serif;
+  font-family: var(--serif);
   font-weight: 500;
   font-size: 21px;
   letter-spacing: -0.01em;
@@ -269,7 +269,7 @@ onUnmounted(() => {
   background: var(--paper) !important;
   color: var(--ink);
 }
-.options, .options :deep(*) { font-family: 'IBM Plex Sans', system-ui, sans-serif !important; }
+.options, .options :deep(*) { font-family: var(--sans) !important; }
 .options :deep(.v-list-item__spacer) { width: 12px; }
 .options :deep(.v-list-item) { min-height: 44px; color: var(--ink); text-decoration: none; }
 .options :deep(.v-list-item-title) { font-size: 15px; text-transform: capitalize; }

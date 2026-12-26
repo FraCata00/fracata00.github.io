@@ -44,7 +44,7 @@ const { t, tm } = useI18n()
 
 .os-title :deep(*),
 .os-title {
-  font-family: 'Fraunces Variable', serif !important;
+  font-family: var(--serif) !important;
   font-weight: 600;
   font-size: 23px !important;
   line-height: 1.6;

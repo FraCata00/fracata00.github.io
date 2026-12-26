@@ -30,8 +30,8 @@ export default {
         'code-fg': 'var(--code-fg)',
       },
       fontFamily: {
-        serif: ['"Fraunces Variable"', 'Georgia', 'serif'],
-        sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+        serif: 'var(--serif)',
+        sans: 'var(--sans)',
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       // Staggered entrance for the fullscreen mobile menu links.

@@ -70,19 +70,28 @@ const open = ref(false)
 function onKey(e) {
   if (e.key === 'Escape') open.value = false
 }
+// Above this width the menu button is hidden, so an open menu could not be closed.
+const wide = window.matchMedia('(min-width: 861px)')
+function onWide() {
+  if (wide.matches) open.value = false
+}
+wide.addEventListener('change', onWide)
+
+function setBackground(isOpen) {
+  // lock scroll and keep the keyboard out of the page while the overlay is up
+  document.documentElement.style.overflow = isOpen ? 'hidden' : ''
+  const main = document.getElementById('main')
+  if (main) main.inert = isOpen
+}
 watch(open, (isOpen) => {
-  if (typeof document !== 'undefined') {
-    // lock background scroll while the overlay is up
-    document.documentElement.style.overflow = isOpen ? 'hidden' : ''
-  }
-  if (typeof window !== 'undefined') {
-    if (isOpen) window.addEventListener('keydown', onKey)
-    else window.removeEventListener('keydown', onKey)
-  }
+  setBackground(isOpen)
+  if (isOpen) window.addEventListener('keydown', onKey)
+  else window.removeEventListener('keydown', onKey)
 })
 onUnmounted(() => {
-  if (typeof window !== 'undefined') window.removeEventListener('keydown', onKey)
-  if (typeof document !== 'undefined') document.documentElement.style.overflow = ''
+  window.removeEventListener('keydown', onKey)
+  wide.removeEventListener('change', onWide)
+  setBackground(false)
   if (observer) observer.disconnect()
 })
 </script>
@@ -139,7 +148,6 @@ onUnmounted(() => {
       <div
         v-if="open"
         role="dialog"
-        aria-modal="true"
         :aria-label="t('ui.menu.label')"
         class="tw-fixed tw-inset-0 tw-z-[2400] tw-flex tw-flex-col tw-overflow-y-auto tw-bg-paper tw-px-4 tw-pt-[62px] tw-pb-[calc(26px+env(safe-area-inset-bottom))]"
       >

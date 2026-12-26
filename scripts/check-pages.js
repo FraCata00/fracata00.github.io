@@ -5,6 +5,7 @@
 //   npm run check                 every page
 //   npm run check -- it/work      only the paths that contain this text
 import { globSync, mkdirSync, rmSync } from 'node:fs'
+import { availableParallelism } from 'node:os'
 import process from 'node:process'
 import axe from 'axe-core'
 import { launch } from 'puppeteer-core'
@@ -47,7 +48,9 @@ function outsideColumn() {
 async function check(path, theme, [width, height]) {
   const name = `${path.replaceAll('/', '_') || 'home_'}${theme}-${width}`
   const report = text => problems.push(`${name}: ${text}`)
-  const page = await browser.newPage()
+  // Its own context, so that it is a window and not a tab in the background.
+  const context = await browser.createBrowserContext()
+  const page = await context.newPage()
   page.on('console', m => report(`console: ${m.text()}`))
   page.on('pageerror', e => report(`error: ${e.message}`))
 
@@ -71,7 +74,7 @@ async function check(path, theme, [width, height]) {
   // A text that axe cannot measure is a problem too, except for symbols like the ticks.
   const unknown = incomplete.filter(r => r.id === 'color-contrast').flatMap(r => r.nodes).filter(n => n.any[0].data.messageKey !== 'nonBmp')
   if (unknown.length) report(`contrast not measured: ${unknown.map(n => n.target).join(', ')}`)
-  await page.close()
+  await context.close()
 }
 
 rmSync(SHOTS, { recursive: true, force: true })
@@ -80,9 +83,10 @@ const problems = []
 const server = await preview({ logLevel: 'warn' })
 const browser = await launch({ executablePath: findBrowser() })
 try {
-  // The pages in parallel, the views of each one in turn.
-  await Promise.all(paths.map(async (path) => {
-    for (const size of SIZES) for (const theme of ['light', 'dark']) await check(path, theme, size)
+  const views = paths.flatMap(path => SIZES.flatMap(size => ['light', 'dark'].map(theme => [path, theme, size])))
+  // A few at a time: the computers of GitHub are small.
+  await Promise.all(Array.from({ length: Math.min(4, availableParallelism()) }, async () => {
+    while (views.length) await check(...views.shift())
   }))
 } finally {
   await browser.close()

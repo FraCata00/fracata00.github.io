@@ -45,6 +45,7 @@ jobs:
         id: check
         # Uses the Chrome already installed on the runner.
         run: npm run check
+        timeout-minutes: 5
 
       - name: Upload the screenshots
         if: failure() && steps.check.outcome == 'failure'

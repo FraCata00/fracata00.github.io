@@ -9,21 +9,15 @@ description: Add or rewrite a case study in the portfolio, starting from work do
 
 Read the source repository's history and code for the topic. Check authorship with `git shortlog -sn --no-merges HEAD -- <paths>` and `git log --author=Francesco`.
 
-Done when every claim you plan to make points to a commit or file by Francesco. Credit the rest to the team, or leave it out.
+Read the code as it is today, not only the commit messages: every technology and technique you name must be there. Done when every claim you plan to make points to a commit or file by Francesco. Credit the rest to the team, or leave it out.
 
 ## 2. Draft
 
-Pick one problem with a real trade-off. Add it to `src/data/portfolio.js`: under the `details` of its project in `projects`, or as an entry in `moreWork`.
-
-A `moreWork` entry has:
-
-- `title` and `summary`: what changed and for whom, in words an HR reader understands.
-- `ctx`: domain · main technologies.
-- `details`: a list with one technical entry.
+Pick one problem with a real trade-off. Add it to `src/data/portfolio.js`, under the `details` of its project in `projects`.
 
 A technical entry has:
 
-- `title`: only under a project.
+- `title`: what changed, in one line.
 - `rows`: two to four `{ k, v }`, from Problem, Constraints, Approach, Outcome. `v` is HTML; use only `<code>`.
 - Optional `chips`, or `code` with `caption`. Code uses the spans `tk` keyword, `ts` string, `tc` comment, `tf` function, `tn` constant, and escapes `<`, `>` and `&`.
 

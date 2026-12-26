@@ -24,7 +24,7 @@ Personal engineering portfolio built as a static single-page site with
 ```
 src/
 ├── assets/main.css        # Tailwind layers + theme tokens + shared classes
-├── components/            # AppBar, HeroSection, ProjectsSection, MoreWork,
+├── components/            # AppBar, HeroSection, ProjectsSection,
 │                          # TechDetails, Mock*, ToolboxSection, OpenSource,
 │                          # ContactFooter
 ├── data/portfolio.js      # all page content (edit copy here, not in components)
@@ -49,7 +49,7 @@ npm run lint       # eslint
 ## Editing content
 
 All copy lives in [`src/data/portfolio.js`](src/data/portfolio.js): projects,
-other work, toolbox, open-source cards and contacts. Components only render
+toolbox, open-source cards and contacts. Components only render
 that data, so updating the site is a content edit, not a code change.
 
 

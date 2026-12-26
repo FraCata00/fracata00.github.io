@@ -18,6 +18,12 @@ const { t, tm } = useI18n()
 const study = tm(props.name)
 
 const home = '../../'
+
+// The case study after this one, in the order of the home page. The last leads to the first.
+const pages = tm('projects').filter(p => p.page)
+const slug = props.name.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`)
+const next = pages[(pages.findIndex(p => p.page.endsWith(`/${slug}/`)) + 1) % pages.length]
+
 const mocks = {
   assignments: MockAssignments,
   payment: MockPayment,
@@ -75,6 +81,14 @@ const mocks = {
       <TechDetails :items="study.details" />
     </section>
 
+    <nav v-reveal class="next" :aria-label="t('ui.nextProject')">
+      <a :href="home + next.page.slice(2)">
+        <span class="next-label">{{ t('ui.nextProject') }}</span>
+        <span class="display next-title">{{ next.title }} <span class="arrow" aria-hidden="true">→</span></span>
+        <span class="next-ctx">{{ next.ctx }}</span>
+      </a>
+    </nav>
+
     <ContactFooter />
   </PageShell>
 </template>
@@ -105,6 +119,16 @@ ul { list-style: none; padding: 0; margin: 0; max-width: 66ch; }
 li { position: relative; padding: 0 0 8px 20px; }
 li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
 .stack { margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: var(--ink-soft); }
+
+.next { padding: clamp(40px, 8vw, 62px) 0; }
+.next a { display: grid; gap: 10px; color: var(--ink); }
+.next a:hover { text-decoration: none; }
+.next a:hover .next-title { color: var(--accent); }
+.next-label, .next-ctx { font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+.next-label { color: var(--accent); }
+.next-ctx { color: var(--ink-soft); }
+.next-title { font-size: clamp(26px, 4.5vw, 40px); line-height: 1.15; text-wrap: balance; }
+.arrow { color: var(--accent); }
 
 @media (max-width: 600px) {
   .top { padding-bottom: 36px; }

@@ -7,8 +7,15 @@ const media =
     ? window.matchMedia('(prefers-color-scheme: dark)')
     : null
 
-const saved =
-  typeof localStorage !== 'undefined' ? localStorage.getItem(STORAGE_KEY) : null
+// Browsers that block storage throw on any access to it.
+function readSaved() {
+  try {
+    return localStorage.getItem(STORAGE_KEY)
+  } catch {
+    return null
+  }
+}
+const saved = readSaved()
 
 // system | light | dark
 const mode = ref(['light', 'dark', 'system'].includes(saved) ? saved : 'system')
@@ -32,7 +39,11 @@ media?.addEventListener('change', () => {
 
 function setMode(next) {
   mode.value = next
-  if (typeof localStorage !== 'undefined') localStorage.setItem(STORAGE_KEY, next)
+  try {
+    localStorage.setItem(STORAGE_KEY, next)
+  } catch {
+    // Storage blocked: the choice lasts until the page is closed.
+  }
   render()
 }
 

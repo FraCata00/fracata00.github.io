@@ -14,7 +14,7 @@ const vuetifyTheme = useTheme()
 const { isDark } = useAppTheme()
 
 watch(isDark, dark => {
-  vuetifyTheme.global.name.value = dark ? 'editorial-dark' : 'editorial'
+  vuetifyTheme.change(dark ? 'editorial-dark' : 'editorial')
 }, { immediate: true })
 </script>
 

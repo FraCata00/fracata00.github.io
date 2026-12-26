@@ -9,15 +9,18 @@ import MockCorrection from './components/MockCorrection.vue'
 import MockPayment from './components/MockPayment.vue'
 import MockPhones from './components/MockPhones.vue'
 import MockRecording from './components/MockRecording.vue'
+import RealShot from './components/RealShot.vue'
 import TechDetails from './components/TechDetails.vue'
 import ContactFooter from './components/ContactFooter.vue'
 import { keepDots } from './keepDots'
+import { shots } from './shots'
 
 // `name` is the key of a case study in data/.
 const props = defineProps({ name: { type: String, required: true } })
 
 const { t, tm } = useI18n()
 const study = tm(props.name)
+const real = shots[study.mock]
 
 const home = '../../'
 
@@ -44,8 +47,13 @@ const mocks = {
       <p class="ctx">{{ keepDots(study.ctx) }}</p>
       <p class="lede">{{ study.summary }}</p>
       <div class="shot">
-        <div class="field"><div><component :is="mocks[study.mock]" /></div></div>
-        <p class="note">{{ study.note }}</p>
+        <div class="field">
+          <div>
+            <RealShot v-if="real" :shot="real.main" :alt="t(`realScreens.${study.mock}.main`)" />
+            <component :is="mocks[study.mock]" v-else />
+          </div>
+        </div>
+        <p class="note">{{ real ? t('realScreens.note') : study.note }}</p>
       </div>
     </header>
 
@@ -53,6 +61,10 @@ const mocks = {
       <h2 class="display">{{ t('ui.sections.how') }}</h2>
       <FlowDiagram :steps="study.flow.steps" :results="study.flow.results" />
       <p class="after">{{ study.flow.text }}</p>
+      <div v-if="real" class="shot">
+        <div class="field"><div><RealShot :shot="real.second" :alt="t(`realScreens.${study.mock}.second`)" /></div></div>
+        <p class="note">{{ t('realScreens.note') }}</p>
+      </div>
     </section>
 
     <section>

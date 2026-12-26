@@ -1,7 +1,9 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
+import { shots } from '../shots'
 
 const { t, tm } = useI18n()
+const hasShots = Object.keys(shots).length > 0
 </script>
 
 <template>
@@ -22,6 +24,7 @@ const { t, tm } = useI18n()
     <div class="colophon">
       <span v-for="c in tm('ui.colophon')" :key="c">{{ c }}</span>
     </div>
+    <p v-if="hasShots" class="rights">{{ t('realScreens.rights') }}</p>
   </footer>
 </template>
 
@@ -35,6 +38,8 @@ const { t, tm } = useI18n()
 .contact-link:hover { border-color: currentColor; text-decoration: none; }
 .lab { min-width: 76px; }
 .colophon { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; margin-top: 48px; font-size: 0.875rem; }
+
+.rights { margin-top: 10px; font-size: 0.875rem; }
 
 /* Room for the back-to-top button. */
 @media (max-width: 1100px) {

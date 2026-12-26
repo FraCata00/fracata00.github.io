@@ -449,6 +449,23 @@ export const mockRecording = {
   ],
 };
 
+export const realScreens = {
+  note: "Schermata vera; codice e dati sono inventati. © Spinforward",
+  rights: "Le schermate dei prodotti sono di Spinforward o dei suoi clienti. La licenza MIT di questo sito non le comprende.",
+  assignments: {
+    main: "Gli incontri di oggi: orario, ente, lingua e stato",
+    second: "La lista degli incontri, con cliente, lingua e interprete",
+  },
+  phones: {
+    main: "La home dell'app e una chiamata in arrivo per la lingua araba",
+    second: "Lo storico delle chiamate e una chiamata in corso",
+  },
+  chart: {
+    main: "L'inclinazione di una pila nel tempo, con un picco l'8 dicembre",
+    second: "La tabella con le letture di ogni sensore",
+  },
+};
+
 export const toolbox = [
   { h: "Backend", items: en.toolbox[0].items },
   { h: "Dati", items: ["PostgreSQL", "Indici parziali", "EXPLAIN", "json_agg / orjson", "NumPy", "faster-whisper / Ollama"] },

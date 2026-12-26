@@ -79,7 +79,7 @@ const mocks = {
       <ul class="marks">
         <li v-for="a in study.also" :key="a">{{ a }}</li>
       </ul>
-      <p class="stack">{{ study.stack.join(' · ') }}</p>
+      <p class="stack">{{ keepDots(study.stack.join(' · ')) }}</p>
       <TechDetails :items="study.details" />
     </section>
 

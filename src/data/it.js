@@ -74,7 +74,7 @@ export const projects = [
     title: "Il telefono squilla, un interprete risponde",
     ctx: "App di interpretariato telefonico · iOS e Android",
     summary:
-      "Gli interpreti rispondono alle chiamate ovunque si trovino. L'app indica quale lingua serve, collega la chiamata e conserva lo storico.",
+      "Gli interpreti ricevono le chiamate ovunque si trovino. L'app dice quale lingua serve, collega la chiamata e ne conserva lo storico.",
     part: "Ci lavoro con un team mobile. Mi concentro sull'interfaccia e sui suoi test. I colleghi hanno realizzato gran parte del sistema che gestisce le chiamate e ne hanno esteso i test.",
     built: [
       "Una sola schermata chiara per tutta la chiamata, dallo squillo alla chiusura.",
@@ -160,14 +160,14 @@ export const interpretingPlatform = {
       title: "Dieci date, un solo sì",
       problem:
         "Un cliente può chiedere lo stesso interprete per più date. Se l'interprete ne accettasse solo alcune, la richiesta perderebbe senso.",
-      so: "quando un interprete accetta, il sistema blocca tutte le date ancora aperte, le controlla una per una e le assegna tutte o nessuna. Se due interpreti premono “accetta” insieme, non possono ottenere entrambi la prenotazione.",
+      so: "quando un interprete accetta, il sistema blocca tutte le date ancora aperte, le controlla una per una e le assegna tutte o nessuna. Se due interpreti premono «accetta» insieme, non possono ottenere entrambi la prenotazione.",
       trade: {
         label: "Cosa ho evitato:",
-        text: "un modello “pacchetto” separato. Le date sono incontri normali con un identificativo in comune, quindi fatturazione e documenti non sono dovuti cambiare.",
+        text: "un modello «pacchetto» separato. Le date sono incontri normali con un identificativo in comune, quindi fatturazione e documenti non sono dovuti cambiare.",
       },
     },
     {
-      title: "Una sola regola per “approvato”",
+      title: "Una sola regola per «approvato»",
       problem:
         "Una telefonata si può pagare subito, un incontro va prima approvato, e per le scuole si approva una sessione alla volta.",
       so: "la regola sta in un punto solo, e la usano elenchi, filtri, anteprime e pagamenti.",
@@ -257,7 +257,7 @@ export const interpreterApp = {
     results: ["Storico"],
     text: "La richiesta squilla su più telefoni. La prende il primo interprete che accetta.",
   },
-  part: "Lavoro in un team mobile. Mi occupo soprattutto dell'interfaccia, dei suoi test e della guida. Ho scritto i primi test con chiamate vere. I colleghi hanno realizzato gran parte del motore delle chiamate e portato i test anche sull'app chiusa e sul telefono bloccato.",
+  part: "Lavoro in un team mobile. Mi occupo soprattutto dell'interfaccia, dei suoi test e della guida. Ho scritto i primi test con chiamate vere. I colleghi hanno realizzato gran parte del sistema che gestisce le chiamate e portato i test anche sull'app chiusa e sul telefono bloccato.",
   decisions: [
     {
       title: "Una chiamata, due server",
@@ -333,7 +333,7 @@ export const callRecordings = {
     {
       title: "Trascrivere ogni messaggio una volta sola",
       problem: "La trascrizione è la parte lenta, e un centralino può ripetere la stessa frase migliaia di volte.",
-      so: "si trascrive una sola copia di ogni messaggio, più tutti i suoni unici. In una registrazione di 24 ore un messaggio può tornare migliaia di volte: lo si trascrive una volta.",
+      so: "si trascrive una sola copia di ogni messaggio, più tutti i suoni unici. Anche in una registrazione di 24 ore, ogni messaggio si trascrive una volta.",
       trade: {
         label: "Lo svantaggio:",
         text: "una chiamata senza ripetizioni non ci guadagna nulla.",

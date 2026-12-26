@@ -3,46 +3,87 @@
 @tailwind utilities;
 
 :root {
-  --paper:     #f6f3ec;
-  --paper2:    #efeae0;
-  --ink:       #23201b;
-  --ink-soft:  #5c564b;
-  --rule:      #d8d1c2;
-  --rule-soft: #e4ddce;
-  --accent:    #9a3b1f;
-  --accent2:   #1f5c4a;
-  --code-bg:   #2b2622;
-  --code-fg:   #ebe4d6;
-  --dot:       rgba(35, 32, 27, 0.13);
+  /* gruvbox, light */
+  --paper:     #f9f5d7;
+  --paper2:    #f2e5bc;
+  --ink:       #3c3836;
+  --ink-soft:  #665c54;
+  --rule:      #d5c4a1;
+  --rule-soft: #ebdbb2;
+  --accent:    #af3a03;
+  --accent2:   #076678;
+  /* the redrawn screens */
+  --screen:       #f9f5d7;
+  --range:        #f2e5bc;
+  --phone:        #3c3836;
+  --phone-ground: #f2e5bc;
+  --red:    #9d0006;
+  --orange: #af3a03;
+  --aqua:   #427b58;
+  --blue:   #076678;
+  --purple: #8f3f71;
+  /* code, dark in both themes */
+  --code-bg: #1d2021;
+  --code-fg: #ebdbb2;
+  --handle:  #fe8019;
+  /* the footer */
+  --foot:     #af3a03;
+  --foot-ink: #fbf1c7;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --paper:     #1c1a17;
-  --paper2:    #242119;
-  --ink:       #e8e2d9;
-  --ink-soft:  #9e968d;
-  --rule:      #3a3630;
-  --rule-soft: #2e2b26;
-  --accent:    #d8674f;
-  --accent2:   #4da585;
-  --code-bg:   #0f0e0c;
-  --code-fg:   #ebe4d6;
-  --dot:       rgba(232, 226, 217, 0.1);
+  /* gruvbox, dark */
+  --paper:     #282828;
+  --paper2:    #32302f;
+  --ink:       #ebdbb2;
+  --ink-soft:  #bdae93;
+  --rule:      #504945;
+  --rule-soft: #3c3836;
+  --accent:    #fe8019;
+  --accent2:   #83a598;
+  --screen:       #1d2021;
+  --range:        #32302f;
+  --phone:        #665c54;
+  --phone-ground: #32302f;
+  --red:    #fb4934;
+  --orange: #fe8019;
+  --aqua:   #8ec07c;
+  --blue:   #83a598;
+  --purple: #d3869b;
+  --foot:     #1d2021;
+  --foot-ink: #ebdbb2;
   color-scheme: dark;
 }
+
+/* Each project has its colour, on the home page and on its own page: the field
+   behind the screen, the divider, and a shade of it that can be read as text.
+   The fields are gruvbox colours mixed with its greys, darker in the dark theme. */
+.hue-assignments { --field: #2b5660; --handle: #83a598; --accent2: #076678; }
+.hue-phones      { --field: #43654d; --handle: #8ec07c; --accent2: #356647; }
+.hue-chart       { --field: #98620f; --handle: #fabd2f; --accent2: #7c4f0a; }
+.hue-recording   { --field: #723e5c; --handle: #d3869b; --accent2: #8f3f71; }
+[data-theme="dark"] :is(.hue-assignments, .hue-phones, .hue-chart, .hue-recording) { --accent2: var(--handle); }
+[data-theme="dark"] .hue-assignments { --field: #1e3f46; }
+[data-theme="dark"] .hue-phones      { --field: #2e4639; }
+[data-theme="dark"] .hue-chart       { --field: #5d4726; }
+[data-theme="dark"] .hue-recording   { --field: #4f2e42; }
+
+/* A number, so that CodeReveal.vue can animate its divider. */
+@property --x { syntax: '<number>'; inherits: true; initial-value: 0; }
 
 /* The same dark colours for Vuetify, which needs them as r,g,b, and the values
    of its own dark theme that the components of this site use. */
 [data-theme="dark"],
 [data-theme="dark"] .v-theme--editorial {
   color-scheme: dark;
-  --v-theme-background: 28,26,23;
-  --v-theme-surface: 36,33,25;
-  --v-theme-primary: 216,103,79;
-  --v-theme-secondary: 77,165,133;
-  --v-theme-on-background: 232,226,217;
-  --v-theme-on-surface: 232,226,217;
+  --v-theme-background: 40,40,40;
+  --v-theme-surface: 50,48,47;
+  --v-theme-primary: 254,128,25;
+  --v-theme-on-primary: 29,32,33;
+  --v-theme-secondary: 131,165,152;
+  --v-theme-on-background: 235,219,178;
+  --v-theme-on-surface: 235,219,178;
   --v-border-color: 255,255,255;
   --v-high-emphasis-opacity: 1;
   --v-medium-emphasis-opacity: 0.7;
@@ -53,7 +94,7 @@
 
 html { scroll-behavior: smooth; overflow-x: clip; scroll-padding-top: 78px; }
 body { overflow-x: clip; }
-::selection { background: var(--accent); color: var(--paper); }
+::selection { background: #d79921; color: #1d2021; }
 
 /* Editorial scrollbar, theme-aware via the design tokens */
 html {
@@ -76,124 +117,83 @@ html {
   background: var(--paper) !important;
   color: var(--ink);
   line-height: 1.65;
-  font-size: 17px;
+  font-size: 1.0625rem;
   overflow-x: clip;
 }
 
-/* Vuetify 4 dropped the uppercase button labels; keep them. */
-.v-btn { text-transform: uppercase; letter-spacing: 0.0893em; }
+.v-btn { letter-spacing: 0; }
+/* The link colour below would hide the label of a filled button. */
+.v-btn.bg-primary { color: rgb(var(--v-theme-on-primary)) !important; }
 
-/* Blueprint frame. Geometry tokens: the page column width and the dot step.
-   The dots land on the rails because half the frame is a whole number of
-   steps (440 = 20 × 22). The 960px breakpoints below are --frame plus margin. */
+/* The page column: its width, and the space between its rails and the text. */
 :root {
-  --frame: 880px;
-  --dot-step: 22px;
-  --dot-fade: linear-gradient(#000 0, #000 700px, rgba(0, 0, 0, 0.4) 1400px);
-  --mark: linear-gradient(var(--ink-soft), var(--ink-soft));
-}
-
-/* n8n-style dot canvas: full strength at the top, softer below so long text
-   stays calm. Centred so a dot sits on the page centre and therefore on both
-   rails. Drawn behind the page and reused by the mobile menu overlay. */
-.v-main::before,
-.dot-canvas {
-  background: radial-gradient(var(--dot) 1.2px, transparent 1.6px) 50% 0 / var(--dot-step) var(--dot-step) repeat;
-  -webkit-mask-image: var(--dot-fade);
-  mask-image: var(--dot-fade);
-  pointer-events: none;
+  --frame: min(1120px, 100vw - 2 * max(4vw, 16px));
+  --pad: clamp(16px, 3vw, 36px);
 }
 .v-main { position: relative; z-index: 1; }
-.v-main::before {
+.content { max-width: var(--frame); padding-inline: var(--pad); }
+.page { padding-block: 0; }
+
+/* Every block draws the two rails of the column and can fill the window with a
+   colour (--band). After the first, it also gets a line across the window, with
+   "+" marks where it meets the rails. */
+.page > *,
+.project + .project { position: relative; }
+.page > *::before,
+.project + .project::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: 0 auto 0 50%;
   z-index: -1;
-}
-
-.content { max-width: var(--frame); }
-
-/* The page column (PageShell.vue) carries the rails as its own borders, closing
-   corner brackets at the bottom, and the section counter. */
-.page {
-  position: relative;
-  border-inline: 1px solid var(--rule);
-  counter-reset: sec;
-}
-.page::before {
-  content: '';
-  position: absolute;
-  inset: 10px;
-  background:
-    var(--mark) left bottom / 14px 1px no-repeat,
-    var(--mark) left bottom / 1px 14px no-repeat,
-    var(--mark) right bottom / 14px 1px no-repeat,
-    var(--mark) right bottom / 1px 14px no-repeat;
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-/* Every page block after the first gets a full-bleed divider on its top edge,
-   "+" marks where it crosses the rails, and a numbered tag: ┤ 01 ├.
-   A tile centred with `calc(50% ± frame/2)` lands on a rail at any width. */
-.page > * { position: relative; }
-.page > * + * { counter-increment: sec; }
-.page > * + *::before {
-  --divider-line: linear-gradient(90deg, transparent, var(--rule) 22%, var(--rule) 78%, transparent) center / 100% 1px no-repeat;
-  content: '';
-  position: absolute;
-  top: -5px;
-  left: 50%;
   width: 100vw;
-  height: 11px;
   transform: translateX(-50%);
+  pointer-events: none;
+}
+.page > *::before {
   background:
-    var(--mark) calc(50% - var(--frame) / 2) center / 11px 1px no-repeat,
-    var(--mark) calc(50% - var(--frame) / 2) center / 1px 11px no-repeat,
-    var(--mark) calc(50% + var(--frame) / 2) center / 11px 1px no-repeat,
-    var(--mark) calc(50% + var(--frame) / 2) center / 1px 11px no-repeat,
-    var(--divider-line);
-  pointer-events: none;
+    linear-gradient(var(--rule), var(--rule)) calc((100vw - var(--frame)) / 2) 0 / 1px 100% no-repeat,
+    linear-gradient(var(--rule), var(--rule)) calc((100vw + var(--frame)) / 2 - 1px) 0 / 1px 100% no-repeat,
+    var(--band, none);
 }
-.page > * + *::after {
-  content: '┤ ' counter(sec, decimal-leading-zero) ' ├';
+.page > * + *::before,
+.project + .project::before { border-top: 1px solid var(--rule); }
+.page > * + *::after,
+.project + .project::after {
+  content: '';
   position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  padding: 0 6px;
-  background: var(--paper);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  white-space: nowrap;
-  color: var(--ink-soft);
+  top: -7px;
+  left: calc(-7px - var(--pad));
+  right: calc(-7px - var(--pad));
+  height: 15px;
+  background:
+    linear-gradient(var(--ink-soft), var(--ink-soft)) left center / 15px 1px no-repeat,
+    linear-gradient(var(--ink-soft), var(--ink-soft)) 7px center / 1px 15px no-repeat,
+    linear-gradient(var(--ink-soft), var(--ink-soft)) right center / 15px 1px no-repeat,
+    linear-gradient(var(--ink-soft), var(--ink-soft)) right 7px center / 1px 15px no-repeat;
   pointer-events: none;
 }
+.band { --band: var(--paper2); --rule: color-mix(in srgb, var(--ink-soft) 40%, transparent); }
 
-/* Below the frame width the rails would hug the viewport edge: drop them, the
-   brackets and the "+" marks; keep dividers and tags, and let the dots fade
-   out after the hero so they never sit behind body copy. */
-@media (max-width: 960px) {
-  :root { --dot-fade: linear-gradient(#000 0, #000 600px, transparent 1200px); }
-  .v-main::before {
-    bottom: auto;
-    height: 1200px;
-  }
-  .page { border-inline: none; }
-  .page::before { display: none; }
-  .page > * + *::before { background: var(--divider-line); }
+/* On a phone the text needs the width: no rails and no marks. */
+@media (max-width: 600px) {
+  :root { --frame: 100vw; --pad: 20px; }
+  .page > *::before { background: var(--band, none); }
+  .page > * + *::after,
+  .project + .project::after { display: none; }
 }
 
 a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:not(.v-btn):hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* No single words on the last line, where the browser can avoid them. */
+p, li { text-wrap: pretty; }
 
 /* Visible keyboard focus for links, native buttons and custom controls.
    Vuetify's .v-btn handles its own focus ring, so it's excluded. */
 a:focus-visible,
 button:not(.v-btn):focus-visible,
 [tabindex]:not(.v-btn):focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
   border-radius: 3px;
 }
@@ -209,9 +209,7 @@ button:not(.v-btn):focus-visible,
   color: var(--ink);
   border: 1px solid var(--rule);
   border-radius: 6px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
-  letter-spacing: 0.04em;
+  font-size: 0.9375rem;
   transform: translateY(-150%);
   transition: transform 0.2s ease;
 }
@@ -230,63 +228,47 @@ code {
   border: 1px solid var(--rule);
 }
 
-/* shared display type + section label, used across components */
+/* The colours of the code, in CodeReveal.vue and in the technical details. */
+pre .tk { color: #fb4934; }
+pre .ts { color: #b8bb26; }
+pre .tc { color: #a89984; font-style: italic; }
+pre .tf { color: #8ec07c; }
+pre .tn { color: #d3869b; }
+pre .tt { color: #fabd2f; }
+
+/* shared by the sections and the case studies */
 .display {
   font-family: var(--serif);
   font-weight: 500;
-  letter-spacing: -0.018em;
-  line-height: 1.03;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
 }
 .display em { font-style: italic; color: var(--accent); }
+h2.display,
+.title { font-size: clamp(1.875rem, 1.3125rem + 2vw, 3.125rem); text-wrap: balance; }
 
-.eyebrow {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 22px;
-  text-wrap: balance;
+.ctx { margin: 10px 0 14px; font-weight: 500; color: var(--accent2); }
+.lede { max-width: 64ch; font-size: 1.1875rem; line-height: 1.55; color: var(--ink-soft); }
+
+.marks { display: grid; gap: 8px; list-style: none; }
+.marks li { position: relative; padding-left: 20px; }
+.marks li::before { content: ''; position: absolute; top: 0.62em; left: 0; width: 8px; height: 8px; border-radius: 2px; background: var(--accent2); }
+
+/* Only for screen readers. */
+.only-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+section { padding: clamp(44px, 6vw, 80px) 0; }
+
+/* High contrast mode removes backgrounds: the screens and the code need theirs. */
+@media (forced-colors: active) {
+  .field, .stage { forced-color-adjust: none; }
 }
-
-.sec-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-weight: 400;
-  font-size: 12.5px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent2);
-  margin-bottom: 30px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.sec-label .n { color: var(--accent); }
-.sec-label::after { content: ''; height: 1px; flex: 1; background: var(--rule); }
-
-.lede { font-size: 20px; max-width: 60ch; color: var(--ink-soft); overflow-wrap: break-word; word-break: break-word; }
-
-section { padding: 56px 0; }
-
-/* reveal-on-scroll (driven by the v-reveal directive) */
-.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
-.reveal-in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
 }
 
 @media (max-width: 600px) {
-  .v-application { font-size: 16px; }
-  section { padding: 38px 0; }
-  .lede { font-size: 17px; }
-  .eyebrow { font-size: 11.5px; margin-bottom: 14px; }
-  .sec-label { font-size: 11.5px; margin-bottom: 20px; }
-}
-
-@media (max-width: 400px) {
-  .lede { font-size: 15.5px; }
-  .eyebrow { font-size: 10.5px; letter-spacing: 0.12em; }
-  .sec-label { font-size: 10.5px; letter-spacing: 0.1em; }
+  .v-application { font-size: 1rem; }
+  .lede { font-size: 1.0625rem; }
 }

@@ -5,30 +5,26 @@ const { t, tm } = useI18n()
 </script>
 
 <template>
-  <section id="toolbox" v-reveal>
-    <h2 class="sec-label"><span class="n">$</span> {{ t('ui.sections.toolbox') }}</h2>
-    <v-row>
-      <v-col v-for="g in tm('toolbox')" :key="g.h" cols="12" sm="6" md="3">
-        <h3 class="tw-font-mono tw-text-[12px] tw-tracking-[0.12em] tw-uppercase tw-text-accent tw-mb-1.5">
-          {{ g.h }}
-        </h3>
-        <v-list density="compact" class="tool-list" bg-color="transparent">
-          <v-list-item v-for="tool in g.items" :key="tool" :title="tool" />
-        </v-list>
-      </v-col>
-    </v-row>
+  <section id="toolbox" class="band">
+    <h2 class="display">{{ t('ui.sections.toolbox') }}</h2>
+    <div class="groups">
+      <div v-for="g in tm('toolbox')" :key="g.h">
+        <h3>{{ g.h }}</h3>
+        <ul>
+          <li v-for="tool in g.items" :key="tool">{{ tool }}</li>
+        </ul>
+      </div>
+    </div>
   </section>
 </template>
 
 <style scoped>
-/* Vuetify list internals — not expressible as utilities, kept as :deep overrides */
-.tool-list :deep(.v-list-item) {
-  min-height: 34px;
-  padding-inline: 0 !important;
-  border-bottom: 1px dotted var(--rule);
-}
-.tool-list :deep(.v-list-item-title) {
-  font-size: 15.5px !important;
-  color: var(--ink);
+.groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 28px; margin-top: 26px; }
+h3 { font-size: 1.0625rem; font-weight: 600; padding-bottom: 8px; }
+ul { list-style: none; }
+li { padding: 6px 0; border-top: 1px solid var(--rule); font-size: 1rem; overflow-wrap: anywhere; }
+
+@media (max-width: 768px) {
+  .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>

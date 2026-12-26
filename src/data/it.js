@@ -2,12 +2,12 @@
 // Links, icons, stacks and technical details come from en.js.
 import * as en from "./en.js";
 
-const NOTE = "Software privato di un cliente: schermata ridisegnata e semplificata, con dati inventati.";
+const NOTE = "Software privato di un cliente: schermata ridisegnata e semplificata. Codice e dati sono inventati.";
 
 export const ui = {
   skip: "Vai al contenuto",
   backToTop: "Torna su",
-  nav: { label: "Sezioni della pagina", work: "progetti", toolbox: "strumenti", oss: "open source", contact: "contatti" },
+  nav: { label: "Sezioni della pagina", work: "Progetti", toolbox: "Strumenti", oss: "Open source", contact: "Contatti" },
   menu: { label: "Menu", open: "Apri il menu", close: "Chiudi il menu" },
   options: "Apri le opzioni",
   profiles: "Profili",
@@ -22,8 +22,9 @@ export const ui = {
   },
   myPart: "La mia parte",
   built: "Cosa ho realizzato",
-  readCase: "Leggi il case study →",
-  allProjects: "← Tutti i progetti",
+  readCase: "Leggi il case study",
+  allProjects: "Tutti i progetti",
+  code: { show: "Mostra il codice", hide: "Mostra la schermata", label: "{title}: sposta il confine tra la schermata e il codice", value: "{n}% codice" },
   nextProject: "Progetto successivo",
   so: "Quindi",
   details: "Dettagli tecnici (in inglese)",
@@ -36,22 +37,14 @@ export const hero = {
   em: "ricchi di dati",
   lede: "Sono uno sviluppatore full-stack di Torino e lavoro soprattutto con Python e Django. Mi occupo di prodotti che le persone usano ogni giorno, dal database alla web app, fino al telefono che hanno in mano.",
   email: "Scrivimi",
-  image: "Illustrazione di uno sviluppatore",
+  now: "Ho oltre 5 anni di esperienza e lavoro in {company}.",
+  drag: "Trascina il confine: a sinistra il codice, a destra quello che vede chi lo usa.",
+  note: "Codice e dati inventati",
+  slider: "Sposta il confine tra il codice e il grafico",
+  chart: "Grafico con le letture di cinque sensori in un mese. Una lettura è fuori dai limiti.",
 };
 
-export const profile = {
-  ...en.profile,
-  role: "Sviluppatore full-stack · Python\u00a0e\u00a0Django",
-  yoe: "oltre 5\u00a0anni di\u00a0esperienza",
-  location: "Torino",
-};
-
-export const heroMeta = [
-  { ...en.heroMeta[0], label: "Oggi" },
-  { ...en.heroMeta[1], label: "Focus" },
-  { ...en.heroMeta[2], label: "Frontend" },
-  { ...en.heroMeta[3], label: "Mobile" },
-];
+export const profile = en.profile;
 
 export const projects = [
   {
@@ -85,7 +78,7 @@ export const projects = [
     ],
     stack: en.projects[1].stack,
     mock: en.projects[1].mock,
-    note: "Schermate ridisegnate con dati inventati.",
+    note: "Schermate ridisegnate. Codice e dati sono inventati.",
     page: en.projects[1].page,
   },
   {
@@ -118,7 +111,7 @@ export const projects = [
     ],
     stack: en.projects[3].stack,
     mock: en.projects[3].mock,
-    note: "Strumento privato: schermata ridisegnata e semplificata, con dati inventati.",
+    note: "Strumento privato: schermata ridisegnata e semplificata. Codice e dati sono inventati.",
     page: en.projects[3].page,
   },
 ];
@@ -252,7 +245,7 @@ export const interpreterApp = {
   mock: en.interpreterApp.mock,
   summary:
     "Gli interpreti ricevono le chiamate ovunque si trovino. L'app dice quale lingua serve, collega la chiamata e ne conserva lo storico.",
-  note: "Schermate ridisegnate con dati inventati.",
+  note: "Schermate ridisegnate. Codice e dati sono inventati.",
   flow: {
     steps: ["Richiesta", "Squillo", "Accettazione", "Conversazione"],
     results: ["Storico"],
@@ -313,7 +306,7 @@ export const callRecordings = {
   mock: en.callRecordings.mock,
   summary:
     "Una telefonata registrata può durare ore ed essere quasi tutta menu e «resti in attesa». Questo strumento separa i messaggi registrati da quelle che probabilmente sono persone, e mostra una trascrizione da ascoltare riga per riga.",
-  note: "Strumento privato: schermata ridisegnata e semplificata, con dati inventati.",
+  note: "Strumento privato: schermata ridisegnata e semplificata. Codice e dati sono inventati.",
   flow: {
     steps: ["Registrazione", "Suoni e pause", "Ripetizioni", "Trascrizione", "Controllo dei testi"],
     results: ["Linea del tempo", "Testo da ascoltare"],

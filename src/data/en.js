@@ -11,7 +11,7 @@ import {
 export const ui = {
   skip: "Skip to content",
   backToTop: "Back to top",
-  nav: { label: "Page sections", work: "work", toolbox: "toolbox", oss: "open source", contact: "contact" },
+  nav: { label: "Page sections", work: "Work", toolbox: "Toolbox", oss: "Open source", contact: "Contact" },
   menu: { label: "Menu", open: "Open menu", close: "Close menu" },
   options: "Open options",
   profiles: "Profiles",
@@ -26,8 +26,9 @@ export const ui = {
   },
   myPart: "My part",
   built: "What I built",
-  readCase: "Read the case study →",
-  allProjects: "← All projects",
+  readCase: "Read the case study",
+  allProjects: "All projects",
+  code: { show: "Show the code", hide: "Show the screen", label: "{title}: move the divider between the screen and the code", value: "{n}% code" },
   nextProject: "Next project",
   so: "So",
   details: "Technical details",
@@ -39,29 +40,23 @@ export const hero = {
   title: "Francesco builds the software behind {em} services.",
   em: "data-heavy",
   lede: "I'm a full-stack developer in Turin, mostly with Python and Django. I work on products people use every day, from the database to the web app to the phone in their hand.",
+  now: "I have 5+ years of experience and work at {company}.",
   email: "Email me",
-  image: "Developer illustration",
+  drag: "Drag the divider: code on the left, what people see on the right.",
+  note: "Invented code and data",
+  slider: "Move the divider between the code and the chart",
+  chart: "Chart with the readings of five sensors over a month. One reading is outside the limits.",
 };
 
 export const profile = {
   name: "Francesco",
   surname: "Cataldo",
-  role: "Full-stack developer · Python\u00a0&\u00a0Django",
-  yoe: "5+ years",
-  location: "Turin, Italy",
+  company: "Spinforward",
+  companyUrl: "https://spinforward.it",
   github: "https://github.com/FraCata00",
-  githubHandle: "@FraCata00",
-  pypi: "https://pypi.org/user/FraCata00/",
   linkedin: "https://www.linkedin.com/in/francesco-cataldo/",
   email: "francy111200@gmail.com",
 };
-
-export const heroMeta = [
-  { label: "Now", value: "Spinforward S.R.L.", href: "https://spinforward.it" },
-  { label: "Focus", value: "Django · DRF · Celery · PostgreSQL" },
-  { label: "Frontend", value: "Vue 3 · Nuxt 4" },
-  { label: "Mobile", value: "Flutter" },
-];
 
 // Projects open the page and are written for any reader. The technical part of
 // each one goes in `details`, which is closed by default, or in its own `page`.
@@ -80,7 +75,7 @@ export const projects = [
     ],
     stack: ["Django", "PostgreSQL", "Celery", "Nuxt 4"],
     mock: "assignments",
-    note: "Private client software: a simplified, redrawn screen with invented data.",
+    note: "Private client software: a simplified, redrawn screen. Code and data are invented.",
     page: "./work/interpreting-platform/",
   },
   {
@@ -97,7 +92,7 @@ export const projects = [
     ],
     stack: ["Flutter", "Dart", "Patrol"],
     mock: "phones",
-    note: "Redrawn screens with invented data.",
+    note: "Redrawn screens. Code and data are invented.",
     page: "./work/interpreter-app/",
   },
   {
@@ -114,7 +109,7 @@ export const projects = [
     ],
     stack: ["Django", "PostgreSQL", "Celery"],
     mock: "chart",
-    note: "Private client software: a simplified, redrawn screen with invented data.",
+    note: "Private client software: a simplified, redrawn screen. Code and data are invented.",
     page: "./work/monitoring-platform/",
   },
   {
@@ -130,7 +125,7 @@ export const projects = [
     ],
     stack: ["Python", "FastAPI", "faster-whisper", "Nuxt 4"],
     mock: "recording",
-    note: "Private tool: a simplified, redrawn screen with invented data.",
+    note: "Private tool: a simplified, redrawn screen. Code and data are invented.",
     page: "./work/call-recordings/",
   },
 ];
@@ -142,7 +137,7 @@ export const interpretingPlatform = {
   mock: "assignments",
   summary:
     "A hospital, a town hall or a school needs an interpreter. This platform takes the request, finds the interpreter, follows the meeting and works out two amounts: what the customer pays and what the interpreter earns.",
-  note: "Private client software: a simplified, redrawn screen with invented data.",
+  note: "Private client software: a simplified, redrawn screen. Code and data are invented.",
   flow: {
     steps: ["Request", "Search", "Acceptance", "Meeting", "Approval"],
     results: ["Customer invoice", "Interpreter payment"],
@@ -252,7 +247,7 @@ export const monitoringPlatform = {
   mock: "chart",
   summary:
     "Sensors on bridges and buildings record how a structure behaves over time. The platform collects the readings, corrects them and turns them into charts that engineers can check.",
-  note: "Private client software: a simplified, redrawn screen with invented data.",
+  note: "Private client software: a simplified, redrawn screen. Code and data are invented.",
   flow: {
     steps: ["Sensor", "Import", "Original reading", "Correction", "Range check"],
     results: ["Charts", "Alerts"],
@@ -342,7 +337,7 @@ export const interpreterApp = {
   mock: "phones",
   summary:
     "Interpreters take calls wherever they are. The app tells them which language is needed, connects the call and keeps their history.",
-  note: "Redrawn screens with invented data.",
+  note: "Redrawn screens. Code and data are invented.",
   flow: {
     steps: ["Request", "Ringing", "Acceptance", "Conversation"],
     results: ["Call history"],
@@ -449,7 +444,7 @@ export const callRecordings = {
   mock: "recording",
   summary:
     "A recorded phone call can last for hours and be mostly menus and “please hold”. This tool separates the recorded messages from what is probably a person, and shows a transcript you can listen to line by line.",
-  note: "Private tool: a simplified, redrawn screen with invented data.",
+  note: "Private tool: a simplified, redrawn screen. Code and data are invented.",
   flow: {
     steps: ["Recording", "Sounds and pauses", "Repetitions", "Transcription", "Text check"],
     results: ["Timeline", "Transcript"],
@@ -696,19 +691,19 @@ export const openSource = [
 ];
 
 export const contacts = [
-  { kind: "github", label: "@FraCata00", href: "https://github.com/FraCata00" },
+  { kind: "GitHub", label: "@FraCata00", href: "https://github.com/FraCata00" },
   {
-    kind: "pypi",
+    kind: "PyPI",
     label: "FraCata00",
     href: "https://pypi.org/user/FraCata00/",
   },
   {
-    kind: "email",
+    kind: "Email",
     label: profile.email,
     href: `mailto:${profile.email}`,
   },
   {
-    kind: "linkedin",
+    kind: "LinkedIn",
     label: "/in/francesco-cataldo",
     href: "https://www.linkedin.com/in/francesco-cataldo/",
   },

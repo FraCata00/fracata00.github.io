@@ -20,9 +20,9 @@ const m = useI18n().tm('mockPayment')
 </template>
 
 <style scoped>
-.head { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; font-size: 18px; margin-bottom: 8px; }
+.head { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; font-size: 1.125rem; margin-bottom: 8px; }
 .head b { font-weight: 600; }
-.head span { color: var(--ink-soft); font-size: 14.5px; }
+.head span { color: var(--ink-soft); font-size: 0.9062rem; }
 .row {
   display: grid;
   grid-template-columns: 18px 58px minmax(0, 1fr) 70px 80px;
@@ -37,8 +37,8 @@ const m = useI18n().tm('mockPayment')
   border: 1px solid var(--accent2);
   border-radius: 4px;
   background: var(--accent2);
-  color: var(--paper);
-  font-size: 12px;
+  color: var(--screen);
+  font-size: 0.75rem;
   line-height: 16px;
   text-align: center;
 }
@@ -54,14 +54,14 @@ const m = useI18n().tm('mockPayment')
   padding: 14px 0 8px;
   border-top: 1px solid var(--rule);
 }
-.total b { font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.total b { font-size: 1.1875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 600px) {
   .row { grid-template-columns: 18px minmax(0, 1fr) auto; gap: 2px 12px; }
   .box { grid-row: 1 / span 2; }
   .day { grid-column: 2; }
-  .what { grid-column: 2; grid-row: 2; font-size: 13.5px; }
+  .what { grid-column: 2; grid-row: 2; font-size: 0.8438rem; }
   .amount { grid-column: 3; grid-row: 1; }
-  .time { grid-column: 3; grid-row: 2; font-size: 13.5px; }
+  .time { grid-column: 3; grid-row: 2; font-size: 0.8438rem; }
 }
 </style>

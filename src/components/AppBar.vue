@@ -148,13 +148,10 @@ onUnmounted(() => {
         v-if="open"
         role="dialog"
         :aria-label="t('ui.menu.label')"
-        class="tw-fixed tw-inset-0 tw-z-[2400] tw-flex tw-flex-col tw-overflow-y-auto tw-bg-paper tw-px-4 tw-pt-[62px] tw-pb-[calc(26px+env(safe-area-inset-bottom))]"
+        class="tw-fixed tw-inset-0 tw-z-[2400] tw-flex tw-flex-col tw-overflow-y-auto tw-bg-paper tw-font-sans tw-px-[calc((100vw-var(--frame))/2+var(--pad))] tw-pt-[62px] tw-pb-[calc(26px+env(safe-area-inset-bottom))]"
       >
-        <!-- same dot canvas as the page behind it -->
-        <div aria-hidden="true" class="dot-canvas tw-absolute tw-inset-0 tw-z-0" />
-
         <nav
-          class="tw-relative tw-z-[1] tw-flex tw-flex-1 tw-flex-col tw-justify-center tw-gap-0.5 tw-py-[18px]"
+          class="tw-flex tw-flex-1 tw-flex-col tw-justify-center tw-gap-0.5 tw-py-[18px]"
           :aria-label="t('ui.nav.label')"
         >
           <a
@@ -162,25 +159,19 @@ onUnmounted(() => {
             :key="item.href"
             :href="item.href"
             :style="{ animationDelay: `${i * 60 + 90}ms` }"
-            class="tw-group tw-flex tw-animate-menu-rise tw-items-baseline tw-gap-4 tw-border-b tw-border-rule-soft tw-py-2.5 tw-font-serif tw-text-[clamp(34px,13vw,58px)] tw-font-medium tw-leading-[1.06] tw-tracking-[-0.02em] tw-no-underline tw-transition-[color,padding] tw-duration-200 hover:tw-pl-2 hover:tw-text-accent active:tw-pl-2 active:tw-text-accent motion-reduce:tw-animate-none"
+            class="tw-flex tw-animate-menu-rise tw-items-baseline tw-gap-4 tw-border-0 tw-border-b tw-border-solid tw-border-rule-soft tw-py-2.5 tw-font-serif tw-text-[clamp(2rem,1rem+7vw,3.25rem)] tw-font-medium tw-leading-[1.06] tw-tracking-[-0.02em] tw-no-underline tw-transition-[color,padding] tw-duration-200 hover:tw-pl-2 hover:tw-text-accent active:tw-pl-2 active:tw-text-accent motion-reduce:tw-animate-none"
             :class="activeId === item.id ? 'tw-text-accent tw-pl-2' : 'tw-text-ink'"
             :aria-current="activeId === item.id ? 'true' : undefined"
             @click="open = false"
           >
-            <span class="tw-font-mono tw-text-[13px] tw-font-medium tw-tracking-[0.06em] tw-text-accent2">
-              {{ String(i + 1).padStart(2, '0') }}
-            </span>
-            <span class="tw-flex-1">{{ item.label }}</span>
-            <span
-              class="tw--translate-x-1.5 tw-font-mono tw-text-2xl tw-text-accent tw-opacity-0 tw-transition tw-duration-200 group-hover:tw-translate-x-0 group-hover:tw-opacity-100 group-active:tw-translate-x-0 group-active:tw-opacity-100"
-            >→</span>
+            {{ item.label }}
           </a>
         </nav>
 
-        <div class="tw-relative tw-z-[1] tw-flex tw-items-center tw-gap-1 tw-border-t tw-border-rule tw-pt-[14px]">
+        <div class="tw-flex tw-items-center tw-gap-1 tw-border-0 tw-border-t tw-border-solid tw-border-rule tw-pt-[14px]">
           <v-btn :icon="themeIcon" variant="text" color="primary"
             :aria-label="`${t('ui.theme.label')} ${themeLabel}`" @click="cycleMode" />
-          <span class="tw-font-mono tw-text-[12px] tw-uppercase tw-tracking-[0.08em] tw-text-ink-soft">
+          <span class="tw-text-[0.9375rem] tw-capitalize tw-text-ink-soft">
             {{ themeLabel }}
           </span>
           <span class="tw-flex-1" />
@@ -195,6 +186,8 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+/* The dots, not their button, line up with the edge of the column. */
+.options-btn { margin-right: -15px; }
 .appbar {
   border-bottom: 1px solid var(--rule) !important;
   /* keep the real bar above the open menu panel (z-2400) so the brand stays put */
@@ -204,9 +197,12 @@ onUnmounted(() => {
 .brand {
   font-family: var(--serif);
   font-weight: 500;
-  font-size: 21px;
+  font-size: 1.3125rem;
   letter-spacing: -0.01em;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   /* reset native button styles */
   appearance: none;
   background: none;
@@ -229,27 +225,20 @@ onUnmounted(() => {
 }
 
 .nav-links a {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  color: var(--ink-soft);
-  padding: 6px 10px;
-  white-space: nowrap;
-  border-radius: 6px;
-  transition: color 0.2s, background 0.2s;
-  text-decoration: none;
-}
-
-.nav-links a:hover {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
   color: var(--ink);
-  background: var(--paper2);
-  text-decoration: none;
+  padding: 0 11px;
+  white-space: nowrap;
+  transition: color 0.2s;
+  text-underline-offset: 0.35em;
 }
 
-.nav-links a.active {
-  color: var(--accent);
-  background: var(--paper2);
-}
+.nav-links a:hover { color: var(--accent); }
+
+.nav-links a.active { color: var(--accent); text-decoration: underline; }
 
 .lang-switch {
   display: inline-flex;
@@ -257,9 +246,8 @@ onUnmounted(() => {
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13.5px;
-  letter-spacing: 0.08em;
+  font-size: 0.9375rem;
+  font-weight: 500;
   text-transform: uppercase;
 }
 
@@ -272,10 +260,10 @@ onUnmounted(() => {
 .options, .options :deep(*) { font-family: var(--sans) !important; }
 .options :deep(.v-list-item__spacer) { width: 12px; }
 .options :deep(.v-list-item) { min-height: 44px; color: var(--ink); text-decoration: none; }
-.options :deep(.v-list-item-title) { font-size: 15px; text-transform: capitalize; }
+.options :deep(.v-list-item-title) { font-size: 0.9375rem; text-transform: capitalize; }
 .options :deep(.v-list-item[href] .v-list-item-title) { text-transform: none; }
-.options :deep(.v-icon) { color: var(--accent); opacity: 1; font-size: 20px; }
-.options :deep(.v-list-subheader) { min-height: 30px; font-size: 13px; color: var(--ink-soft); opacity: 1; }
+.options :deep(.v-icon) { color: var(--accent); opacity: 1; font-size: 1.25rem; }
+.options :deep(.v-list-subheader) { min-height: 30px; font-size: 0.8125rem; color: var(--ink-soft); opacity: 1; }
 
 .menu-btn { display: none; }
 
@@ -291,6 +279,6 @@ onUnmounted(() => {
 }
 
 @media (max-width: 480px) {
-  .brand { font-size: 17px; }
+  .brand { font-size: 1.0625rem; }
 }
 </style>

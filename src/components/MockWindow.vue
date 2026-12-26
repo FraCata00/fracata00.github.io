@@ -9,7 +9,6 @@ defineProps({
 
 <template>
   <div class="browser" role="img" :aria-label="alt">
-    <div class="bar"><i /><i /><i /></div>
     <div class="body" :class="{ plain: !nav }">
       <div v-if="nav" class="side">
         <span v-for="n in nav" :key="n" :class="{ on: n === active }">{{ n }}</span>
@@ -21,26 +20,25 @@ defineProps({
 
 <style scoped>
 .browser {
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  border-radius: 12px;
+  display: grid;
+  background: var(--screen);
+  border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 24px 48px -28px rgba(43, 38, 34, 0.55);
-  font-size: 14.5px;
+  container-type: inline-size;
+  font-size: 0.9062rem;
   line-height: 1.4;
 }
-.bar { display: flex; gap: 7px; padding: 11px 14px; background: var(--paper2); border-bottom: 1px solid var(--rule); }
-.bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--rule); }
 .body { display: grid; grid-template-columns: 156px minmax(0, 1fr); }
 .body.plain { grid-template-columns: minmax(0, 1fr); }
-.side { display: flex; flex-direction: column; gap: 3px; padding: 16px 10px; background: var(--paper2); }
+.side { display: flex; flex-direction: column; gap: 3px; padding: 20px 10px 20px 20px; background: var(--range); }
 .side span { padding: 8px 12px; border-radius: 7px; color: var(--ink-soft); }
-.side .on { background: var(--accent); color: var(--paper); }
+.side .on { background: color-mix(in srgb, var(--accent2) 14%, transparent); color: var(--ink); font-weight: 600; }
 .main { padding: 20px 24px 12px; }
 
-@media (max-width: 600px) {
+/* The window is narrower than the page: its own width decides. */
+@container (max-width: 640px) {
   .body { grid-template-columns: minmax(0, 1fr); }
   .side { display: none; }
-  .main { padding: 16px 16px 6px; }
+  .main { padding: 18px 20px 8px 24px; }
 }
 </style>

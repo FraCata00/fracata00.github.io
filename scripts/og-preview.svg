@@ -1,42 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
-  <defs>
-    <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse">
-      <path d="M46 0H0V46" fill="none" stroke="#d8d1c2" stroke-width="1"/>
-    </pattern>
-  </defs>
-
-  <!-- paper background -->
-  <rect width="1200" height="1200" fill="#f6f3ec"/>
-
-  <!-- the 1200x630 OG band lives between y=285 and y=915 (centered) -->
-  <g transform="translate(0,285)">
-    <!-- faint engineering grid clipped to the band -->
-    <rect x="0" y="0" width="1200" height="630" fill="url(#grid)" opacity="0.5"/>
-
-    <!-- frame -->
-    <rect x="20" y="20" width="1160" height="590" fill="none" stroke="#d8d1c2" stroke-width="2"/>
-
-    <!-- eyebrow -->
-    <text x="80" y="130" font-family="'Courier New', monospace" font-size="22" letter-spacing="6"
-          fill="#9a3b1f" font-weight="600">FULL-STACK DEVELOPER · PYTHON &amp; DJANGO · TURIN</text>
-
-    <!-- name -->
-    <text x="76" y="260" font-family="Georgia, 'Times New Roman', serif" font-size="92"
-          font-weight="600" fill="#23201b" letter-spacing="-2">Francesco Cataldo</text>
-
-    <!-- tagline -->
-    <text x="80" y="335" font-family="Georgia, 'Times New Roman', serif" font-size="38"
-          font-style="italic" fill="#5c564b">The software behind data-heavy services.</text>
-
-    <!-- accent rule -->
-    <rect x="80" y="400" width="120" height="5" fill="#9a3b1f"/>
-
-    <!-- stack -->
-    <text x="80" y="495" font-family="'Courier New', monospace" font-size="25"
-          fill="#1f5c4a" letter-spacing="1">Django · DRF · Celery · PostgreSQL · Nuxt 4 · Flutter</text>
-
-    <!-- url -->
-    <text x="80" y="550" font-family="'Courier New', monospace" font-size="23"
-          fill="#5c564b" letter-spacing="1">fracata00.github.io</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Fonts of the site: Fraunces, IBM Plex Sans and JetBrains Mono. -->
+  <rect width="1200" height="630" fill="#f9f5d7"/>
+  <text font-family="Fraunces Variable, Fraunces, Georgia, serif" font-size="96" font-weight="500" letter-spacing="-2" fill="#3c3836"><tspan x="64" y="150">Francesco Cataldo</tspan></text>
+  <text x="66" y="208" font-family="IBM Plex Sans, Arial, sans-serif" font-size="32" font-weight="500" fill="#af3a03">The software behind data-heavy services</text>
+  <text x="66" y="252" font-family="IBM Plex Sans, Arial, sans-serif" font-size="26" fill="#665c54">Full-stack developer, Python &amp; Django · Turin</text>
+  <!-- the code on the left, the chart on the right -->
+  <rect y="330" width="600" height="300" fill="#1d2021"/>
+  <g font-family="JetBrains Mono, monospace" font-size="18" fill="#ebdbb2" style="white-space:pre;font-variant-ligatures:none">
+    <text x="66" y="358"><tspan fill="#fb4934">SELECT</tspan> sensor.name,</text>
+    <text x="66" y="384">       <tspan fill="#8ec07c">json_agg</tspan>(</text>
+    <text x="66" y="410">         <tspan fill="#8ec07c">json_build_array</tspan>(</text>
+    <text x="66" y="436">           r.time, r.value</text>
+    <text x="66" y="462">         ) <tspan fill="#fb4934">ORDER</tspan> <tspan fill="#fb4934">BY</tspan> r.time</text>
+    <text x="66" y="488">       ) <tspan fill="#fb4934">AS</tspan> points</text>
+    <text x="66" y="514"><tspan fill="#fb4934">FROM</tspan> readings r</text>
+    <text x="66" y="540"><tspan fill="#fb4934">JOIN</tspan> sensors sensor</text>
+    <text x="66" y="566">  <tspan fill="#fb4934">ON</tspan> sensor.id = r.sensor_id</text>
+    <text x="66" y="592"><tspan fill="#fb4934">WHERE</tspan> r.time <tspan fill="#fb4934">BETWEEN</tspan> <tspan fill="#d3869b">:start</tspan> <tspan fill="#fb4934">AND</tspan> <tspan fill="#d3869b">:end</tspan></text>
+    <text x="66" y="618"><tspan fill="#fb4934">GROUP</tspan> <tspan fill="#fb4934">BY</tspan> sensor.name;</text>
   </g>
+  <rect x="600" y="330" width="600" height="300" fill="#f2e5bc"/>
+  <g fill="none" stroke-width="5" stroke-linejoin="round">
+    <polyline stroke="#9d0006" points="600,380.0 610,385.6 620,383.6 630,391.3 640,392.9 650,391.7 660,398.7 670,395.6 680,395.7 690,399.4 700,392.9 710,394.2 720,393.4 730,385.8 740,387.8 750,382.6 760,376.7 770,378.6 780,370.9 790,368.8 800,369.8 810,362.4 820,364.8 830,364.6 840,360.1 850,366.1 860,364.7 870,364.9 880,372.3 890,370.1 900,374.9 910,381.0 920,379.1 930,386.7 940,389.4 950,388.4 960,396.2 970,394.5 980,394.8 990,399.9 1000,394.5 1010,396.1 1020,396.7 1030,389.5 1040,391.8 1050,387.5 1060,381.2 1070,383.3 1080,375.7 1090,372.6 1100,373.6 1110,365.5 1120,366.6 1130,366.1 1140,360.3 1150,365.2 1160,363.4 1170,362.1 1180,369.0 1190,366.5 1200,370.2"/>
+    <polyline stroke="#af3a03" points="600,449.8 610,444.0 620,445.4 630,446.2 640,439.3 650,442.0 660,438.6 670,432.9 680,435.8 690,429.0 700,426.3 710,427.8 720,419.8 730,420.6 740,419.9 750,413.3 760,417.0 770,414.0 780,410.9 790,416.0 800,411.6 810,413.1 820,417.6 830,413.6 840,419.2 850,421.6 860,419.6 870,427.5 880,427.3 890,428.4 900,436.0 910,433.6 920,437.8 930,442.8 940,439.4 950,445.5 960,446.3 970,443.6 980,449.6 990,446.1 1000,445.1 1010,448.9 1020,442.4 1030,443.5 1040,443.6 1050,436.3 1060,438.9 1070,434.9 1080,429.3 1090,432.0 1100,425.1 1110,422.7 1120,424.2 1130,416.6 1140,418.0 1150,417.4 1160,411.4 1170,415.8 1180,413.0 1190,410.8 1200,416.4"/>
+    <polyline stroke="#427b58" points="600,474.9 610,471.9 620,474.5 630,467.4 640,468.1 650,468.7 660,462.3 670,466.1 680,464.1 690,460.6 700,465.9 710,461.9 720,462.4 730,467.2 740,462.7 750,467.2 760,469.9 770,466.8 780,473.8 790,473.7 800,473.5 810,480.9 820,478.5 830,481.7 840,487.3 850,483.9 860,489.8 870,491.9 880,489.3 890,496.2 900,494.4 910,493.9 920,499.5 930,494.8 940,496.8 950,499.2 960,493.4 970,497.1 980,495.4 990,490.5 1000,494.5 1010,489.1 1020,486.6 1030,489.0 1040,481.6 1050,482.0 1060,481.6 1070,474.3 1080,477.1 1090,473.4 1100,468.6 1110,472.1 1120,466.2 1130,465.1 1140,467.8 1150,461.4 1160,464.2 1170,464.7 1180,460.0 1190,465.5 1200,463.7"/>
+    <polyline stroke="#076678" points="600,511.5 610,517.8 620,515.3 630,515.7 640,521.6 650,517.8 660,521.9 670,525.6 680,522.2 690,528.9 700,529.5 710,528.3 720,535.7 730,533.4 740,535.3 750,541.0 760,537.2 770,541.9 780,544.4 790,540.9 800,547.1 810,545.7 820,544.1 830,549.7 840,545.3 850,546.3 860,549.4 870,543.5 880,546.8 890,546.2 900,541.0 910,545.2 920,540.8 930,537.9 940,541.2 950,534.4 960,534.5 970,535.2 980,528.0 990,530.6 1000,528.0 1010,522.6 1020,526.2 1030,520.8 1040,518.7 1050,521.6 1060,514.9 1070,516.4 1080,517.1 1090,511.3 1100,515.6 1110,513.6 1120,510.6 1130,515.9 1140,511.8 1150,512.7 1160,517.1 1170,512.5 1180,517.0 1190,519.0 1200,515.8"/>
+    <polyline stroke="#8f3f71" points="600,589.9 610,590.8 620,588.4 630,595.0 640,592.5 650,592.8 660,598.1 670,593.5 680,596.6 690,598.8 700,594.0 710,598.9 720,597.3 730,594.1 740,599.0 750,594.2 760,593.7 770,596.7 780,590.2 790,592.4 800,592.2 810,586.1 820,589.9 830,586.1 840,582.3 850,585.9 860,579.5 870,579.0 880,580.6 890,573.5 900,575.9 910,574.4 920,568.8 930,572.8 940,568.4 950,565.9 960,569.6 970,563.5 980,564.7 990,566.5 1000,560.7 1010,564.9 1020,563.9 1030,560.3 1040,565.9 1050,562.4 1060,562.4 1070,567.3 1080,562.7 1090,566.4 1100,569.1 1110,565.2 1120,571.5 1130,571.1 1140,569.8 1150,576.7 1160,573.9 1170,576.0 1180,581.4 1190,577.6 1200,582.8"/>
+  </g>
+  <rect x="597" y="330" width="6" height="300" fill="#fe8019"/>
+  <circle cx="600" cy="480" r="32" fill="#fe8019"/>
+  <path d="M592 469l-11 11 11 11M608 469l11 11-11 11" fill="none" stroke="#1d2021" stroke-width="4"/>
 </svg>

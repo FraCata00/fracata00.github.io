@@ -1,4 +1,5 @@
 <script setup>
+import { mdiArrowLeft, mdiArrowRight } from '@mdi/js'
 import { useI18n } from 'vue-i18n'
 import PageShell from './components/PageShell.vue'
 import FlowDiagram from './components/FlowDiagram.vue'
@@ -10,6 +11,7 @@ import MockPhones from './components/MockPhones.vue'
 import MockRecording from './components/MockRecording.vue'
 import TechDetails from './components/TechDetails.vue'
 import ContactFooter from './components/ContactFooter.vue'
+import { keepDots } from './keepDots'
 
 // `name` is the key of a case study in data/.
 const props = defineProps({ name: { type: String, required: true } })
@@ -35,57 +37,57 @@ const mocks = {
 </script>
 
 <template>
-  <PageShell :home="home">
+  <PageShell :home="home" :class="`hue-${study.mock}`">
     <header class="top">
-      <a class="back" :href="`${home}#work`">{{ t('ui.allProjects') }}</a>
-      <p class="ctx">{{ study.ctx }}</p>
+      <a class="back" :href="`${home}#work`"><v-icon :icon="mdiArrowLeft" size="20" />{{ t('ui.allProjects') }}</a>
       <h1 class="display">{{ study.title }}</h1>
+      <p class="ctx">{{ keepDots(study.ctx) }}</p>
       <p class="lede">{{ study.summary }}</p>
       <div class="shot">
-        <component :is="mocks[study.mock]" />
+        <div class="field"><div><component :is="mocks[study.mock]" /></div></div>
         <p class="note">{{ study.note }}</p>
       </div>
     </header>
 
-    <section v-reveal>
-      <h2 class="sec-label"><span class="n">§</span> {{ t('ui.sections.how') }}</h2>
+    <section>
+      <h2 class="display">{{ t('ui.sections.how') }}</h2>
       <FlowDiagram :steps="study.flow.steps" :results="study.flow.results" />
       <p class="after">{{ study.flow.text }}</p>
     </section>
 
-    <section v-reveal>
-      <h2 class="sec-label"><span class="n">§</span> {{ t('ui.myPart') }}</h2>
+    <section>
+      <h2 class="display">{{ t('ui.myPart') }}</h2>
       <p>{{ study.part }}</p>
     </section>
 
-    <section v-reveal>
-      <h2 class="sec-label"><span class="n">§</span> {{ t('ui.sections.decisions') }}</h2>
+    <section>
+      <h2 class="display">{{ t('ui.sections.decisions') }}</h2>
       <article v-for="d in study.decisions" :key="d.title" class="decision">
         <h3 class="display">{{ d.title }}</h3>
         <p>{{ d.problem }}</p>
         <p><b>{{ t('ui.so') }}</b> {{ d.so }}</p>
         <p v-if="d.trade"><b>{{ d.trade.label }}</b> {{ d.trade.text }}</p>
         <div v-if="d.mock" class="shot">
-          <component :is="mocks[d.mock]" />
+          <div class="field"><div><component :is="mocks[d.mock]" /></div></div>
           <p class="note">{{ study.note }}</p>
         </div>
       </article>
     </section>
 
-    <section v-reveal>
-      <h2 class="sec-label"><span class="n">§</span> {{ t('ui.sections.also') }}</h2>
-      <ul>
+    <section>
+      <h2 class="display">{{ t('ui.sections.also') }}</h2>
+      <ul class="marks">
         <li v-for="a in study.also" :key="a">{{ a }}</li>
       </ul>
-      <p class="stack">{{ study.stack.join(' · ') }}</p>
+      <p class="stack">{{ keepDots(study.stack.join(' · ')) }}</p>
       <TechDetails :items="study.details" />
     </section>
 
-    <nav v-reveal class="next" :aria-label="t('ui.nextProject')">
+    <nav class="next" :class="`hue-${next.mock}`" :aria-label="t('ui.nextProject')">
       <a :href="home + next.page.slice(2)">
         <span class="next-label">{{ t('ui.nextProject') }}</span>
-        <span class="display next-title">{{ next.title }} <span class="arrow" aria-hidden="true">→</span></span>
-        <span class="next-ctx">{{ next.ctx }}</span>
+        <span class="display next-title">{{ next.title }} <v-icon class="arrow" :icon="mdiArrowRight" size="0.8em" /></span>
+        <span class="next-ctx">{{ keepDots(next.ctx) }}</span>
       </a>
     </nav>
 
@@ -94,44 +96,33 @@ const mocks = {
 </template>
 
 <style scoped>
-.top { padding: clamp(24px, 5vw, 44px) 0 48px; }
-.back {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-bottom: 18px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13.5px;
-}
-.ctx { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent2); margin-bottom: 12px; }
-h1 { font-size: clamp(32px, 7vw, 60px); line-height: 1.08; margin-bottom: 20px; text-wrap: balance; }
+.top { padding: clamp(16px, 3vw, 32px) 0 clamp(40px, 5vw, 64px); }
+.back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 18px; font-weight: 500; }
+h1 { max-width: 18ch; font-size: clamp(2.0625rem, 1.0625rem + 4.3vw, 4.5rem); line-height: 1.04; text-wrap: balance; }
+section > h2 { margin-bottom: 32px; }
 section > p, .decision > p { max-width: 66ch; }
 .shot { margin-top: 36px; }
-.note { margin-top: 14px; font-size: 13px; color: var(--ink-soft); text-align: center; }
+.field { padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 48px); border-radius: 10px; background: var(--field); }
+@media (max-width: 600px) {
+  .field { padding: 16px; }
+}
+.field > div { max-width: 860px; margin: 0 auto; }
+.note { margin-top: 12px; font-size: 0.875rem; color: var(--ink-soft); }
 .after { margin-top: 26px; }
 
-.decision + .decision { margin-top: 44px; padding-top: 40px; border-top: 1px dotted var(--rule); }
-h3 { font-size: clamp(24px, 4vw, 32px); line-height: 1.15; margin-bottom: 14px; text-wrap: balance; }
+.decision + .decision { margin-top: 48px; padding-top: 44px; border-top: 1px solid var(--rule); }
+h3 { font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.15; margin-bottom: 14px; text-wrap: balance; }
 .decision p + p { margin-top: 12px; }
 .decision b { font-weight: 600; color: var(--accent2); }
 
-ul { list-style: none; padding: 0; margin: 0; max-width: 66ch; }
-li { position: relative; padding: 0 0 8px 20px; }
-li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
-.stack { margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: var(--ink-soft); }
+.marks { max-width: 66ch; }
+.stack { margin-top: 14px; font-size: 0.9375rem; color: var(--ink-soft); }
 
-.next { padding: clamp(40px, 8vw, 62px) 0; }
-.next a { display: grid; gap: 10px; color: var(--ink); }
+.next { padding: clamp(40px, 6vw, 72px) 0; }
+.next a { display: grid; gap: 8px; color: var(--ink); }
 .next a:hover { text-decoration: none; }
-.next a:hover .next-title { color: var(--accent); }
-.next-label, .next-ctx { font-family: 'JetBrains Mono', monospace; font-size: 13px; }
-.next-label { color: var(--accent); }
-.next-ctx { color: var(--ink-soft); }
-.next-title { font-size: clamp(26px, 4.5vw, 40px); line-height: 1.15; text-wrap: balance; }
-.arrow { color: var(--accent); }
-
-@media (max-width: 600px) {
-  .top { padding-bottom: 36px; }
-  .shot { margin-top: 26px; }
-}
+.next a:hover .next-title { color: var(--accent2); }
+.next-label, .next-ctx { font-weight: 500; }
+.next-ctx, .arrow { color: var(--accent2); }
+.next-title { font-size: clamp(1.75rem, 4.5vw, 2.875rem); line-height: 1.1; text-wrap: balance; }
 </style>

@@ -1,42 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
-  <defs>
-    <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse">
-      <path d="M46 0H0V46" fill="none" stroke="#d8d1c2" stroke-width="1"/>
-    </pattern>
-  </defs>
-
-  <!-- paper background -->
-  <rect width="1200" height="1200" fill="#f6f3ec"/>
-
-  <!-- the 1200x630 OG band lives between y=285 and y=915 (centered) -->
-  <g transform="translate(0,285)">
-    <!-- faint engineering grid clipped to the band -->
-    <rect x="0" y="0" width="1200" height="630" fill="url(#grid)" opacity="0.5"/>
-
-    <!-- frame -->
-    <rect x="20" y="20" width="1160" height="590" fill="none" stroke="#d8d1c2" stroke-width="2"/>
-
-    <!-- eyebrow -->
-    <text x="80" y="130" font-family="'Courier New', monospace" font-size="22" letter-spacing="6"
-          fill="#9a3b1f" font-weight="600">CASE STUDY · INTERPRETING SERVICES PLATFORM</text>
-
-    <!-- title -->
-    <text font-family="Georgia, 'Times New Roman', serif" font-size="76"
-          font-weight="600" fill="#23201b" letter-spacing="-2"><tspan x="76" y="235">One platform, from the</tspan><tspan x="76" y="322">request to the invoice</tspan></text>
-
-    <!-- tagline -->
-    <text x="80" y="392" font-family="Georgia, 'Times New Roman', serif" font-size="34"
-          font-style="italic" fill="#5c564b">Francesco Cataldo, full-stack developer</text>
-
-    <!-- accent rule -->
-    <rect x="80" y="432" width="120" height="5" fill="#9a3b1f"/>
-
-    <!-- stack -->
-    <text x="80" y="495" font-family="'Courier New', monospace" font-size="25"
-          fill="#1f5c4a" letter-spacing="1">Django · PostgreSQL · Celery · Nuxt 4</text>
-
-    <!-- url -->
-    <text x="80" y="550" font-family="'Courier New', monospace" font-size="23"
-          fill="#5c564b" letter-spacing="1">fracata00.github.io</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Fonts of the site: Fraunces, IBM Plex Sans and JetBrains Mono. -->
+  <rect width="1200" height="630" fill="#f9f5d7"/>
+  <text font-family="Fraunces Variable, Fraunces, Georgia, serif" font-size="72" font-weight="500" letter-spacing="-2" fill="#3c3836"><tspan x="64" y="112">One platform, from the</tspan><tspan x="64" y="188">request to the invoice</tspan></text>
+  <text x="66" y="246" font-family="IBM Plex Sans, Arial, sans-serif" font-size="32" font-weight="500" fill="#076678">Francesco Cataldo, full-stack developer</text>
+  <text x="66" y="290" font-family="IBM Plex Sans, Arial, sans-serif" font-size="26" fill="#665c54">Django · PostgreSQL · Celery · Nuxt 4</text>
+  <!-- the code on the left, the chart on the right -->
+  <rect y="330" width="600" height="300" fill="#1d2021"/>
+  <g font-family="JetBrains Mono, monospace" font-size="18" fill="#ebdbb2" style="white-space:pre;font-variant-ligatures:none">
+    <text x="66" y="366"><tspan fill="#8ec07c">@transaction.atomic</tspan></text>
+    <text x="66" y="393"><tspan fill="#fb4934">def</tspan> <tspan fill="#8ec07c">accept</tspan>(booking, interpreter):</text>
+    <text x="66" y="420">    <tspan fill="#b8bb26">"""All the dates, or none."""</tspan></text>
+    <text x="66" y="447">    dates = booking.dates.<tspan fill="#8ec07c">open</tspan>()</text>
+    <text x="66" y="474">    dates = dates.<tspan fill="#8ec07c">select_for_update</tspan>()</text>
+    <text x="66" y="528">    <tspan fill="#fb4934">if</tspan> <tspan fill="#fb4934">not</tspan> <tspan fill="#8ec07c">all</tspan>(d.<tspan fill="#8ec07c">fits</tspan>(interpreter)</text>
+    <text x="66" y="555">               <tspan fill="#fb4934">for</tspan> d <tspan fill="#fb4934">in</tspan> dates):</text>
+    <text x="66" y="582">        <tspan fill="#fb4934">raise</tspan> <tspan fill="#fabd2f">NotAvailable</tspan></text>
   </g>
+  <rect x="600" y="330" width="600" height="300" fill="#2b5660"/>
+  <g fill="none" stroke-width="5" stroke-linejoin="round">
+    <polyline stroke="#fbf1c7" points="600,405.0 610,413.2 620,413.7 630,423.7 640,427.2 650,427.6 660,435.8 670,433.4 680,433.7 690,437.1 700,429.7 710,429.8 720,427.1 730,417.5 740,417.2 750,409.4 760,400.9 770,400.3 780,390.1 790,385.8 800,385.0 810,376.1 820,377.4 830,376.6 840,372.2 850,378.7 860,378.2 870,379.8 880,389.1 890,389.1 900,396.3 910,405.0 920,405.6 930,415.8 940,420.8 950,421.9 960,431.5 970,431.1 980,432.4 990,437.9 1000,432.3 1010,433.4 1020,432.8 1030,424.0 1040,424.4 1050,417.9 1060,409.1 1070,408.6 1080,398.5 1090,392.8 1100,391.5 1110,381.4 1120,380.8 1130,379.1 1140,372.6 1150,377.2 1160,375.6 1170,375.2 1180,383.3 1190,382.5 1200,388.2"/>
+    <polyline stroke="#83a598" points="600,512.7 610,506.5 620,507.1 630,506.9 640,498.7 650,499.9 660,494.7 670,487.1 680,488.0 690,479.2 700,474.4 710,473.9 720,464.0 730,463.1 740,460.7 750,452.8 760,455.4 770,451.6 780,448.0 790,453.0 800,448.8 810,450.7 820,456.1 830,453.1 840,460.1 850,464.1 860,463.9 870,473.7 880,475.5 890,478.6 900,488.3 910,487.9 920,494.0 930,500.7 940,498.9 950,506.3 960,508.1 970,506.1 980,512.5 990,509.1 1000,507.9 1010,511.1 1020,503.8 1030,503.7 1040,502.3 1050,493.5 1060,494.2 1070,488.3 1080,480.6 1090,481.3 1100,472.4 1110,468.0 1120,467.7 1130,458.3 1140,458.2 1150,456.4 1160,449.5 1170,453.2 1180,450.1 1190,447.9 1200,453.8"/>
+    <polyline stroke="#1d2021" points="600,546.6 610,541.9 620,543.0 630,534.5 640,533.9 650,533.4 660,526.0 670,529.1 680,526.6 690,522.7 700,527.9 710,524.0 720,524.8 730,530.2 740,526.5 750,531.9 760,535.7 770,533.9 780,542.4 790,543.9 800,545.2 810,554.4 820,553.7 830,558.5 840,565.8 850,564.0 860,571.4 870,575.0 880,573.6 890,581.6 900,580.8 910,581.0 920,587.1 930,582.7 940,584.8 950,587.0 960,580.9 970,584.0 980,581.5 990,575.6 1000,578.4 1010,571.8 1020,567.8 1030,568.7 1040,559.6 1050,558.4 1060,556.2 1070,547.2 1080,548.3 1090,543.1 1100,536.7 1110,538.9 1120,531.7 1130,529.5 1140,531.3 1150,524.2 1160,526.5 1170,526.8 1180,522.0 1190,527.7 1200,526.2"/>
+  </g>
+  <rect x="597" y="330" width="6" height="300" fill="#83a598"/>
+  <circle cx="600" cy="480" r="32" fill="#83a598"/>
+  <path d="M592 469l-11 11 11 11M608 469l11 11-11 11" fill="none" stroke="#1d2021" stroke-width="4"/>
 </svg>

@@ -39,38 +39,37 @@ summary {
   min-height: 44px;
   cursor: pointer;
   list-style: none;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13.5px;
-  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent2);
 }
 summary::-webkit-details-marker { display: none; }
-summary::before { content: '+'; font-size: 17px; }
+summary::before { content: '+'; font-size: 1.0625rem; }
 .tech[open] summary::before { content: '−'; }
 summary:hover { text-decoration: underline; text-underline-offset: 3px; }
-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
 
 .entry { padding: 12px 0 14px; }
-.entry + .entry { border-top: 1px dotted var(--rule); padding-top: 24px; }
+.entry + .entry { border-top: 1px solid var(--rule); padding-top: 24px; }
 h3 {
+  text-wrap: balance;
   font-family: var(--serif);
   font-weight: 500;
-  font-size: 22px;
+  font-size: 1.375rem;
   line-height: 1.2;
   margin-bottom: 14px;
 }
-.rows { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 22px; }
+.rows { max-width: 820px; display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 0 22px; }
 .k {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.65;
   color: var(--accent2);
-  padding-top: 5px;
 }
-.val { margin: 0 0 14px; font-size: 16px; }
+.val { margin: 0 0 14px; font-size: 1rem; }
 .val:last-child { margin-bottom: 0; }
 
-figure { margin: 22px 0 0; }
+figure { margin: 22px 0 0; max-width: 820px; }
 pre {
   /* CSS scroll-shadows: edge shadows show only while there's more to scroll */
   background:
@@ -86,28 +85,20 @@ pre {
   border-radius: 10px;
   padding: 18px 20px;
   overflow-x: auto;
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   line-height: 1.6;
   font-family: 'JetBrains Mono', monospace;
   max-width: 100%;
   box-sizing: border-box;
 }
 figcaption {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11.5px;
+  font-size: 0.875rem;
   color: var(--ink-soft);
   margin-top: 8px;
 }
-/* syntax-highlight tokens inside the v-html code block */
-pre :deep(.tk) { color: #d7826b; }
-pre :deep(.ts) { color: #9cc78d; }
-pre :deep(.tc) { color: #8a8276; font-style: italic; }
-pre :deep(.tf) { color: #e0b35a; }
-pre :deep(.tn) { color: #cbb3e0; }
-
 @media (max-width: 600px) {
   .rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .k { padding-top: 10px; }
-  pre { font-size: 12px; padding: 12px 14px; }
+  pre { font-size: 0.75rem; padding: 12px 14px; }
 }
 </style>

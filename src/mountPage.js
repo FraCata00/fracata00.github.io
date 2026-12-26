@@ -2,7 +2,6 @@ import './assets/layers.css'
 import { createApp, createSSRApp } from 'vue'
 import vuetify from './plugins/vuetify'
 import { createPageI18n } from './i18n'
-import reveal from './directives/reveal'
 import './assets/fonts.css'
 import './assets/main.css'
 
@@ -15,7 +14,6 @@ function createPage(create, page, props, lang, findHref) {
     .use(vuetify)
     .use(createPageI18n(lang))
     .provide('otherPage', { lang: otherLang, href: pathname })
-    .directive('reveal', reveal)
 }
 
 // In the browser this mounts the page. In the server build it returns the

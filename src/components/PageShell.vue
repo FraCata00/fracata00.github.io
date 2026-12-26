@@ -31,7 +31,7 @@ const otherPage = inject('otherPage')
 </template>
 
 <style scoped>
-.suggest { display: none; padding: 0 16px; background: var(--paper2); border-bottom: 1px solid var(--rule); text-align: center; font-size: 14.5px; }
+.suggest { display: none; padding: 0 16px; background: var(--paper2); border-bottom: 1px solid var(--rule); text-align: center; font-size: 0.9062rem; }
 [data-suggest-it] .suggest { display: block; }
 .suggest a { display: inline-block; padding: 10px 0; }
 </style>

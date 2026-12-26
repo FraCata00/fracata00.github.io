@@ -1,88 +1,41 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
+import { keepDots } from '../keepDots'
 
 const { t, tm } = useI18n()
 </script>
 
 <template>
-  <section id="oss" v-reveal>
-    <h2 class="sec-label"><span class="n">★</span> {{ t('ui.sections.openSource') }}</h2>
-
-    <v-card v-for="o in tm('openSource')" :key="o.title" class="os-card mb-4" flat>
-      <v-card-item>
-        <v-card-title class="os-title">{{ o.title }}</v-card-title>
-        <v-card-subtitle class="os-sub">{{ o.tagline }}</v-card-subtitle>
-      </v-card-item>
-
-      <v-card-text>
-        {{ o.text }}
-        <div v-if="o.install" class="mt-3"><code>{{ o.install }}</code></div>
-      </v-card-text>
-
-      <v-card-actions v-if="o.actions" class="px-4 pb-3">
-        <v-btn v-for="a in o.actions" :key="a.label" :href="a.href" target="_blank" rel="noopener" variant="text"
-          color="primary" size="small" :prepend-icon="a.icon">
-          {{ a.label }}
-        </v-btn>
-      </v-card-actions>
-    </v-card>
+  <section id="oss" class="band">
+    <h2 class="display">{{ t('ui.sections.openSource') }}</h2>
+    <article v-for="o in tm('openSource')" :key="o.title">
+      <div>
+        <h3>{{ o.title }}</h3>
+        <p class="tagline">{{ keepDots(o.tagline) }}</p>
+      </div>
+      <div>
+        <p>{{ o.text }}</p>
+        <code v-if="o.install">{{ o.install }}</code>
+        <div v-if="o.actions" class="actions">
+          <v-btn v-for="a in o.actions" :key="a.label" :href="a.href" target="_blank" rel="noopener" variant="outlined"
+            size="large" :prepend-icon="a.icon">
+            {{ a.label }}
+          </v-btn>
+        </div>
+      </div>
+    </article>
   </section>
 </template>
 
 <style scoped>
-.os-card {
-  background: var(--paper2) !important;
-  border: 1px solid var(--rule) !important;
-  border-radius: 12px !important;
-  transition: border-color 0.25s, transform 0.25s;
-}
+article { display: grid; grid-template-columns: 1fr 1.35fr; gap: 14px 56px; margin-top: 26px; }
+h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.tagline { color: var(--accent2); font-weight: 500; }
+code { display: block; margin-top: 16px; padding: 12px 16px; overflow-x: auto; white-space: pre; font-size: 0.9375rem; background: var(--code-bg); color: var(--code-fg); border: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 
-.os-card:hover {
-  border-color: var(--accent) !important;
-  transform: translateY(-2px);
-}
-
-.os-title :deep(*),
-.os-title {
-  font-family: var(--serif) !important;
-  font-weight: 600;
-  font-size: 23px !important;
-  line-height: 1.6;
-  color: var(--ink);
-  padding-bottom: 2px;
-}
-
-.os-sub {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px !important;
-  color: var(--accent2) !important;
-  letter-spacing: 0.04em;
-  opacity: 1 !important;
-}
-
-.os-card :deep(.v-card-text) {
-  color: var(--ink);
-  font-size: 16px;
-}
-
-@media (max-width: 600px) {
-  .os-title :deep(*),
-  .os-title { font-size: 20px !important; }
-
-  .os-card :deep(.v-card-text) { font-size: 15px; }
-
-  .os-card :deep(code) {
-    display: block;
-    overflow-x: auto;
-    white-space: pre;
-    word-break: normal;
-    padding: 8px 12px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .os-card:hover {
-    transform: none;
-  }
+@media (max-width: 768px) {
+  article { grid-template-columns: minmax(0, 1fr); }
+  code { font-size: 0.7812rem; }
 }
 </style>

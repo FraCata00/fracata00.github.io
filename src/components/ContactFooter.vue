@@ -5,7 +5,7 @@ const { t, tm } = useI18n()
 </script>
 
 <template>
-  <footer id="contact" class="foot" v-reveal>
+  <footer id="contact" class="foot">
     <i18n-t keypath="ui.talk.text" tag="h2" class="display foot-title" scope="global">
       <template #em><em>{{ t('ui.talk.em') }}</em></template>
     </i18n-t>
@@ -13,8 +13,8 @@ const { t, tm } = useI18n()
     <v-row class="mt-3">
       <v-col v-for="l in tm('contacts')" :key="l.label" cols="12" sm="6">
         <a :href="l.href" :target="l.href.startsWith('http') ? '_blank' : undefined" rel="noopener" class="contact-link">
-          <span><span class="lab">{{ l.kind }} ·</span> {{ l.label }}</span>
-          <span class="arr" aria-hidden="true">↗</span>
+          <span class="lab">{{ l.kind }}</span>
+          <span>{{ l.label }}</span>
         </a>
       </v-col>
     </v-row>
@@ -26,77 +26,18 @@ const { t, tm } = useI18n()
 </template>
 
 <style scoped>
-.foot {
-  padding: clamp(40px, 8vw, 62px) 0 clamp(56px, 10vw, 96px);
-}
+/* An orange field in the light theme, a dark one in the dark theme. */
+.foot { --band: var(--foot); --rule: color-mix(in srgb, var(--foot-ink) 35%, transparent); --ink-soft: var(--foot-ink); --accent: var(--foot-ink); color: var(--foot-ink); padding: clamp(56px, 7vw, 100px) 0 28px; }
+.foot::after { display: none; }
+[data-theme="dark"] .foot { --accent: #fe8019; }
+.foot-title { overflow-wrap: anywhere; font-size: clamp(3rem, 1.5rem + 6vw, 6rem); margin-bottom: 20px; }
+.contact-link { display: flex; flex-wrap: wrap; gap: 0 14px; padding: 12px 0; border-bottom: 1px solid var(--rule); color: inherit; font-size: 1.0625rem; overflow-wrap: anywhere; }
+.contact-link:hover { border-color: currentColor; text-decoration: none; }
+.lab { min-width: 76px; }
+.colophon { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; margin-top: 48px; font-size: 0.875rem; }
 
-.foot-title {
-  font-size: clamp(30px, 5vw, 48px);
-  margin-bottom: 14px;
-}
-
-.contact-link {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 15px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--rule);
-  color: var(--ink);
-}
-
-.contact-link .lab {
-  color: var(--ink-soft);
-}
-
-.contact-link .arr {
-  color: var(--accent);
-  flex-shrink: 0;
-  opacity: 0;
-  transform: translateX(-6px);
-  transition: opacity 0.2s, transform 0.2s;
-}
-
-a.contact-link:hover {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-a.contact-link:hover .arr {
-  opacity: 1;
-  transform: none;
-}
-
-/* On touch there is no hover — keep the affordance always visible */
-@media (hover: none) {
-  .contact-link .arr {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.colophon {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 42px;
-  color: var(--ink-soft);
-  font-size: 13px;
-  letter-spacing: 0.05em;
-  font-family: 'JetBrains Mono', monospace;
-}
-
-@media (max-width: 600px) {
-  .colophon { flex-direction: column; align-items: center; text-align: center; gap: 6px; margin-top: 28px; }
-  /* full-width rows on mobile: push the arrow to the trailing edge */
-  .contact-link { font-size: 14px; padding: 16px 0; justify-content: space-between; }
-  .foot-title { margin-bottom: 8px; }
-}
-
-@media (max-width: 400px) {
-  .contact-link { font-size: 12.5px; overflow-wrap: break-word; word-break: break-all; }
-  .colophon { font-size: 11.5px; }
+/* Room for the back-to-top button. */
+@media (max-width: 1100px) {
+  .foot { padding-bottom: 88px; }
 }
 </style>

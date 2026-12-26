@@ -28,6 +28,9 @@ function resolveDark() {
 function render() {
   if (typeof document !== 'undefined') {
     document.documentElement.setAttribute('data-theme', resolveDark() ? 'dark' : 'light')
+    // The browser bar follows the chosen theme, not only the system one.
+    const paper = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()
+    if (paper) document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = paper })
   }
 }
 

@@ -61,6 +61,9 @@ html {
   overflow-x: clip;
 }
 
+/* Vuetify 4 dropped the uppercase button labels; keep them. */
+.v-btn { text-transform: uppercase; letter-spacing: 0.0893em; }
+
 /* Blueprint frame. Geometry tokens: the page column width and the dot step.
    The dots land on the rails because half the frame is a whole number of
    steps (440 = 20 × 22). The 960px breakpoints below are --frame plus margin. */

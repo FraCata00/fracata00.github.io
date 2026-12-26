@@ -45,6 +45,7 @@ import { openSource } from '../data/portfolio'
   font-family: 'Fraunces Variable', serif !important;
   font-weight: 600;
   font-size: 23px !important;
+  line-height: 1.6;
   color: var(--ink);
   padding-bottom: 2px;
 }

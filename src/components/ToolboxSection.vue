@@ -6,7 +6,7 @@ const { t, tm } = useI18n()
 
 <template>
   <section id="toolbox" v-reveal>
-    <div class="sec-label"><span class="n">$</span> {{ t('ui.sections.toolbox') }}</div>
+    <h2 class="sec-label"><span class="n">$</span> {{ t('ui.sections.toolbox') }}</h2>
     <v-row>
       <v-col v-for="g in tm('toolbox')" :key="g.h" cols="12" sm="6" md="3">
         <h3 class="tw-font-mono tw-text-[12px] tw-tracking-[0.12em] tw-uppercase tw-text-accent tw-mb-1.5">

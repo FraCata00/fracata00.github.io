@@ -12,7 +12,7 @@ const mocks = { assignments: MockAssignments, phones: MockPhones, chart: MockCha
 
 <template>
   <section id="work" v-reveal>
-    <div class="sec-label"><span class="n">§</span> {{ t('ui.sections.projects') }}</div>
+    <h2 class="sec-label"><span class="n">§</span> {{ t('ui.sections.projects') }}</h2>
 
     <article v-for="p in tm('projects')" :key="p.title" class="project" :class="p.mock === 'phones' ? 'with-phones' : 'with-window'">
       <div class="intro">
@@ -48,7 +48,7 @@ const mocks = { assignments: MockAssignments, phones: MockPhones, chart: MockCha
 <style scoped>
 .project + .project { margin-top: 72px; padding-top: 64px; border-top: 1px solid var(--rule); }
 .ctx { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent2); margin-bottom: 10px; }
-h2 { font-size: clamp(28px, 5vw, 44px); line-height: 1.1; margin-bottom: 16px; text-wrap: balance; }
+.project h2 { font-size: clamp(28px, 5vw, 44px); line-height: 1.1; margin-bottom: 16px; text-wrap: balance; }
 .summary { font-size: 19px; max-width: 62ch; color: var(--ink-soft); }
 .shot { margin: 32px 0; }
 .note { margin-top: 14px; font-size: 13px; color: var(--ink-soft); text-align: center; }

@@ -6,7 +6,7 @@ const { t, tm } = useI18n()
 
 <template>
   <section id="oss" v-reveal>
-    <div class="sec-label"><span class="n">★</span> {{ t('ui.sections.openSource') }}</div>
+    <h2 class="sec-label"><span class="n">★</span> {{ t('ui.sections.openSource') }}</h2>
 
     <v-card v-for="o in tm('openSource')" :key="o.title" class="os-card mb-4" flat>
       <v-card-item>

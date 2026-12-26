@@ -87,7 +87,6 @@ const mocks = {
 }
 .ctx { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent2); margin-bottom: 12px; }
 h1 { font-size: clamp(32px, 7vw, 60px); line-height: 1.08; margin-bottom: 20px; text-wrap: balance; }
-h2 { font-weight: 400; }
 section > p, .decision > p { max-width: 66ch; }
 .shot { margin-top: 36px; }
 .note { margin-top: 14px; font-size: 13px; color: var(--ink-soft); text-align: center; }

@@ -20,13 +20,13 @@ import undrawDeveloper from '../assets/undraw_developer.svg'
         </div>
       </div>
       <div class="hero-text">
-        <div class="eyebrow">{{ profile.role }} · {{ profile.yoe }} · {{ profile.location }}</div>
+        <div class="eyebrow">{{ profile.role }}&nbsp;· {{ profile.yoe }}&nbsp;· {{ profile.location }}</div>
         <h1 class="display hero-title">
           Francesco builds the software behind <em>data-heavy</em> services.
         </h1>
         <p class="lede">
-          I'm a Python and Django developer in Turin. I work on products people use every day,
-          from the database to the web app to the phone in their hand.
+          I'm a full-stack developer in Turin, mostly with Python and Django. I work on products
+          people use every day, from the database to the web app to the phone in their hand.
         </p>
 
         <div class="tw-flex tw-flex-wrap tw-gap-3 tw-mt-7">

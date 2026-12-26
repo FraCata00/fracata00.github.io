@@ -227,6 +227,7 @@ code {
   text-transform: uppercase;
   color: var(--accent);
   margin-bottom: 22px;
+  text-wrap: balance;
 }
 
 .sec-label {

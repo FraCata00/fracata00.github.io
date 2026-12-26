@@ -10,7 +10,7 @@ import {
 export const profile = {
   name: "Francesco",
   surname: "Cataldo",
-  role: "Python · Django developer",
+  role: "Full-stack developer · Python\u00a0&\u00a0Django",
   yoe: "5+ yrs",
   location: "Turin, Italy",
   github: "https://github.com/FraCata00",
@@ -39,46 +39,42 @@ export const projects = [
     built: [
       "Billing for customers and interpreters, with rates that change by contract.",
       "Multi-date bookings that an interpreter can accept from a phone.",
-      "Contract renewals, with emails before a contract expires.",
+      "Contract renewal from the web app, with emails before a contract expires.",
       "In-app notifications, PDF exports and an interface in three languages.",
     ],
     stack: ["Django", "PostgreSQL", "Celery", "Nuxt 4"],
-    mock: "browser",
+    mock: "assignments",
+    note: "Private client software: this screen is redrawn, simplified on purpose, with invented data.",
     details: [
       {
-        title: "A billing engine you can reason about",
+        title: "Billing rules that name what is missing",
         rows: [
           {
             k: "Problem",
-            v: "The fee calculation on a core model had grown into deeply nested conditionals. Adding a rule meant reading the whole branch tree, and edge cases were leaking: an <code>AttributeError</code> on null contracts and a silent overwrite where one branch quietly clobbered another's result.",
+            v: "The amount for a meeting depends on its contract: in person or by video, on a working day, a holiday or in an emergency, by the hour or by the day, plus rounding and travel time.",
           },
           {
             k: "Constraints",
-            v: "Billing is money — behaviour had to stay identical for existing contracts while the structure changed underneath. No regressions, full coverage with <code>pytest</code> + <code>factory_boy</code>.",
+            v: "A change to a contract must not alter amounts already invoiced.",
           },
           {
             k: "Approach",
-            v: "Replaced the conditional tree with a lookup-dict dispatch keyed on the contract's billing type, raised an explicit <code>MissingRateError</code> instead of failing implicitly, and added guards for every nullable field on the path.",
+            v: "For customers, one method picks the rate and another computes the amount. If the contract has no such rate, <code>MissingRateError</code> says which one. When a customer rate changes, only completed meetings not yet invoiced are recalculated.",
           },
           {
             k: "Outcome",
-            v: "Adding a billing rule is now one dictionary entry plus one test. The null-contract crash and the silent-overwrite bug are gone, and the method reads top to bottom.",
+            v: "A missing customer rate is logged by name, and the other meetings are still recalculated.",
           },
         ],
-        caption: "billing/models.py — Booking.compute_amount",
+        caption: "Simplified example with invented names",
         code: [
-          '<span class="tc"># before — a branch tree nobody wanted to touch</span>',
-          '<span class="tk">def</span> <span class="tf">compute_amount</span>(self):',
-          '    <span class="tk">if</span> self.contract:',
-          '        <span class="tk">if</span> self.contract.kind == <span class="ts">"A"</span>:',
-          '            <span class="tk">if</span> self.service: ...   <span class="tc"># and on, and on</span>',
-          "",
-          '<span class="tc"># after — explicit dispatch + a real error</span>',
-          '<span class="tk">def</span> <span class="tf">compute_amount</span>(self):',
-          '    <span class="tk">if</span> self.contract <span class="tk">is</span> <span class="tn">None</span>:',
-          '        <span class="tk">raise</span> <span class="tf">MissingRateError</span>(self)',
-          "    handler = self._RATE_HANDLERS.get(self.contract.kind)",
-          '    <span class="tk">return</span> handler(self) <span class="tk">if</span> handler <span class="tk">else</span> self._default_rate()',
+          '<span class="tk">def</span> <span class="tf">recalculate</span>(contract):',
+          '    <span class="tc"># amounts already invoiced are never touched</span>',
+          '    <span class="tk">for</span> booking <span class="tk">in</span> contract.bookings.filter(invoice=<span class="tn">None</span>):',
+          '        <span class="tk">try</span>:',
+          "            booking.update_amount()",
+          '        <span class="tk">except</span> <span class="tf">MissingRateError</span> <span class="tk">as</span> error:',
+          '            log.warning(<span class="ts">"Booking %s skipped: %s"</span>, booking.id, error)',
         ].join("\n"),
       },
       {
@@ -86,15 +82,15 @@ export const projects = [
         rows: [
           {
             k: "Problem",
-            v: "Checking whether an interpreter was free loaded all their assignments and compared them in Python. List pages ran extra queries for every row.",
+            v: "When an interpreter accepts a meeting, the platform has to know whether they are already busy at that time.",
           },
           {
             k: "Approach",
-            v: "The check became a <code>tstzrange</code> overlap inside a single <code>EXISTS</code>. Per-row lookups became annotated subqueries, and list responses carry only the fields the page shows.",
+            v: "PostgreSQL compares the time ranges with <code>tstzrange</code>, in a query that stops at the first overlap. The list of interpreters also gets availability from the database: two <code>EXISTS</code> subqueries in the main query instead of extra queries for every row.",
           },
           {
             k: "Outcome",
-            v: "Availability takes one query, however long the interpreter's history is.",
+            v: "The check takes one query per date, however long the interpreter's history is.",
           },
         ],
       },
@@ -105,15 +101,85 @@ export const projects = [
     ctx: "Phone interpreting app · iOS and Android",
     summary:
       "Interpreters take calls wherever they are. The app tells them which language is needed, connects the call and keeps their history.",
-    part: "I work on it with a mobile team. My focus is the interface and the tests; colleagues built most of the calling engine.",
+    part: "I work on it with a mobile team. My focus is the interface and its tests. Colleagues built most of the calling engine and extended the call tests.",
     built: [
       "One clear screen for the whole call, from ringing to hanging up.",
       "A redesigned home, profile and call history.",
-      "A first-run tutorial and user guides.",
-      "Automated tests that place real calls on a test server.",
+      "A user guide for interpreters.",
+      "The first automated tests that place real calls on a test server.",
     ],
     stack: ["Flutter", "Dart", "Patrol"],
     mock: "phones",
+    note: "Redrawn screens with invented data.",
+  },
+  {
+    title: "From the sensor to the chart",
+    ctx: "Structural monitoring platform · web",
+    summary:
+      "Sensors on bridges and buildings record how a structure behaves over time. The platform collects the readings, corrects them and turns them into charts that engineers can check.",
+    part: "I built the core of the backend: the data model, the corrections and the first chart API. Colleagues built the web interface, the alerts, the reports and the file imports.",
+    built: [
+      "Chart data by sensor and period, with export to Excel.",
+      "Corrections that recalculate past readings in the background.",
+      "Accepted ranges, so a reading outside its limits is flagged.",
+      "Import and export of sensor setups in Excel and JSON.",
+    ],
+    stack: ["Django", "PostgreSQL", "Celery"],
+    mock: "chart",
+    note: "Private client software: this screen is redrawn, simplified on purpose, with invented data.",
+    details: [
+      {
+        title: "Charts built by the database",
+        rows: [
+          {
+            k: "Problem",
+            v: "A chart can cover several sensors over a long period, with one value for every reading.",
+          },
+          {
+            k: "Approach",
+            v: "PostgreSQL builds the series of each sensor with <code>json_agg</code>. Python only rounds the values, and <code>orjson</code> encodes the response. The same endpoint also produces the Excel file.",
+          },
+          {
+            k: "Outcome",
+            v: "A chart does not need a Django object for every reading.",
+          },
+        ],
+      },
+      {
+        title: "Correcting the past without losing it",
+        rows: [
+          {
+            k: "Problem",
+            v: "When a sensor is reset, its readings from that date on need a correction, while new ones keep arriving.",
+          },
+          {
+            k: "Approach",
+            v: "A correction never overwrites the original values: corrected ones live in their own table. A Celery task recalculates them, and a new correction is refused while another is running on the same sensor. The operator chooses how it combines with later corrections.",
+          },
+          {
+            k: "Outcome",
+            v: "The recalculated values are saved all together or not at all, and the original values stay available to compare.",
+          },
+        ],
+      },
+      {
+        title: "Removing indexes nobody used",
+        rows: [
+          {
+            k: "Problem",
+            v: "Five indexes on the busiest table were updated on every new reading. Were they worth it?",
+          },
+          {
+            k: "Approach",
+            v: "Production statistics showed that no query had used them in about two months. I removed them with <code>DROP INDEX CONCURRENTLY</code>, so readings could keep arriving.",
+          },
+          {
+            k: "Outcome",
+            v: "They took up more than half of the table's index space. Every new reading now needs five fewer index writes.",
+          },
+        ],
+      },
+    ],
   },
 ];
 
@@ -140,82 +206,15 @@ export const mockPhones = {
   incoming: { lang: "Arabic", topic: "Healthcare" },
 };
 
-export const moreWork = [
-  {
-    title: "Charts over millions of sensor readings",
-    ctx: "Industrial IoT telemetry platform · Django + PostgreSQL",
-    summary:
-      "Dashboards that used to time out on long periods now open.",
-    details: [
-      {
-        rows: [
-          {
-            k: "Problem",
-            v: "A chart endpoint backed an Apache ECharts dashboard over large time windows. Building one Python object per data point and serialising with the default JSON encoder dominated both request time and memory.",
-          },
-          {
-            k: "Approach",
-            v: "Pushed aggregation into PostgreSQL with <code>json_agg</code> so the database returns chart-ready JSON, swapped the encoder for <code>orjson</code>, and streamed the payload with <code>StreamingHttpResponse</code> instead of buffering it. Profiled with <code>EXPLAIN ANALYZE</code> and added partial + covering indexes for the hot access pattern.",
-          },
-          {
-            k: "Outcome",
-            v: "The endpoint stopped allocating per-point objects, peak memory dropped, and wide windows that previously timed out now return comfortably.",
-          },
-        ],
-        chips: [
-          "<b>json_agg</b> · aggregation in PG",
-          "<b>orjson</b> · faster encode",
-          "<b>StreamingHttpResponse</b> · no buffering",
-          "<b>partial + covering indexes</b>",
-        ],
-      },
-    ],
-  },
-  {
-    title: "Correcting sensor history safely",
-    ctx: "Telemetry corrections · Celery + PostgreSQL",
-    summary:
-      "When a sensor is recalibrated, its past readings are recalculated without disturbing the live ones.",
-    details: [
-      {
-        rows: [
-          {
-            k: "Problem",
-            v: "Applying an offset to a sensor means recomputing a large set of adjusted readings — a slow, write-heavy job that must not corrupt data if it runs twice or overlaps with live ingestion.",
-          },
-          {
-            k: "Approach",
-            v: "Built a Celery task chain that recomputes adjusted readings in bounded batches, takes <code>select_for_update</code> locks on the affected rows, and routes writes through custom managers. Bulk deletions run as batched raw SQL rather than one unbounded statement.",
-          },
-          {
-            k: "Outcome",
-            v: "Offset changes apply reliably under concurrent load, with predictable batch sizes instead of one giant transaction.",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    title: "A local AI that suggests sensor settings",
-    ctx: "Assisted configuration · Ollama + Qwen 2.5",
-    summary:
-      "Operators start from a proposal instead of a blank form, and no data leaves the network.",
-    details: [
-      {
-        rows: [
-          {
-            k: "Idea",
-            v: "Operators were setting offset parameters by hand. I wired up a small agent running Qwen 2.5 locally through Ollama's OpenAI-compatible endpoint to read recent telemetry and propose offset values — keeping data on-prem and inference private.",
-          },
-          {
-            k: "Outcome",
-            v: "A faster first-pass configuration with no third-party API and no data leaving the network.",
-          },
-        ],
-      },
-    ],
-  },
-];
+export const mockChart = {
+  alt: "Recreated screen of the platform: a chart of two sensors over a month, with the accepted range and one reading flagged outside it.",
+  nav: ["Structures", "Sensors", "Charts", "Corrections"],
+  title: "North span, tilt",
+  series: ["Sensor A", "Sensor B"],
+  limit: "Accepted range",
+  flag: "Outside range",
+  ticks: ["1 May", "8 May", "15 May", "22 May", "29 May"],
+};
 
 export const toolbox = [
   {
@@ -233,9 +232,8 @@ export const toolbox = [
     h: "Data",
     items: [
       "PostgreSQL",
-      "TimescaleDB",
-      "Partial / covering indexes",
-      "EXPLAIN ANALYZE",
+      "Partial indexes",
+      "EXPLAIN",
       "json_agg / orjson",
     ],
   },

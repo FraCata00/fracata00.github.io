@@ -5,7 +5,6 @@ import { useAppTheme } from './composables/useAppTheme'
 import AppBar from './components/AppBar.vue'
 import HeroSection from './components/HeroSection.vue'
 import ProjectsSection from './components/ProjectsSection.vue'
-import MoreWork from './components/MoreWork.vue'
 import ToolboxSection from './components/ToolboxSection.vue'
 import OpenSource from './components/OpenSource.vue'
 import ContactFooter from './components/ContactFooter.vue'
@@ -27,7 +26,6 @@ watch(isDark, dark => {
       <v-container class="content page">
         <HeroSection />
         <ProjectsSection />
-        <MoreWork />
         <ToolboxSection />
         <OpenSource />
         <ContactFooter />

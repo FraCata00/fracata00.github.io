@@ -1,15 +1,18 @@
 <script setup>
 import { projects } from '../data/portfolio'
-import MockBrowser from './MockBrowser.vue'
+import MockAssignments from './MockAssignments.vue'
+import MockChart from './MockChart.vue'
 import MockPhones from './MockPhones.vue'
 import TechDetails from './TechDetails.vue'
+
+const mocks = { assignments: MockAssignments, phones: MockPhones, chart: MockChart }
 </script>
 
 <template>
   <section id="work" v-reveal>
     <div class="sec-label"><span class="n">§</span> Selected projects</div>
 
-    <article v-for="p in projects" :key="p.title" class="project" :class="`with-${p.mock}`">
+    <article v-for="p in projects" :key="p.title" class="project" :class="p.mock === 'phones' ? 'with-phones' : 'with-window'">
       <div class="intro">
         <p class="ctx">{{ p.ctx }}</p>
         <h2 class="display">{{ p.title }}</h2>
@@ -17,8 +20,8 @@ import TechDetails from './TechDetails.vue'
       </div>
 
       <div class="shot">
-        <component :is="p.mock === 'browser' ? MockBrowser : MockPhones" />
-        <p class="note">Recreated screens, invented data</p>
+        <component :is="mocks[p.mock]" />
+        <p class="note">{{ p.note }}</p>
       </div>
 
       <div class="body">
@@ -52,8 +55,8 @@ li { position: relative; padding: 0 0 8px 20px; }
 li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
 .stack { font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: var(--ink-soft); }
 
-.with-browser .body { display: grid; grid-template-columns: 2fr 3fr; gap: 20px 44px; }
-.with-browser .body > .stack, .with-browser .body > .tech { grid-column: 1 / -1; margin-top: 0; }
+.with-window .body { display: grid; grid-template-columns: 2fr 3fr; gap: 20px 44px; }
+.with-window .body > .stack, .with-window .body > .tech { grid-column: 1 / -1; margin-top: 0; }
 
 .with-phones .body { display: grid; gap: 20px; }
 @media (min-width: 769px) {
@@ -63,7 +66,7 @@ li::before { content: '→'; position: absolute; left: 0; color: var(--accent); 
 }
 
 @media (max-width: 768px) {
-  .with-browser .body { grid-template-columns: minmax(0, 1fr); }
+  .with-window .body { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
   .summary { font-size: 17px; }

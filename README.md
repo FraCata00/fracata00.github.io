@@ -32,7 +32,8 @@ src/
 ├── directives/reveal.js   # v-reveal: IntersectionObserver fade-in
 ├── plugins/vuetify.js     # Vuetify instance + editorial theme
 ├── App.vue, main.js       # the home page
-├── InterpretingPlatform.vue, interpreting-platform.js  # its case-study page
+├── CaseStudy.vue          # template shared by the case-study pages
+├── <slug>.js              # entry of each case-study page
 └── mountPage.js           # setup shared by all pages
 ```
 

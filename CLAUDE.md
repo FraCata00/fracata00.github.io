@@ -11,7 +11,7 @@ Francesco Cataldo's portfolio: a static site (Vue 3, Vuetify, Tailwind 3, Vite) 
 - The repo and its history are public. Describe client work anonymously: the domain and the problem, with invented code and generic model names.
 - Site copy is in English and lives in `src/data/portfolio.js`. The hero title and lede are the exception: they are in `HeroSection.vue`.
 - The role and stack are repeated in the `<head>` of `index.html` (meta tags, JSON-LD) and in the social image (`scripts/og-preview.svg`, exported to `public/preview.png`). Change them together.
-- A long case study has its own page, a real HTML file without a router: `work/<slug>/index.html` (its own meta tags and the same CSP), an entry in `vite.config.js`, a root component that uses `PageShell.vue`, a URL in `public/sitemap.xml` and a social image. In `projects`, `page` links to it and replaces `details`.
+- A long case study has its own page, a real HTML file without a router: `work/<slug>/index.html` (its own meta tags and the same CSP), an entry in `vite.config.js`, an entry script `src/<slug>.js` that passes its text from `portfolio.js` to `CaseStudy.vue`, a URL in `public/sitemap.xml` and a social image. In `projects`, `page` links to it and replaces `details`.
 - `projects` is written for any reader, HR included. Technical text goes in `details`, closed by default. The screens (`Mock*.vue`) are recreated with invented data.
 - To add or rewrite a case study, use the `case-study` skill.
 

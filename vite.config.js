@@ -2,27 +2,28 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vuetify from 'vite-plugin-vuetify'
 
-// `base: './'` keeps asset paths relative so the build works whether it is served
-// from a user/organisation page (user.github.io) or a project page (user.github.io/repo/).
-export default defineConfig({
-  base: './',
-  // Every HTML page of the site is an entry point.
+// The case studies: work/<slug>/, it/work/<slug>/ and src/<slug>.js.
+const caseStudies = ['interpreting-platform', 'monitoring-platform']
+
+// Every HTML page of the site is an entry point.
+const pages = ['', 'it/'].flatMap(lang => [
+  `${lang}index.html`,
+  ...caseStudies.map(slug => `${lang}work/${slug}/index.html`),
+])
+
+// The scripts of those pages, built a second time for scripts/prerender.js.
+const scripts = ['main', ...caseStudies].map(name => `src/${name}.js`)
+
+export default defineConfig(({ isSsrBuild }) => ({
   build: {
-    rolldownOptions: {
-      input: {
-        index: 'index.html',
-        'interpreting-platform': 'work/interpreting-platform/index.html',
-        'monitoring-platform': 'work/monitoring-platform/index.html',
-        'it-index': 'it/index.html',
-        'it-interpreting-platform': 'it/work/interpreting-platform/index.html',
-        'it-monitoring-platform': 'it/work/monitoring-platform/index.html',
-      },
-    },
+    rolldownOptions: { input: isSsrBuild ? scripts : pages },
+    copyPublicDir: !isSsrBuild,
   },
+  ssr: { noExternal: ['vuetify'] },
   // Only the Composition API of vue-i18n is used: leave the legacy one out of the bundle.
   define: { __VUE_I18N_LEGACY_API__: false },
   plugins: [
     vue(),
     vuetify({ autoImport: true }),
   ],
-})
+}))

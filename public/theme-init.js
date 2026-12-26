@@ -10,4 +10,6 @@
   var dark = m === 'dark' ||
     (m !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  // English pages offer the Italian version to browsers set to Italian (PageShell.vue).
+  if (navigator.language.startsWith('it')) document.documentElement.setAttribute('data-suggest-it', '');
 })();

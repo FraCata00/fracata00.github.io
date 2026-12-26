@@ -10,6 +10,8 @@ export default {
       el.classList.add('reveal', 'reveal-in')
       return
     }
+    // Already on screen in the prerendered page: hiding it now would flicker.
+    if (el.getBoundingClientRect().top < window.innerHeight) return
     el.classList.add('reveal')
     const io = new IntersectionObserver(
       (entries) => {

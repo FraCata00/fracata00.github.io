@@ -19,7 +19,6 @@ const saved = readSaved()
 
 // system | light | dark
 const mode = ref(['light', 'dark', 'system'].includes(saved) ? saved : 'system')
-const isDark = ref(false)
 
 function resolveDark() {
   if (mode.value === 'system') return media ? media.matches : false
@@ -27,9 +26,8 @@ function resolveDark() {
 }
 
 function render() {
-  isDark.value = resolveDark()
   if (typeof document !== 'undefined') {
-    document.documentElement.setAttribute('data-theme', isDark.value ? 'dark' : 'light')
+    document.documentElement.setAttribute('data-theme', resolveDark() ? 'dark' : 'light')
   }
 }
 
@@ -50,5 +48,5 @@ function setMode(next) {
 render()
 
 export function useAppTheme() {
-  return { mode, isDark, setMode }
+  return { mode, setMode }
 }

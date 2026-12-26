@@ -6,21 +6,29 @@ Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind
 
 `npm run lint` and `npm run build` are what CI runs; there is no test suite. A second workflow, `security.yml`, scans dependencies and secrets with Trivy. For a visual change, also look at `npm run preview` at 390×844 and 1280×800, in light and dark, with an empty console.
 
+## Prerendering
+
+`npm run build` also renders every page in Node, and `scripts/prerender.js` writes the result into its HTML file. In the browser, Vue hydrates that HTML.
+
+- Use `window`, `document` and `navigator` only in `onMounted`, in event handlers or behind a check: component setup also runs in Node.
+- The first render must be the same for every visitor. What depends on the theme, the browser language or the screen is set by CSS, by `public/theme-init.js` or after mounting.
+- The dev server does not prerender. Check hydration with `npm run build` and `npm run preview`: the console must be empty.
+
 ## Content
 
 - The repo and its history are public. Describe client work anonymously: the domain and the problem, with invented code and generic model names.
-- The site is in English (`/`) and Italian (`/it/`). All the copy lives in `src/data/en.js` and `src/data/it.js`, which have the same keys: change them together (`npm run lint` fails if a key is missing). `src/i18n.js` sets the vue-i18n locale from the `lang` of the page. Use `t()` for single strings and `tm()` for lists and objects; `t()` treats `{`, `}`, `@` and `|` as syntax, `tm()` returns them as they are.
+- The site is in English (`/`) and Italian (`/it/`). All the copy lives in `src/data/en.js` and `src/data/it.js`, which have the same keys: change them together (`npm run lint` fails if a key is missing). `src/mountPage.js` sets the vue-i18n locale from the `lang` of the page. Use `t()` for single strings and `tm()` for lists and objects; `t()` treats `{`, `}`, `@` and `|` as syntax, `tm()` returns them as they are.
 - The technical `details` stay in English on the Italian pages too.
 - The role and stack are repeated in the `<head>` of `index.html` and `it/index.html` (meta tags, JSON-LD) and in the social images (`scripts/og-preview*.svg`, exported to `public/preview*.png`). Change them together.
-- A long case study has its own page, a real HTML file per language without a router: `work/<slug>/index.html` and `it/work/<slug>/index.html` (their own meta tags, `hreflang` links and the same CSP), their entries in `vite.config.js`, an entry script `src/<slug>.js` that passes the key of its text to `CaseStudy.vue`, both URLs in `public/sitemap.xml` and a social image per language. In `projects`, `page` links to it and replaces `details`.
+- A long case study has its own page, a real HTML file per language without a router: `work/<slug>/index.html` and `it/work/<slug>/index.html` (their own meta tags, `hreflang` links and the same CSP), the slug in `vite.config.js`, an entry script `src/<slug>.js` that passes the key of its text to `CaseStudy.vue`, both URLs in `public/sitemap.xml` and a social image per language. In `projects`, `page` links to it and replaces `details`.
 - `projects` is written for any reader, HR included. Technical text goes in `details`, closed by default. The screens (`Mock*.vue`) are recreated with invented data.
 - To add or rewrite a case study, use the `case-study` skill.
 
 ## Styling
 
-- Colours are the CSS variables at the top of `src/assets/main.css`. Tailwind maps to them, but `src/plugins/vuetify.js` and `public/404.html` hold copies: update all three.
+- Colours are the CSS variables at the top of `src/assets/main.css`. Tailwind maps to them. Update the copies too: `src/plugins/vuetify.js` (light), the Vuetify block in `main.css` (dark) and `public/404.html`.
 - Tailwind classes take the `tw-` prefix, because unprefixed utilities belong to Vuetify.
-- Dark mode is `data-theme` on `<html>`. The variables switch by themselves, so `dark:` variants are rarely needed.
+- Dark mode is `data-theme` on `<html>`, for Vuetify too: its theme never changes. The variables switch by themselves, so `dark:` variants are rarely needed.
 - `.page > *` draws the divider and the section number. A new section only has to be a direct child of `PageShell` in `App.vue`, plus a link in `AppBar.vue`.
 - Icons are imported one by one from `@mdi/js`; the MDI webfont is not installed.
 

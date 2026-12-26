@@ -70,4 +70,4 @@ To change a text, edit it in both `src/data/en.js` and `src/data/it.js`.
 
 ## License
 
-The code is under the [MIT License](LICENSE). The texts are © Francesco Cataldo. The colours are from [gruvbox](https://github.com/morhetz/gruvbox).
+The code is under the [MIT License](LICENSE). The texts are © Francesco Cataldo. The product screens in `public/shots/` belong to Spinforward or its clients: the licence does not cover them. The colours are from [gruvbox](https://github.com/morhetz/gruvbox).

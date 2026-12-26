@@ -1,12 +1,14 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
 import * as code from '../data/code'
+import { shots } from '../shots'
 import { keepDots } from '../keepDots'
 import CodeReveal from './CodeReveal.vue'
 import MockAssignments from './MockAssignments.vue'
 import MockChart from './MockChart.vue'
 import MockPhones from './MockPhones.vue'
 import MockRecording from './MockRecording.vue'
+import RealShot from './RealShot.vue'
 import TechDetails from './TechDetails.vue'
 
 const { t, tm } = useI18n()
@@ -28,8 +30,9 @@ const screens = {
       <p class="lede">{{ p.summary }}</p>
 
       <div class="shot">
-        <CodeReveal :code="screens[p.mock].code" :title="p.title" :label="t('ui.code.label', { title: p.title })" :note="p.note">
-          <component :is="screens[p.mock].mock" />
+        <CodeReveal :code="screens[p.mock].code" :title="p.title" :label="t('ui.code.label', { title: p.title })" :note="shots[p.mock] ? t('realScreens.note') : p.note">
+          <RealShot v-if="shots[p.mock]" :shot="shots[p.mock].main" :alt="t(`realScreens.${p.mock}.main`)" />
+          <component :is="screens[p.mock].mock" v-else />
         </CodeReveal>
       </div>
 

@@ -629,6 +629,23 @@ export const mockRecording = {
   ],
 };
 
+export const realScreens = {
+  note: "Real screen, in Italian, with invented data. © Spinforward",
+  rights: "The product screens belong to Spinforward or its clients. The MIT licence of this site does not cover them.",
+  assignments: {
+    main: "Today's meetings: time, organisation, language and status",
+    second: "The list of meetings, with customer, language and interpreter",
+  },
+  phones: {
+    main: "The home of the app and an incoming call for Arabic",
+    second: "The call history and a call in progress",
+  },
+  chart: {
+    main: "The tilt of a pier over time, with a spike on 8 December",
+    second: "The table with the readings of each sensor",
+  },
+};
+
 export const toolbox = [
   {
     h: "Backend",

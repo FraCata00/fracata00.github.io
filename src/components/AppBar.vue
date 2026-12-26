@@ -99,7 +99,7 @@ onUnmounted(() => {
   <v-app-bar flat color="background" class="appbar" height="62">
     <v-container class="content d-flex align-center py-0">
       <a v-if="home" class="brand" :href="home">{{ profile.name }} {{ profile.surname }}</a>
-      <button v-else type="button" class="brand" :aria-label="t('ui.backToTop')" @click="scrollToTop">
+      <button v-else type="button" class="brand" :aria-label="`${profile.name} ${profile.surname}, ${t('ui.backToTop')}`" @click="scrollToTop">
         {{ profile.name }} {{ profile.surname }}
       </button>
       <v-chip size="small" variant="tonal" color="primary" label class="ml-3 otw" :append-icon="mdiPasta">
@@ -116,7 +116,7 @@ onUnmounted(() => {
       </nav>
       <v-spacer />
       <a class="lang-switch" :href="otherPage.href" :hreflang="otherPage.lang" :lang="otherPage.lang"
-        :aria-label="otherPage.lang === 'it' ? 'Italiano' : 'English'">{{ otherPage.lang }}</a>
+        :aria-label="otherPage.lang === 'it' ? 'IT, Italiano' : 'EN, English'">{{ otherPage.lang }}</a>
       <v-menu location="bottom end" offset="6" z-index="2460">
         <template #activator="{ props: activator }">
           <v-btn v-bind="activator" class="options-btn" :icon="mdiDotsHorizontal" variant="text" color="primary"

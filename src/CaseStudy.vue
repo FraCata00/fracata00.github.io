@@ -3,11 +3,8 @@ import { mdiArrowLeft, mdiArrowRight } from '@mdi/js'
 import { useI18n } from 'vue-i18n'
 import PageShell from './components/PageShell.vue'
 import FlowDiagram from './components/FlowDiagram.vue'
-import MockAssignments from './components/MockAssignments.vue'
-import MockChart from './components/MockChart.vue'
 import MockCorrection from './components/MockCorrection.vue'
 import MockPayment from './components/MockPayment.vue'
-import MockPhones from './components/MockPhones.vue'
 import MockRecording from './components/MockRecording.vue'
 import RealShot from './components/RealShot.vue'
 import TechDetails from './components/TechDetails.vue'
@@ -30,11 +27,8 @@ const slug = props.name.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`)
 const next = pages[(pages.findIndex(p => p.page.endsWith(`/${slug}/`)) + 1) % pages.length]
 
 const mocks = {
-  assignments: MockAssignments,
   payment: MockPayment,
-  chart: MockChart,
   correction: MockCorrection,
-  phones: MockPhones,
   recording: MockRecording,
 }
 </script>

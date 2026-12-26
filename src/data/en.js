@@ -1,8 +1,6 @@
 import {
-  mdiAccountGroupOutline,
   mdiGithub,
   mdiLanguagePython,
-  mdiVideoOutline,
 } from "@mdi/js";
 
 // All the English content. it.js has the same exports in Italian: change them together.
@@ -46,6 +44,8 @@ export const hero = {
   note: "Invented code and data",
   slider: "Move the divider between the code and the chart",
   chart: "Chart with the readings of five sensors over a month. One reading is outside the limits.",
+  flag: "Outside range",
+  ticks: ["1 May", "8 May", "15 May", "22 May"],
 };
 
 export const profile = {
@@ -75,7 +75,6 @@ export const projects = [
     ],
     stack: ["Django", "PostgreSQL", "Celery", "Nuxt 4"],
     mock: "assignments",
-    note: "Private client software: a simplified, redrawn screen. Code and data are invented.",
     page: "./work/interpreting-platform/",
   },
   {
@@ -92,7 +91,6 @@ export const projects = [
     ],
     stack: ["Flutter", "Dart", "Patrol"],
     mock: "phones",
-    note: "Redrawn screens. Code and data are invented.",
     page: "./work/interpreter-app/",
   },
   {
@@ -109,7 +107,6 @@ export const projects = [
     ],
     stack: ["Django", "PostgreSQL", "Celery"],
     mock: "chart",
-    note: "Private client software: a simplified, redrawn screen. Code and data are invented.",
     page: "./work/monitoring-platform/",
   },
   {
@@ -337,7 +334,6 @@ export const interpreterApp = {
   mock: "phones",
   summary:
     "Interpreters take calls wherever they are. The app tells them which language is needed, connects the call and keeps their history.",
-  note: "Redrawn screens. Code and data are invented.",
   flow: {
     steps: ["Request", "Ringing", "Acceptance", "Conversation"],
     results: ["Call history"],
@@ -544,20 +540,6 @@ export const callRecordings = {
 };
 
 // Invented data for the recreated screens. Never copy names from a client.
-export const mockAssignments = {
-  alt: "Recreated screen of the platform: the list of today's meetings, with time, customer, language and status.",
-  nav: ["Home", "Meetings", "Interpreters", "Contracts", "Billing"],
-  active: "Meetings",
-  title: "Today's meetings",
-  rows: [
-    { time: "09:00", who: "Riverside Hospital", lang: "Arabic", icon: mdiVideoOutline, status: "Assigned" },
-    { time: "10:30", who: "Northfield Town Hall", lang: "Ukrainian", icon: mdiAccountGroupOutline, status: "Assigned" },
-    { time: "12:00", who: "Oakwood Primary School", lang: "Mandarin", icon: mdiAccountGroupOutline, status: "Searching", waiting: true },
-    { time: "14:30", who: "Lakeside Clinic", lang: "French", icon: mdiVideoOutline, status: "Assigned" },
-    { time: "16:00", who: "Harbour Legal Aid", lang: "Bengali", icon: mdiVideoOutline, status: "Assigned" },
-  ],
-};
-
 export const mockPayment = {
   alt: "Recreated screen of the platform: the preview of a customer payment, with three meetings included, one left out and the total.",
   nav: ["Home", "Meetings", "Interpreters", "Contracts", "Billing"],
@@ -572,31 +554,6 @@ export const mockPayment = {
   ],
   totalLabel: "Total, 3 of 4 meetings",
   total: "€ 190.00",
-};
-
-export const mockPhones = {
-  alt: "Recreated screens of the app: the interpreter's home with recent calls, and an incoming call for Arabic.",
-  welcome: "Welcome back,",
-  user: "Sam Taylor",
-  connected: "Connected",
-  available: "Available",
-  recent: "Recent calls",
-  calls: [
-    { lang: "Arabic", when: "Today, 10:42", length: "12 min" },
-    { lang: "French", when: "Today, 09:15", length: "7 min" },
-  ],
-  incoming: { title: "Incoming call", lang: "Arabic", topic: "Healthcare", decline: "Decline", accept: "Accept" },
-};
-
-export const mockChart = {
-  alt: "Recreated screen of the platform: a chart of two sensors over a month, with the accepted range and one reading flagged outside it.",
-  nav: ["Structures", "Sensors", "Charts", "Corrections"],
-  active: "Charts",
-  title: "North span, tilt",
-  series: ["Sensor A", "Sensor B"],
-  limit: "Accepted range",
-  flag: "Outside range",
-  ticks: ["1 May", "8 May", "15 May", "22 May", "29 May"],
 };
 
 export const mockCorrection = {

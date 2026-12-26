@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Francesco Cataldo's portfolio: a static single-page site (Vue 3, Vuetify 3, Tailwind 3, Vite) in plain JavaScript, served by GitHub Pages. Pushing to `main` deploys it.
+Francesco Cataldo's portfolio: a static single-page site (Vue 3, Vuetify, Tailwind 3, Vite) in plain JavaScript, served by GitHub Pages. Pushing to `main` deploys it.
 
 ## Checks
 

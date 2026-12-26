@@ -63,7 +63,7 @@ To change a text, edit it in both `src/data/en.js` and `src/data/it.js`.
 
 ## CI and security
 
-- **`deploy.yml`** lints and builds every pull request. A push to `main` also publishes the site.
+- **`deploy.yml`** lints and builds every pull request, then opens the pages in Chrome with `npm run check`. If the check fails, its screenshots are attached to the run. A push to `main` also publishes the site.
 - **`security.yml`** runs [Trivy](https://trivy.dev) on pull requests, on `main` and every Monday. It fails on high and critical CVEs in the dependencies, build tools included, and on committed secrets.
 - Dependabot proposes updates every month. GitHub Actions are pinned to a commit SHA.
 - A Content Security Policy in every page allows only the site's own files.

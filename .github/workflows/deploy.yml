@@ -41,6 +41,21 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Check the pages in a browser
+        id: check
+        # Uses the Chrome already installed on the runner.
+        run: npm run check
+        timeout-minutes: 5
+
+      - name: Upload the screenshots
+        if: failure() && steps.check.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots
+          path: .screenshots
+          include-hidden-files: true
+          retention-days: 7
+
       - name: Upload Pages artifact
         # Only ship the artifact on pushes to main, not on PRs.
         if: github.event_name != 'pull_request'

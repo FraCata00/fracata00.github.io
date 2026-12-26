@@ -28,6 +28,7 @@ export const ui = {
   built: "What I built",
   readCase: "Read the case study →",
   allProjects: "← All projects",
+  nextProject: "Next project",
   so: "So",
   details: "Technical details",
   talk: { text: "Let's {em}.", em: "talk" },

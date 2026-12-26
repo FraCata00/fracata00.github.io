@@ -4,7 +4,8 @@ import { aliases, mdi } from 'vuetify/iconsets/mdi-svg'
 
 // SVG icon set: only the paths actually imported (from @mdi/js) ship in the bundle,
 // instead of the full ~3.6 MB Material Design Icons webfont.
-export default createVuetify({
+export const createPageVuetify = () => createVuetify({
+  ssr: true,
   icons: {
     defaultSet: 'mdi',
     aliases,

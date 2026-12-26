@@ -1,8 +1,7 @@
 <script setup>
-import { computed, ref, watch, onMounted, onUnmounted } from 'vue'
+import { computed, inject, ref, watch, onMounted, onUnmounted } from 'vue'
 import { mdiCheck, mdiDotsHorizontal, mdiGithub, mdiLinkedin, mdiMenu, mdiClose, mdiPasta, mdiWeatherSunny, mdiWeatherNight, mdiThemeLightDark } from '@mdi/js'
 import { useI18n } from 'vue-i18n'
-import { otherPage } from '../i18n'
 import { useAppTheme } from '../composables/useAppTheme'
 
 const props = defineProps({
@@ -12,6 +11,7 @@ const props = defineProps({
 
 const { t, tm } = useI18n()
 const profile = tm('profile')
+const otherPage = inject('otherPage')
 
 const { mode, setMode } = useAppTheme()
 
@@ -71,11 +71,14 @@ function onKey(e) {
   if (e.key === 'Escape') open.value = false
 }
 // Above this width the menu button is hidden, so an open menu could not be closed.
-const wide = window.matchMedia('(min-width: 861px)')
+let wide = null
 function onWide() {
   if (wide.matches) open.value = false
 }
-wide.addEventListener('change', onWide)
+onMounted(() => {
+  wide = window.matchMedia('(min-width: 861px)')
+  wide.addEventListener('change', onWide)
+})
 
 function setBackground(isOpen) {
   // lock scroll and keep the keyboard out of the page while the overlay is up

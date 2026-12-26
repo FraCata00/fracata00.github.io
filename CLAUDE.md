@@ -11,6 +11,7 @@ Francesco Cataldo's portfolio: a static single-page site (Vue 3, Vuetify, Tailwi
 - The repo and its history are public. Describe client work anonymously: the domain and the problem, with invented code and generic model names.
 - Site copy is in English and lives in `src/data/portfolio.js`. The hero title and lede are the exception: they are in `HeroSection.vue`.
 - The role and stack are repeated in the `<head>` of `index.html` (meta tags, JSON-LD) and in the social image (`scripts/og-preview.svg`, exported to `public/preview.png`). Change them together.
+- `projects` is written for any reader, HR included. Technical text goes in `details`, closed by default. The screens (`Mock*.vue`) are recreated with invented data.
 - To add or rewrite a case study, use the `case-study` skill.
 
 ## Styling
@@ -24,7 +25,7 @@ Francesco Cataldo's portfolio: a static single-page site (Vue 3, Vuetify, Tailwi
 ## Security
 
 - The CSP in `index.html` and `public/404.html` allows only the site's own files. Put scripts in a file, install fonts from Fontsource, and serve images from the repo.
-- `v-html` in `CaseStudies.vue` is safe because its content is written by hand in `portfolio.js`. Keep it for that content only.
+- `v-html` in `TechDetails.vue` is safe because its content is written by hand in `portfolio.js`. Keep it for that content only.
 - GitHub Actions are pinned to a commit SHA, with the version in a comment.
 - Files in `public/` are published as they are. Check PDFs and images for personal data and metadata first.
 

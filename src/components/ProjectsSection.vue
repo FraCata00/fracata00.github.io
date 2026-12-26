@@ -3,11 +3,12 @@ import { useI18n } from 'vue-i18n'
 import MockAssignments from './MockAssignments.vue'
 import MockChart from './MockChart.vue'
 import MockPhones from './MockPhones.vue'
+import MockRecording from './MockRecording.vue'
 import TechDetails from './TechDetails.vue'
 
 const { t, tm } = useI18n()
 
-const mocks = { assignments: MockAssignments, phones: MockPhones, chart: MockChart }
+const mocks = { assignments: MockAssignments, phones: MockPhones, chart: MockChart, recording: MockRecording }
 </script>
 
 <template>

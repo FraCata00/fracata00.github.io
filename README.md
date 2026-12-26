@@ -7,10 +7,11 @@
 
 <a href="https://fracata00.github.io"><img src="preview.png" width="49%" alt="Home page, light theme" /></a> <a href="https://fracata00.github.io"><img src="preview-dark.png" width="49%" alt="Home page, dark theme" /></a>
 
-A static site in English and Italian, with a home page and two case studies:
-[an interpreting services platform](https://fracata00.github.io/work/interpreting-platform/) and
-[a structural monitoring platform](https://fracata00.github.io/work/monitoring-platform/).
-The screens of client software are redrawn with invented data.
+A static site in English and Italian, with a home page and three case studies:
+[an interpreting services platform](https://fracata00.github.io/work/interpreting-platform/),
+[a structural monitoring platform](https://fracata00.github.io/work/monitoring-platform/) and
+[a phone recording analyser](https://fracata00.github.io/work/call-recordings/).
+The screens of private software are redrawn with invented data.
 
 ## Stack
 

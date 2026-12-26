@@ -115,6 +115,22 @@ export const projects = [
     note: "Private client software: a simplified, redrawn screen with invented data.",
     page: "./work/monitoring-platform/",
   },
+  {
+    title: "Did anyone answer?",
+    ctx: "Phone recording analysis · local tool",
+    summary:
+      "A recorded phone call can last for hours and be mostly menus and \"please hold\". This tool separates the recorded messages from what is probably a person, and shows a transcript you can listen to line by line.",
+    part: "I designed and built it on my own: the audio analysis, the API, the web page, the tests and the guide.",
+    built: [
+      "Recorded messages found by their sound, because they repeat.",
+      "A transcript that plays the call from the line you click.",
+      "Transcription and language model on the computer, with no outside services.",
+    ],
+    stack: ["Python", "FastAPI", "faster-whisper", "Nuxt 4"],
+    mock: "recording",
+    note: "Private tool: a simplified, redrawn screen with invented data.",
+    page: "./work/call-recordings/",
+  },
 ];
 
 // The page at work/interpreting-platform/.
@@ -317,6 +333,112 @@ export const monitoringPlatform = {
   ],
 };
 
+// The page at work/call-recordings/.
+export const callRecordings = {
+  title: "Did anyone answer?",
+  ctx: "Phone recording analysis · local tool · 2026",
+  mock: "recording",
+  summary:
+    "A recorded phone call can last for hours and be mostly menus and \"please hold\". This tool separates the recorded messages from what is probably a person, and shows a transcript you can listen to line by line.",
+  note: "Private tool: a simplified, redrawn screen with invented data.",
+  flow: {
+    steps: ["Recording", "Sounds and pauses", "Repetitions", "Transcription", "Text check"],
+    results: ["Timeline", "Transcript"],
+    text: "A recorded message sounds the same every time. A person doesn't.",
+  },
+  part: "I designed and built it on my own: the audio analysis, the API, the web page, the tests and the guide.",
+  decisions: [
+    {
+      title: "Look for repetition, not meaning",
+      problem:
+        "Words alone don't tell whether a person or a machine is speaking, and transcribing hours of audio is slow.",
+      so: "the tool compares the sounds first. Anything heard twice or more is a recorded message.",
+      trade: {
+        label: "The cost:",
+        text: "a message heard only once looks like a person. That's why \"live\" is always shown as an estimate, one click away from listening.",
+      },
+    },
+    {
+      title: "Transcribe each message once",
+      problem: "Transcription is the slow part, and a switchboard can repeat the same sentence thousands of times.",
+      so: "it transcribes one copy of each message, plus every unique sound. In a 24-hour recording a message can come back thousands of times: it is transcribed once.",
+      trade: {
+        label: "The cost:",
+        text: "a call with no repeats gains nothing.",
+      },
+    },
+    {
+      title: "When in doubt, it's a person",
+      problem: "A voicemail greeting is heard only once, but its words give it away.",
+      so: "a small, optional language model reads those texts. If unsure it must answer \"person\", because missing a person is worse than missing a message.",
+      trade: {
+        label: "The cost:",
+        text: "some recorded messages stay marked as live.",
+      },
+    },
+    {
+      title: "Recordings never leave the computer",
+      problem: "A phone call can contain private conversations.",
+      so: "transcription and the language model run locally, with no outside services.",
+      trade: {
+        label: "The cost:",
+        text: "the models have to be downloaded, and speed depends on the computer.",
+      },
+    },
+  ],
+  also: [
+    "The tests use synthetic audio: there are no real calls in the repository.",
+    "Audio is read in chunks, so even 24 hours don't fill the memory.",
+    "If the language model stops, the report still arrives, with a warning.",
+  ],
+  stack: ["Python", "FastAPI", "NumPy", "faster-whisper", "Ollama", "Nuxt 4"],
+  details: [
+    {
+      title: "Comparing sounds on a bad line",
+      rows: [
+        {
+          k: "Problem",
+          v: "Two copies of a message are never identical: the line loses packets, and each copy starts at a slightly different point.",
+        },
+        {
+          k: "Approach",
+          v: "Every 50 ms of audio becomes a spectrum of 32 bands. The comparison tries shifts of up to 0.3 s and keeps the best one. It takes the median difference, so a few damaged frames don't count.",
+        },
+      ],
+      caption: "Simplified example",
+      code: [
+        '<span class="tk">def</span> <span class="tf">distance</span>(a, b):  <span class="tc"># spectra: one row per 50 ms, 32 bands</span>',
+        '    best = np.inf',
+        '    <span class="tk">for</span> shift <span class="tk">in</span> <span class="tf">range</span>(-<span class="tn">6</span>, <span class="tn">7</span>):  <span class="tc"># up to 0.3 s</span>',
+        '        x, y = a[<span class="tf">max</span>(<span class="tn">0</span>, shift):], b[<span class="tf">max</span>(<span class="tn">0</span>, -shift):]',
+        '        n = <span class="tf">min</span>(<span class="tf">len</span>(x), <span class="tf">len</span>(y))',
+        '        <span class="tk">if</span> n == <span class="tn">0</span>:',
+        '            <span class="tk">continue</span>',
+        '        frames = np.<span class="tf">abs</span>(x[:n] - y[:n]).<span class="tf">mean</span>(axis=<span class="tn">1</span>)',
+        '        best = <span class="tf">min</span>(best, np.<span class="tf">median</span>(frames))  <span class="tc"># ignores a few bad frames</span>',
+        '    <span class="tk">return</span> best',
+      ].join("\n"),
+    },
+    {
+      title: "A yes or no from a small model",
+      rows: [
+        {
+          k: "Problem",
+          v: "The language model has 4 billion parameters and may run on a CPU. Its answer must be quick, and the program must be able to read it.",
+        },
+        {
+          k: "Approach",
+          v: "The answer must match a JSON schema with two values, at <code>temperature</code> 0 and with reasoning turned off. The prompt is in the language of the transcripts. Each different text is checked once.",
+        },
+        {
+          k: "Outcome",
+          v: "It answers in seconds instead of minutes, and mistakes fewer people for recorded messages than the first version.",
+        },
+      ],
+    },
+  ],
+};
+
 // Invented data for the recreated screens. Never copy names from a client.
 export const mockAssignments = {
   alt: "Recreated screen of the platform: the list of today's meetings, with time, customer, language and status.",
@@ -391,6 +513,18 @@ export const mockCorrection = {
   selected: "Stop at the next one",
 };
 
+export const mockRecording = {
+  alt: "Recreated report of a call: a timeline where one live voice stands out among the recorded messages, and the transcript below it.",
+  title: "Only recorded messages after 2:10",
+  file: "call.wav · 8:00",
+  legend: ["Recorded message", "Live voice (estimate)"],
+  rows: [
+    { time: "0:00", kind: "Recorded ×12", text: "All our lines are busy. Please hold." },
+    { time: "2:04", kind: "Live", text: "Hello? Is anyone there?", live: true },
+    { time: "2:10", kind: "Recorded ×35", text: "For opening hours, press 1. For directions, press 2." },
+  ],
+};
+
 export const toolbox = [
   {
     h: "Backend",
@@ -401,6 +535,7 @@ export const toolbox = [
       "Celery",
       "Redis",
       "django-filter",
+      "FastAPI",
     ],
   },
   {
@@ -410,6 +545,8 @@ export const toolbox = [
       "Partial indexes",
       "EXPLAIN",
       "json_agg / orjson",
+      "NumPy",
+      "faster-whisper / Ollama",
     ],
   },
   {

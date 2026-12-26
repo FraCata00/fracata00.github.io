@@ -16,6 +16,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://fracata00.github.io/work/call-recordings/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://fracata00.github.io/it/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
@@ -27,6 +32,11 @@
   </url>
   <url>
     <loc>https://fracata00.github.io/it/work/monitoring-platform/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fracata00.github.io/it/work/call-recordings/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

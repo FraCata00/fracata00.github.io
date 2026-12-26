@@ -39,12 +39,13 @@ const m = useI18n().tm('mockPhones')
 </template>
 
 <style scoped>
-.phones { padding: 28px 0; background: var(--phone-ground); border-radius: 8px; display: flex; justify-content: center; font-size: 0.8125rem; line-height: 1.35; }
+.phones { padding: 28px 0; background: var(--phone-ground); border-radius: 8px; display: flex; justify-content: center; align-items: flex-start; font-size: 0.8125rem; line-height: 1.35; }
 .phone {
   display: flex;
   flex-direction: column;
   width: 196px;
-  height: 404px;
+  /* The shape of a real phone at every width. */
+  aspect-ratio: 196 / 404;
   flex-shrink: 0;
   padding: 30px 14px 14px;
   background: var(--screen);
@@ -80,14 +81,21 @@ const m = useI18n().tm('mockPhones')
 .yes { background: var(--accent2); }
 
 @media (max-width: 600px) {
-  .phones { padding: 20px 4px 28px; font-size: 0.75rem; }
-  .phone { width: 168px; flex-shrink: 1; padding: 24px 10px 10px; }
-  .ringing { margin-left: -20px; }
+  .phones { padding: 20px 10px 28px; font-size: 0.75rem; }
+  .phone { width: 168px; flex-shrink: 1; padding: 20px 10px 10px; border-radius: 26px; }
+  .user { margin-bottom: 8px; }
+  .pill { padding: 7px 12px; margin-bottom: 6px; }
+  .recent { padding: 9px 10px; }
+  .call { padding: 5px 0; }
+  .tabs { margin-top: 8px; }
+  .ringing { margin-left: -22px; }
   .actions { padding: 0 2px 10px; }
   .actions i { width: 44px; height: 44px; }
 }
 @media (max-width: 380px) {
   .ringing { margin-left: -28px; }
+  .call + .call, .call > small { display: none; }
+  .tabs span { height: 26px; }
   .actions i { width: 38px; height: 38px; }
 }
 </style>

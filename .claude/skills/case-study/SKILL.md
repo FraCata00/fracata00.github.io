@@ -5,11 +5,7 @@ description: Add or rewrite a project, its case study page or a technical detail
 
 # Case study
 
-A project has up to three parts:
-
-- its card on the home page, in `projects`, written for any reader;
-- its own page, an export like `monitoringPlatform`, for readers who want the decisions;
-- the technical `details` at the end of that page, for developers.
+A project has a card on the home page (`projects`), for any reader, HR included, and its own page (an export like `monitoringPlatform`), for readers who want the decisions. The technical `details` at the end of the page are for developers.
 
 ## 1. Find the work
 
@@ -21,20 +17,12 @@ Read the code as it is today, not only the commit messages: every technology and
 
 Copy the shape of an existing project in `src/data/en.js`, and write the same keys in Italian in `src/data/it.js`. Only `details` stay in English.
 
-**Card and page.** Short sentences, no jargon.
-
+- Write short sentences. Outside `details`, use no jargon.
 - `part` says what Francesco did and what colleagues did.
-- Each entry of `decisions` is a problem with a real trade-off: `problem`, then `so` (what was done), then `trade` (what it cost, or what was left out). An optional `mock` shows a screen.
-- `flow` has five or six short steps, one or two results and one sentence.
+- Each of the `decisions` is a real trade-off: `problem`, `so` (what was done), `trade` (what it cost, or what was left out).
 - `note` says that the screen is redrawn and that code and data are invented.
-
-**Technical details.** Each entry has:
-
-- `title`: what changed, in one line.
-- `rows`: two to four `{ k, v }`, from Problem, Constraints, Approach, Outcome. `v` is HTML; use only `<code>`.
-- Optional `code` with `caption`. Code uses the spans `tk` keyword, `ts` string, `tc` comment, `tf` function, `tn` constant, and escapes `<`, `>` and `&`.
-
-**Snippet.** The code behind the screen goes in `src/data/code.js` as plain text: 9 to 14 lines, under 39 characters each. Invent it from the idea, never from the client's code. Add its new keywords to `src/highlight.js`.
+- In `details`, the `v` of each row is HTML: use only `<code>`. `code` is HTML too: copy the spans of an existing entry, and escape `<`, `>` and `&`.
+- The code behind the screen goes in `src/data/code.js`: 10 to 14 lines, under 39 characters each, or they wrap on a phone. Invent it from the idea, never from the client's code. `src/highlight.js` colours only the keywords it lists: add the new ones.
 
 State an outcome as a number only if it was measured. Otherwise describe what works now that did not before.
 
@@ -50,10 +38,15 @@ Show Francesco the full text in chat, in both languages, with the commits behind
 
 ## 5. Build
 
-Add the text, and update `toolbox` if it introduces a technology. For a new page or a new screen, follow the steps in `CLAUDE.md`, under Content. A new screen is a `Mock*.vue`; use `MockWindow.vue` for a web app. Its colour is a gruvbox one that no other project has.
+Add the text, and update `toolbox` if it introduces a technology.
 
-Then run the checks in `CLAUDE.md`. Also:
+A new page needs:
 
-- press "Show the code" at 390 px: the lines must not wrap;
-- open the technical details at 390 px: long code must scroll inside its box;
-- look at the page at 820 px: the flow diagram must stay in the column.
+- `work/<slug>/index.html` and `it/work/<slug>/index.html`, copied from another case study, with their own meta tags and `hreflang` links;
+- `src/<slug>.js`, which passes the key of the text to `CaseStudy.vue`;
+- the slug in `vite.config.js`, both URLs in `public/sitemap.xml`, and a card in `scripts/social-images.js`;
+- `page` in its entry of `projects`.
+
+A new screen is a `Mock*.vue` with invented data; use `MockWindow.vue` for a web app. Add it to `CaseStudy.vue`. If it is the main screen of a project, also add it with its snippet to `ProjectsSection.vue`, and give it a `.hue-<mock>` colour in `main.css`: a gruvbox one that no other project has, with a darker `--field` for the dark theme.
+
+Run `npm run images`, `npm run build` and `npm run check`. Then, at 390 px, press "Show the code" and open the technical details: the snippet must not wrap, and long code must scroll inside its box.

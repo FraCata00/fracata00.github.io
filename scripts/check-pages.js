@@ -1,0 +1,94 @@
+// Opens every page of dist/ in a browser and fails if something is wrong:
+// console messages, accessibility and contrast (axe), content outside the page
+// column. Run it after `npm run build`. Screenshots go in .screenshots/.
+//
+//   npm run check                 every page
+//   npm run check -- it/work      only the paths that contain this text
+import { globSync, mkdirSync, rmSync } from 'node:fs'
+import process from 'node:process'
+import axe from 'axe-core'
+import { launch } from 'puppeteer-core'
+import { preview } from 'vite'
+import { findBrowser } from './browser.js'
+
+const SHOTS = '.screenshots'
+const SIZES = [[1280, 800], [820, 1180], [390, 844], [320, 640]]
+
+// axe cannot measure a text over a pseudo-element, a gradient or another layer.
+// This gives the blocks of the page a plain background instead of the one on
+// their ::before (main.css), and puts each screen after its code, not over it.
+const FLAT = `
+  ::before, ::after { content: none !important }
+  .page > * { background: var(--band) }
+  pre { background-image: none !important }
+  pre span { display: block }
+  .box { display: block !important; height: auto !important }
+  .box > * { position: static !important; clip-path: none !important }
+  .handle, .box svg, .field svg, .v-btn__overlay, .v-btn__underlay, .v-chip__underlay { display: none !important }
+`
+
+const paths = globSync('**/index.html', { cwd: 'dist' })
+  .map(file => file.replace('index.html', ''))
+  .filter(path => path.includes(process.argv[2] ?? ''))
+if (!paths.length) throw new Error('no page to check: run `npm run build` first, or change the filter')
+
+// What ends to the right of the page column or, outside the page, of the window.
+// The site clips what sticks out, so it never scrolls sideways: it gets cut. What
+// scrolls or is cut inside its own box does not count.
+function outsideColumn() {
+  const page = document.querySelector('.page')
+  const edge = page.getBoundingClientRect().right - parseFloat(getComputedStyle(page).paddingRight)
+  return [...document.querySelectorAll('body *')]
+    .filter(e => !e.closest('pre, code, svg, .browser, .handle, .only-read'))
+    .filter(e => e.getBoundingClientRect().right > (page.contains(e) && e !== page ? edge : innerWidth) + 1)
+    .map(e => `${e.tagName.toLowerCase()}.${e.classList[0] ?? ''}`)
+}
+
+async function check(path, theme, [width, height]) {
+  const name = `${path.replaceAll('/', '_') || 'home_'}${theme}-${width}`
+  const report = text => problems.push(`${name}: ${text}`)
+  const page = await browser.newPage()
+  page.on('console', m => report(`console: ${m.text()}`))
+  page.on('pageerror', e => report(`error: ${e.message}`))
+
+  await page.emulateMediaFeatures([
+    { name: 'prefers-color-scheme', value: theme },
+    { name: 'prefers-reduced-motion', value: 'reduce' },
+  ])
+  await page.setViewport({ width, height })
+  await page.goto(server.resolvedUrls.local[0] + path, { waitUntil: 'networkidle0' })
+  await page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true })
+
+  const outside = await page.evaluate(outsideColumn)
+  if (outside.length) report(`outside the column: ${outside.slice(0, 5).join(', ')}`)
+
+  // Closed details hide their text from axe.
+  await page.$$eval('details', all => all.forEach(d => { d.open = true }))
+  await page.addStyleTag({ content: FLAT })
+  await page.evaluate(axe.source)
+  const { violations, incomplete } = await page.evaluate(() => window.axe.run())
+  for (const { id, nodes } of violations) report(`axe ${id}: ${nodes.map(n => n.target).join(', ')}`)
+  // A text that axe cannot measure is a problem too, except for symbols like the ticks.
+  const unknown = incomplete.filter(r => r.id === 'color-contrast').flatMap(r => r.nodes).filter(n => n.any[0].data.messageKey !== 'nonBmp')
+  if (unknown.length) report(`contrast not measured: ${unknown.map(n => n.target).join(', ')}`)
+  await page.close()
+}
+
+rmSync(SHOTS, { recursive: true, force: true })
+mkdirSync(SHOTS)
+const problems = []
+const server = await preview({ logLevel: 'warn' })
+const browser = await launch({ executablePath: findBrowser() })
+try {
+  // The pages in parallel, the views of each one in turn.
+  await Promise.all(paths.map(async (path) => {
+    for (const size of SIZES) for (const theme of ['light', 'dark']) await check(path, theme, size)
+  }))
+} finally {
+  await browser.close()
+  await server.close()
+}
+
+if (problems.length) console.error(problems.join('\n'))
+console.log(`${paths.length} pages, ${problems.length} problems. Screenshots in ${SHOTS}/`)
+process.exit(problems.length ? 1 : 0)

@@ -3,11 +3,8 @@ import { mdiArrowLeft, mdiArrowRight } from '@mdi/js'
 import { useI18n } from 'vue-i18n'
 import PageShell from './components/PageShell.vue'
 import FlowDiagram from './components/FlowDiagram.vue'
-import MockAssignments from './components/MockAssignments.vue'
-import MockChart from './components/MockChart.vue'
 import MockCorrection from './components/MockCorrection.vue'
 import MockPayment from './components/MockPayment.vue'
-import MockPhones from './components/MockPhones.vue'
 import MockRecording from './components/MockRecording.vue'
 import RealShot from './components/RealShot.vue'
 import TechDetails from './components/TechDetails.vue'
@@ -30,11 +27,8 @@ const slug = props.name.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`)
 const next = pages[(pages.findIndex(p => p.page.endsWith(`/${slug}/`)) + 1) % pages.length]
 
 const mocks = {
-  assignments: MockAssignments,
   payment: MockPayment,
-  chart: MockChart,
   correction: MockCorrection,
-  phones: MockPhones,
   recording: MockRecording,
 }
 </script>
@@ -114,10 +108,6 @@ h1 { max-width: 18ch; font-size: clamp(2.0625rem, 1.0625rem + 4.3vw, 4.5rem); li
 section > h2 { margin-bottom: 32px; }
 section > p, .decision > p { max-width: 66ch; }
 .shot { margin-top: 36px; }
-.field { padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 48px); border-radius: 10px; background: var(--field); }
-@media (max-width: 600px) {
-  .field { padding: 16px; }
-}
 .field > div { max-width: 860px; margin: 0 auto; }
 .note { margin-top: 12px; font-size: 0.875rem; color: var(--ink-soft); }
 .after { margin-top: 26px; }

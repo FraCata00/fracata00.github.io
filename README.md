@@ -12,7 +12,7 @@ A static site in English and Italian, with a home page and four case studies:
 [a phone interpreting app](https://fracata00.github.io/work/interpreter-app/),
 [a structural monitoring platform](https://fracata00.github.io/work/monitoring-platform/) and
 [a phone recording analyser](https://fracata00.github.io/work/call-recordings/).
-The screens of private software are redrawn with invented data. On the home page, a divider shows some invented code behind each one.
+The screens are real, except those of the recording analyser and two details, which are redrawn. All the data is invented. On the home page, a divider shows some invented code behind each screen.
 
 ## Stack
 
@@ -43,19 +43,20 @@ npm run images     # draws the social images again
 ```
 index.html, work/<slug>/      # the English pages
 it/                           # the same pages in Italian
-public/                       # copied as is: 404 page, sitemap, social images
+public/                       # copied as is: 404 page, sitemap, social images, real screens
 scripts/                      # prerendering, checks, social images
 .claude/                      # a hook and a skill for Claude Code
 src/
 ├── data/en.js, it.js         # all the text of the site
 ├── data/code.js              # the invented code shown behind the screens
+├── shots/                    # the real screens of each project
 ├── highlight.js              # colours that code
 ├── i18n.js                   # vue-i18n setup
 ├── mountPage.js              # setup shared by all pages
 ├── main.js, App.vue          # the home page
 ├── <slug>.js, CaseStudy.vue  # the case studies, which share one template
-├── components/               # sections, app bar, redrawn screens (Mock*), divider (CodeReveal)
-└── assets/main.css           # colours, fonts and shared styles
+├── components/               # sections, app bar, real and redrawn screens (RealShot, Mock*), divider (CodeReveal)
+└── assets/main.css           # colours and shared styles
 ```
 
 To change a text, edit it in both `src/data/en.js` and `src/data/it.js`.

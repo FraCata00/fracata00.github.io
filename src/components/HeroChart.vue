@@ -2,7 +2,6 @@
 import { useI18n } from 'vue-i18n'
 
 const { t, tm } = useI18n()
-const m = tm('mockChart')
 
 // Invented readings of five sensors. Sine waves only, so every build is the same.
 const W = 1440
@@ -31,9 +30,9 @@ const flag = { left: `${((x(FLAG) / W) * 100).toFixed(2)}%`, top: `${((sensors[0
       <rect x="0" y="66" :width="W" height="300" />
       <polyline v-for="s in sensors" :key="s.colour" :points="line(s.y)" :style="{ stroke: `var(--${s.colour})` }" />
     </svg>
-    <span class="flag" :style="flag"><b>{{ m.flag }}</b></span>
+    <span class="flag" :style="flag"><b>{{ t('hero.flag') }}</b></span>
     <!-- Four weeks, so that no date sits under the divider when the page opens. -->
-    <div class="ticks"><span v-for="d in m.ticks.slice(0, 4)" :key="d">{{ d }}</span></div>
+    <div class="ticks"><span v-for="d in tm('hero.ticks')" :key="d">{{ d }}</span></div>
   </div>
 </template>
 

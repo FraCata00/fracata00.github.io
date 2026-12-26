@@ -14,8 +14,6 @@ export default [
     },
     rules: {
       "vue/multi-word-component-names": "off",
-      // content data is authored in-repo and trusted, so v-html is fine here
-      "vue/no-v-html": "off",
       // formatting-only preferences; we keep templates compact on purpose
       "vue/max-attributes-per-line": "off",
       "vue/singleline-html-element-content-newline": "off",

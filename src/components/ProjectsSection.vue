@@ -4,20 +4,17 @@ import * as code from '../data/code'
 import { shots } from '../shots'
 import { keepDots } from '../keepDots'
 import CodeReveal from './CodeReveal.vue'
-import MockAssignments from './MockAssignments.vue'
-import MockChart from './MockChart.vue'
-import MockPhones from './MockPhones.vue'
 import MockRecording from './MockRecording.vue'
 import RealShot from './RealShot.vue'
 import TechDetails from './TechDetails.vue'
 
 const { t, tm } = useI18n()
 
-const screens = {
-  assignments: { mock: MockAssignments, code: code.acceptCode },
-  phones: { mock: MockPhones, code: code.callCode },
-  chart: { mock: MockChart, code: code.correctCode },
-  recording: { mock: MockRecording, code: code.findLiveCode },
+const snippets = {
+  assignments: code.acceptCode,
+  phones: code.callCode,
+  chart: code.correctCode,
+  recording: code.findLiveCode,
 }
 </script>
 
@@ -30,9 +27,9 @@ const screens = {
       <p class="lede">{{ p.summary }}</p>
 
       <div class="shot">
-        <CodeReveal :code="screens[p.mock].code" :title="p.title" :label="t('ui.code.label', { title: p.title })" :note="shots[p.mock] ? t('realScreens.note') : p.note">
+        <CodeReveal :code="snippets[p.mock]" :title="p.title" :label="t('ui.code.label', { title: p.title })" :note="shots[p.mock] ? t('realScreens.note') : p.note">
           <RealShot v-if="shots[p.mock]" :shot="shots[p.mock].main" :alt="t(`realScreens.${p.mock}.main`)" />
-          <component :is="screens[p.mock].mock" v-else />
+          <MockRecording v-else />
         </CodeReveal>
       </div>
 

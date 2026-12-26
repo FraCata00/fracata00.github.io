@@ -59,10 +59,10 @@
 /* Each project has its colour, on the home page and on its own page: the field
    behind the screen, the divider, and a shade of it that can be read as text.
    The fields are gruvbox colours mixed with its greys, darker in the dark theme. */
-.hue-assignments { --field: #2b5660; --handle: #83a598; --accent2: #076678; }
+.hue-assignments { --field: #29535d; --handle: #83a598; --accent2: #076678; }
 .hue-phones      { --field: #43654d; --handle: #8ec07c; --accent2: #356647; }
 .hue-chart       { --field: #8a6526; --handle: #fabd2f; --accent2: #7c4f0a; }
-.hue-recording   { --field: #723e5c; --handle: #d3869b; --accent2: #8f3f71; }
+.hue-recording   { --field: #6f3b59; --handle: #d3869b; --accent2: #8f3f71; }
 [data-theme="dark"] :is(.hue-assignments, .hue-phones, .hue-chart, .hue-recording) { --accent2: var(--handle); }
 [data-theme="dark"] .hue-assignments { --field: #1e3f46; }
 [data-theme="dark"] .hue-phones      { --field: #2e4639; }
@@ -96,20 +96,7 @@ html { scroll-behavior: smooth; overflow-x: clip; scroll-padding-top: 78px; }
 body { overflow-x: clip; }
 ::selection { background: #d79921; color: #1d2021; }
 
-/* Editorial scrollbar, theme-aware via the design tokens */
-html {
-  scrollbar-width: thin;
-  scrollbar-color: var(--rule) transparent;
-}
-::-webkit-scrollbar { width: 11px; height: 11px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb {
-  background: var(--rule);
-  border: 3px solid var(--paper);
-  border-radius: 8px;
-}
-::-webkit-scrollbar-thumb:hover { background: var(--ink-soft); }
-::-webkit-scrollbar-corner { background: transparent; }
+html { scrollbar-width: thin; scrollbar-color: var(--ink-soft) transparent; }
 
 /* Keep the editorial identity on top of Vuetify's surfaces */
 .v-application {
@@ -250,6 +237,9 @@ h2.display,
 .ctx { margin: 10px 0 14px; font-weight: 500; color: var(--accent2); }
 .lede { max-width: 64ch; font-size: 1.1875rem; line-height: 1.55; color: var(--ink-soft); }
 
+/* The coloured ground behind a screen. */
+.field { padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 48px); border-radius: 10px; background: var(--field); }
+
 .marks { display: grid; gap: 8px; list-style: none; }
 .marks li { position: relative; padding-left: 20px; }
 .marks li::before { content: ''; position: absolute; top: 0.62em; left: 0; width: 8px; height: 8px; border-radius: 2px; background: var(--accent2); }
@@ -271,4 +261,5 @@ section { padding: clamp(44px, 6vw, 80px) 0; }
 @media (max-width: 600px) {
   .v-application { font-size: 1rem; }
   .lede { font-size: 1.0625rem; }
+  .field { padding: 16px; }
 }

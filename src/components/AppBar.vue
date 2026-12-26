@@ -4,6 +4,7 @@ import { mdiCheck, mdiDotsHorizontal, mdiGithub, mdiLinkedin, mdiMenu, mdiClose,
 import { useDisplay } from 'vuetify'
 import { useI18n } from 'vue-i18n'
 import { useAppTheme } from '../composables/useAppTheme'
+import { scrollToTop } from '../scrollToTop'
 
 const props = defineProps({
   // Relative path to the home page; empty on the home page itself.
@@ -34,11 +35,6 @@ const navItems = [
   { id: 'oss', href: `${props.home}#oss`, label: t('ui.nav.oss') },
   { id: 'contact', href: '#contact', label: t('ui.nav.contact') },
 ]
-
-function scrollToTop() {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
-}
 
 // Scroll-spy: highlight the nav item for the section currently near the top.
 const activeId = ref('')

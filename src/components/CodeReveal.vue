@@ -78,7 +78,6 @@ function onUp(e) {
 </template>
 
 <style scoped>
-.field { padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 48px); border-radius: 10px; background: var(--field); }
 .field .box { max-width: 860px; margin: 0 auto; }
 /* The code and the screen share one cell: the taller one sets the height. */
 .field .box { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -149,7 +148,6 @@ input { position: absolute; inset: auto 0 0; width: 100%; height: 44px; margin: 
   .field .handle i { width: 32px; height: 32px; }
 }
 @media (max-width: 600px) {
-  .field { padding: 16px; }
   .field .code { white-space: pre-wrap; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -19,7 +19,7 @@ Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind
 ## Content
 
 - The repo and its history are public. Describe client work anonymously: the domain and the problem, with invented code, data and model names.
-- Real product screens are in `public/shots/`, with one file for each project in `src/shots/`. Add one only for a product that Spinforward already shows on its public site, or with its consent: a pull request is already public. Crop out names and logos, and leave out totals, counts and prices. Without its file, a project shows the redrawn screen.
+- Real product screens are in `public/shots/`, with one file for each project in `src/shots/`. Add one only for a product that Spinforward already shows on its public site, or with its consent: a pull request is already public. Crop out names and logos, and leave out totals, counts and prices. The recording analyser has none: it shows a redrawn screen.
 - All the copy is in `src/data/en.js` and `src/data/it.js`, with the same keys: change them together. The technical `details` are in English in both.
 - Use `t()` for single strings and `tm()` for lists and objects. `t()` treats `{`, `}`, `@` and `|` as syntax; `tm()` returns them as they are.
 - The role and stack are repeated in the `<head>` of `index.html` and `it/index.html` (meta tags, JSON-LD) and in `scripts/social-images.js`.
@@ -42,4 +42,4 @@ Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind
 
 ## Git
 
-Branch from `main` and open a PR. Commits are one line in English, Conventional Commits style. Screenshots for a PR go in `docs/screenshots/<topic>/`.
+Branch from `main` and open a PR. Commits are one line in English, Conventional Commits style. Screenshots for a PR go in `docs/screenshots/<topic>/`, linked by commit SHA; delete those of merged PRs, which keep working from the history.

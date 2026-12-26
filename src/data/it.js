@@ -42,6 +42,8 @@ export const hero = {
   note: "Codice e dati inventati",
   slider: "Sposta il confine tra il codice e il grafico",
   chart: "Grafico con le letture di cinque sensori in un mese. Una lettura è fuori dai limiti.",
+  flag: "Fuori limite",
+  ticks: ["1 mag", "8 mag", "15 mag", "22 mag"],
 };
 
 export const profile = en.profile;
@@ -61,7 +63,6 @@ export const projects = [
     ],
     stack: en.projects[0].stack,
     mock: en.projects[0].mock,
-    note: NOTE,
     page: en.projects[0].page,
   },
   {
@@ -78,7 +79,6 @@ export const projects = [
     ],
     stack: en.projects[1].stack,
     mock: en.projects[1].mock,
-    note: "Schermate ridisegnate. Codice e dati sono inventati.",
     page: en.projects[1].page,
   },
   {
@@ -95,7 +95,6 @@ export const projects = [
     ],
     stack: en.projects[2].stack,
     mock: en.projects[2].mock,
-    note: NOTE,
     page: en.projects[2].page,
   },
   {
@@ -245,7 +244,6 @@ export const interpreterApp = {
   mock: en.interpreterApp.mock,
   summary:
     "Gli interpreti ricevono le chiamate ovunque si trovino. L'app dice quale lingua serve, collega la chiamata e ne conserva lo storico.",
-  note: "Schermate ridisegnate. Codice e dati sono inventati.",
   flow: {
     steps: ["Richiesta", "Squillo", "Accettazione", "Conversazione"],
     results: ["Storico"],
@@ -362,25 +360,9 @@ export const callRecordings = {
 };
 
 // Invented data for the recreated screens. Never copy names from a client.
-const [video, inPerson] = [en.mockAssignments.rows[0].icon, en.mockAssignments.rows[1].icon];
-
-export const mockAssignments = {
-  alt: "Schermata ridisegnata della piattaforma: l'elenco degli incontri di oggi, con ora, cliente, lingua e stato.",
-  nav: ["Home", "Incontri", "Interpreti", "Contratti", "Fatturazione"],
-  active: "Incontri",
-  title: "Incontri di oggi",
-  rows: [
-    { time: "09:00", who: "Ospedale Riverside", lang: "Arabo", icon: video, status: "Assegnato" },
-    { time: "10:30", who: "Comune di Northfield", lang: "Ucraino", icon: inPerson, status: "Assegnato" },
-    { time: "12:00", who: "Scuola primaria Oakwood", lang: "Mandarino", icon: inPerson, status: "Da assegnare", waiting: true },
-    { time: "14:30", who: "Clinica Lakeside", lang: "Francese", icon: video, status: "Assegnato" },
-    { time: "16:00", who: "Sportello legale Harbour", lang: "Bengalese", icon: video, status: "Assegnato" },
-  ],
-};
-
 export const mockPayment = {
   alt: "Schermata ridisegnata della piattaforma: l'anteprima del pagamento di un cliente, con tre incontri inclusi, uno escluso e il totale.",
-  nav: mockAssignments.nav,
+  nav: ["Home", "Incontri", "Interpreti", "Contratti", "Fatturazione"],
   active: "Fatturazione",
   title: "Anteprima pagamento",
   period: "Ospedale Riverside, 1–31 maggio",
@@ -394,34 +376,9 @@ export const mockPayment = {
   total: "190,00 €",
 };
 
-export const mockPhones = {
-  alt: "Schermate ridisegnate dell'app: la home dell'interprete con le chiamate recenti e una chiamata in arrivo per l'arabo.",
-  welcome: "Ciao,",
-  user: "Sam Taylor",
-  connected: "Connesso",
-  available: "Disponibile",
-  recent: "Chiamate recenti",
-  calls: [
-    { lang: "Arabo", when: "Oggi, 10:42", length: "12 min" },
-    { lang: "Francese", when: "Oggi, 09:15", length: "7 min" },
-  ],
-  incoming: { title: "Chiamata in arrivo", lang: "Arabo", topic: "Sanità", decline: "Rifiuta", accept: "Accetta" },
-};
-
-export const mockChart = {
-  alt: "Schermata ridisegnata della piattaforma: il grafico di due sensori in un mese, con l'intervallo accettato e una lettura segnalata fuori dai limiti.",
-  nav: ["Strutture", "Sensori", "Grafici", "Correzioni"],
-  active: "Grafici",
-  title: "Campata nord, inclinazione",
-  series: ["Sensore A", "Sensore B"],
-  limit: "Intervallo accettato",
-  flag: "Fuori limite",
-  ticks: ["1 mag", "8 mag", "15 mag", "22 mag", "29 mag"],
-};
-
 export const mockCorrection = {
   alt: "Schermata ridisegnata della piattaforma: una nuova correzione per un sensore, con valori originali e corretti affiancati e tre modi di gestire le correzioni successive.",
-  nav: mockChart.nav,
+  nav: ["Strutture", "Sensori", "Grafici", "Correzioni"],
   active: "Correzioni",
   title: "Nuova correzione",
   subtitle: "Sensore A, −0,40 mm/m dal 15 maggio",

@@ -31,7 +31,7 @@ defineProps({
   top: 50%;
   left: calc(var(--gap) / -2);
   transform: translate(-50%, -50%);
-  color: var(--accent);
+  color: var(--accent2);
 }
 .step {
   padding: 12px 10px;

@@ -1,4 +1,5 @@
 <script setup>
+import { mdiEmailOutline, mdiLinkedin } from '@mdi/js'
 import { profile, heroMeta } from '../data/portfolio'
 import undrawDeveloper from '../assets/undraw_developer.svg'
 </script>
@@ -21,12 +22,22 @@ import undrawDeveloper from '../assets/undraw_developer.svg'
       <div class="hero-text">
         <div class="eyebrow">{{ profile.role }} · {{ profile.yoe }} · {{ profile.location }}</div>
         <h1 class="display hero-title">
-          Francesco builds <em>data-heavy</em> backends that stay fast under load.
+          Francesco builds the software behind <em>data-heavy</em> services.
         </h1>
         <p class="lede">
-          Django and PostgreSQL on the inside, Vue and Nuxt on the outside. I care about
-          correctness, query plans, and code the next person can actually read.
+          I'm a Python and Django developer in Turin. I work on products people use every day,
+          from the database to the web app to the phone in their hand.
         </p>
+
+        <div class="tw-flex tw-flex-wrap tw-gap-3 tw-mt-7">
+          <v-btn class="email-btn" :href="`mailto:${profile.email}`" color="primary" variant="flat" :prepend-icon="mdiEmailOutline">
+            Email me
+          </v-btn>
+          <v-btn :href="profile.linkedin" target="_blank" rel="noopener" color="primary" variant="outlined"
+            :prepend-icon="mdiLinkedin">
+            LinkedIn
+          </v-btn>
+        </div>
 
         <div class="meta">
           <span v-for="m in heroMeta" :key="m.label">
@@ -47,7 +58,11 @@ import undrawDeveloper from '../assets/undraw_developer.svg'
 <style scoped>
 .hero { padding: clamp(28px, 8vw, 64px) 0 26px; }
 
-.hero-title { font-size: clamp(28px, 7vw, 74px); margin-bottom: 22px; line-height: 1.08; }
+.hero-title { font-size: clamp(28px, 7vw, 62px); margin-bottom: 22px; line-height: 1.08; }
+.hero-title em { white-space: nowrap; }
+
+/* the global link colour would hide the label on the filled button */
+.email-btn { color: var(--paper) !important; }
 
 .hero-avatar-wrap {
   position: relative;

@@ -4,7 +4,7 @@ import { aliases, mdi } from 'vuetify/iconsets/mdi-svg'
 
 // SVG icon set: only the paths actually imported (from @mdi/js) ship in the bundle,
 // instead of the full ~3.6 MB Material Design Icons webfont.
-export const createPageVuetify = () => createVuetify({
+export default createVuetify({
   ssr: true,
   icons: {
     defaultSet: 'mdi',
@@ -14,6 +14,7 @@ export const createPageVuetify = () => createVuetify({
   theme: {
     defaultTheme: 'editorial',
     themes: {
+      // The dark colours are in src/assets/main.css, under [data-theme="dark"].
       editorial: {
         dark: false,
         colors: {
@@ -23,17 +24,6 @@ export const createPageVuetify = () => createVuetify({
           secondary: '#1f5c4a',
           'on-background': '#23201b',
           'on-surface': '#23201b',
-        },
-      },
-      'editorial-dark': {
-        dark: true,
-        colors: {
-          background: '#1c1a17',
-          surface: '#242119',
-          primary: '#d8674f',
-          secondary: '#4da585',
-          'on-background': '#e8e2d9',
-          'on-surface': '#e8e2d9',
         },
       },
     },

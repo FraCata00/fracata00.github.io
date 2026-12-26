@@ -2,22 +2,17 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vuetify from 'vite-plugin-vuetify'
 
+// The case studies: work/<slug>/, it/work/<slug>/ and src/<slug>.js.
+const caseStudies = ['interpreting-platform', 'monitoring-platform']
+
 // Every HTML page of the site is an entry point.
-const pages = {
-  index: 'index.html',
-  'interpreting-platform': 'work/interpreting-platform/index.html',
-  'monitoring-platform': 'work/monitoring-platform/index.html',
-  'it-index': 'it/index.html',
-  'it-interpreting-platform': 'it/work/interpreting-platform/index.html',
-  'it-monitoring-platform': 'it/work/monitoring-platform/index.html',
-}
+const pages = ['', 'it/'].flatMap(lang => [
+  `${lang}index.html`,
+  ...caseStudies.map(slug => `${lang}work/${slug}/index.html`),
+])
 
 // The scripts of those pages, built a second time for scripts/prerender.js.
-const scripts = {
-  main: 'src/main.js',
-  'interpreting-platform': 'src/interpreting-platform.js',
-  'monitoring-platform': 'src/monitoring-platform.js',
-}
+const scripts = ['main', ...caseStudies].map(name => `src/${name}.js`)
 
 export default defineConfig(({ isSsrBuild }) => ({
   build: {

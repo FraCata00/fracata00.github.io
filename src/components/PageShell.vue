@@ -1,8 +1,6 @@
 <script setup>
-import { inject, onMounted, watch } from 'vue'
-import { useTheme } from 'vuetify'
+import { inject } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useAppTheme } from '../composables/useAppTheme'
 import AppBar from './AppBar.vue'
 import BackToTop from './BackToTop.vue'
 
@@ -13,16 +11,6 @@ defineProps({
 
 const { t } = useI18n()
 const otherPage = inject('otherPage')
-
-const vuetifyTheme = useTheme()
-const { isDark } = useAppTheme()
-
-// After mounting, because the prerendered page always has the light theme class.
-onMounted(() => {
-  watch(isDark, dark => {
-    vuetifyTheme.change(dark ? 'editorial-dark' : 'editorial')
-  }, { immediate: true })
-})
 </script>
 
 <template>

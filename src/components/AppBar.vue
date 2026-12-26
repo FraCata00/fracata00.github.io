@@ -1,6 +1,7 @@
 <script setup>
 import { computed, inject, ref, watch, onMounted, onUnmounted } from 'vue'
 import { mdiCheck, mdiDotsHorizontal, mdiGithub, mdiLinkedin, mdiMenu, mdiClose, mdiPasta, mdiWeatherSunny, mdiWeatherNight, mdiThemeLightDark } from '@mdi/js'
+import { useDisplay } from 'vuetify'
 import { useI18n } from 'vue-i18n'
 import { useAppTheme } from '../composables/useAppTheme'
 
@@ -71,13 +72,9 @@ function onKey(e) {
   if (e.key === 'Escape') open.value = false
 }
 // Above this width the menu button is hidden, so an open menu could not be closed.
-let wide = null
-function onWide() {
-  if (wide.matches) open.value = false
-}
-onMounted(() => {
-  wide = window.matchMedia('(min-width: 861px)')
-  wide.addEventListener('change', onWide)
+const { mobile } = useDisplay({ mobileBreakpoint: 861 })
+watch(mobile, (isMobile) => {
+  if (!isMobile) open.value = false
 })
 
 function setBackground(isOpen) {
@@ -93,7 +90,6 @@ watch(open, (isOpen) => {
 })
 onUnmounted(() => {
   window.removeEventListener('keydown', onKey)
-  wide.removeEventListener('change', onWide)
   setBackground(false)
   if (observer) observer.disconnect()
 })

@@ -32,6 +32,25 @@
   color-scheme: dark;
 }
 
+/* The same dark colours for Vuetify, which needs them as r,g,b, and the values
+   of its own dark theme that the components of this site use. */
+[data-theme="dark"],
+[data-theme="dark"] .v-theme--editorial {
+  color-scheme: dark;
+  --v-theme-background: 28,26,23;
+  --v-theme-surface: 36,33,25;
+  --v-theme-primary: 216,103,79;
+  --v-theme-secondary: 77,165,133;
+  --v-theme-on-background: 232,226,217;
+  --v-theme-on-surface: 232,226,217;
+  --v-border-color: 255,255,255;
+  --v-high-emphasis-opacity: 1;
+  --v-medium-emphasis-opacity: 0.7;
+  --v-disabled-opacity: 0.5;
+  --v-pressed-opacity: 0.16;
+  --v-elevation-overlay-color: white;
+}
+
 html { scroll-behavior: smooth; overflow-x: clip; scroll-padding-top: 78px; }
 body { overflow-x: clip; }
 ::selection { background: var(--accent); color: var(--paper); }

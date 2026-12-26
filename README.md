@@ -1,76 +1,66 @@
-# Portfolio — Francesco
+# Francesco Cataldo's portfolio
 
-**[fracata00.github.io](https://fracata00.github.io)**
+[![CI & Deploy](https://github.com/FraCata00/fracata00.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/FraCata00/fracata00.github.io/actions/workflows/deploy.yml)
+[![Security scan](https://github.com/FraCata00/fracata00.github.io/actions/workflows/security.yml/badge.svg)](https://github.com/FraCata00/fracata00.github.io/actions/workflows/security.yml)
 
-<img src="preview.png" width="49%" alt="Light mode" /> <img src="preview-dark.png" width="49%" alt="Dark mode" />
+**[fracata00.github.io](https://fracata00.github.io)** · [in italiano](https://fracata00.github.io/it/)
 
-Personal engineering portfolio built as a static site with
-**Vue 3 + Vuetify 4 + Tailwind CSS**, bundled by **Vite**, and shipped to
-**GitHub Pages** via **GitHub Actions**.
+<a href="https://fracata00.github.io"><img src="preview.png" width="49%" alt="Home page, light theme" /></a> <a href="https://fracata00.github.io"><img src="preview-dark.png" width="49%" alt="Home page, dark theme" /></a>
+
+A static site in English and Italian, with a home page and two case studies:
+[an interpreting services platform](https://fracata00.github.io/work/interpreting-platform/) and
+[a structural monitoring platform](https://fracata00.github.io/work/monitoring-platform/).
+The screens of client software are redrawn with invented data.
 
 ## Stack
 
-| Layer        | Choice                                                       |
-| ------------ | ------------------------------------------------------------ |
-| Framework    | Vue 3 (`<script setup>` SFCs)                                 |
-| UI kit       | Vuetify 4 (custom `editorial` theme, MDI icons)              |
-| Languages    | vue-i18n, one HTML page per language                         |
-| Utilities    | Tailwind CSS 3 (preflight disabled to coexist with Vuetify)  |
-| Build        | Vite 8 + `vite-plugin-vuetify` (component auto-import)       |
-| Lint         | ESLint 10 (flat config) + `eslint-plugin-vue`                 |
-| CI/CD        | GitHub Actions → GitHub Pages                                |
+| Part      | Choice                                                    |
+| --------- | --------------------------------------------------------- |
+| Framework | Vue 3, plain JavaScript                                   |
+| UI        | Vuetify 4 and Tailwind CSS 3 (`tw-` prefix)               |
+| Languages | vue-i18n                                                  |
+| Build     | Vite 8, one HTML file per page and language, no router    |
+| Hosting   | GitHub Pages, deployed by GitHub Actions                  |
 
-## Project layout
+## Run it locally
 
-```
-work/<slug>/index.html     # one HTML page per long case study
-it/                        # the same pages in Italian
-src/
-├── assets/main.css        # Tailwind layers + theme tokens + shared classes
-├── components/            # PageShell, AppBar, HeroSection, ProjectsSection,
-│                          # TechDetails, Mock*, ToolboxSection, OpenSource,
-│                          # ContactFooter
-├── data/en.js, it.js      # all page content, one file per language
-├── i18n.js                # vue-i18n, with the language of the page
-├── directives/reveal.js   # v-reveal: IntersectionObserver fade-in
-├── plugins/vuetify.js     # Vuetify instance + editorial theme
-├── App.vue, main.js       # the home page
-├── CaseStudy.vue          # template shared by the case-study pages
-├── <slug>.js              # entry of each case-study page
-└── mountPage.js           # setup shared by all pages
-```
-
-## Local development
-
-Requires Node 22+ (see `.nvmrc`).
+You need the Node version in `.nvmrc`.
 
 ```bash
-npm install
-npm run dev        # start the dev server
-npm run build      # production build to dist/
-npm run preview    # preview the production build
-npm run lint       # eslint, and the same keys in both languages
+npm ci
+npm run dev        # development server
+npm run build      # production build in dist/
+npm run preview    # serve the production build
+npm run lint       # ESLint, and the same keys in both languages
 ```
 
-## Editing content
+## Where things are
 
-All copy lives in [`src/data/en.js`](src/data/en.js) and [`src/data/it.js`](src/data/it.js): projects,
-toolbox, open-source cards and contacts. Components only render
-that data, so updating the site is a content edit, not a code change.
+```
+index.html, work/<slug>/      # the English pages
+it/                           # the same pages in Italian
+public/                       # copied as is: 404 page, sitemap, social images
+scripts/                      # translation check, sources of the social images
+src/
+├── data/en.js, it.js         # all the text of the site
+├── i18n.js                   # sets the language from the HTML page
+├── mountPage.js              # setup shared by all pages
+├── main.js, App.vue          # the home page
+├── <slug>.js, CaseStudy.vue  # the case studies, which share one template
+├── components/               # sections, app bar, redrawn screens (Mock*)
+└── assets/main.css           # colours, fonts and shared styles
+```
 
+To change a text, edit it in both `src/data/en.js` and `src/data/it.js`.
+`npm run lint` fails when a key is missing in one of them.
 
-## Deployment
+## CI and security
 
-Pushing to `main` triggers `.github/workflows/deploy.yml`, which installs,
-lints, builds and publishes `dist/` to GitHub Pages.
-
-One-time setup on GitHub: **Settings → Pages → Build and deployment →
-Source: GitHub Actions**.
-
-`vite.config.js` uses `base: './'` (relative asset paths), so the build works
-from both a user page (`user.github.io`) and a project page
-(`user.github.io/repo/`) without extra configuration.
+- **`deploy.yml`** lints and builds every pull request. A push to `main` also publishes the site.
+- **`security.yml`** runs [Trivy](https://trivy.dev) on pull requests, on `main` and every Monday. It fails on high and critical CVEs in the dependencies, build tools included, and on committed secrets.
+- Dependabot proposes updates every month. GitHub Actions are pinned to a commit SHA.
+- A Content Security Policy in every page allows only the site's own files.
 
 ## License
 
-Content © Francesco. Code released under the MIT License.
+The code is under the [MIT License](LICENSE). The texts are © Francesco Cataldo. The illustration on the home page is from [unDraw](https://undraw.co).

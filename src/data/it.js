@@ -1,0 +1,322 @@
+// All the Italian content. Same exports as en.js: change them together.
+// Links, icons, stacks and technical details come from en.js.
+import * as en from "./en.js";
+
+const NOTE = "Software privato di un cliente: schermata ridisegnata e semplificata, con dati inventati.";
+
+export const ui = {
+  skip: "Vai al contenuto",
+  backToTop: "Torna su",
+  nav: { label: "Sezioni della pagina", work: "progetti", toolbox: "strumenti", oss: "open source", contact: "contatti" },
+  menu: { label: "Menu", open: "Apri il menu", close: "Chiudi il menu" },
+  options: "Apri le opzioni",
+  profiles: "Profili",
+  theme: { title: "Tema", label: "Cambia tema, attuale:", system: "sistema", light: "chiaro", dark: "scuro" },
+  sections: {
+    projects: "Progetti scelti",
+    toolbox: "Strumenti",
+    openSource: "Open source",
+    how: "Come funziona",
+    decisions: "Decisioni",
+    also: "Altro su questo progetto",
+  },
+  myPart: "La mia parte",
+  built: "Cosa ho realizzato",
+  readCase: "Leggi il case study →",
+  allProjects: "← Tutti i progetti",
+  so: "Quindi",
+  details: "Dettagli tecnici (in inglese)",
+  talk: { text: "{em}.", em: "Parliamone" },
+  colophon: ["Francesco · Torino", "Fatto con Vue, Vuetify e Tailwind"],
+};
+
+export const hero = {
+  title: "Francesco sviluppa il software dietro a servizi {em}.",
+  em: "ricchi di dati",
+  lede: "Sono uno sviluppatore full-stack di Torino e lavoro soprattutto con Python e Django. Mi occupo di prodotti che le persone usano ogni giorno, dal database alla web app, fino al telefono che hanno in mano.",
+  email: "Scrivimi",
+  image: "Illustrazione di uno sviluppatore",
+};
+
+export const profile = {
+  ...en.profile,
+  role: "Sviluppatore full-stack · Python\u00a0e\u00a0Django",
+  yoe: "oltre 5\u00a0anni di\u00a0esperienza",
+  location: "Torino",
+};
+
+export const heroMeta = [
+  { ...en.heroMeta[0], label: "Oggi" },
+  { ...en.heroMeta[1], label: "Focus" },
+  { ...en.heroMeta[2], label: "Frontend" },
+  { ...en.heroMeta[3], label: "Mobile" },
+];
+
+export const projects = [
+  {
+    title: "Una sola piattaforma, dalla richiesta alla fattura",
+    ctx: "Piattaforma per servizi di interpretariato · web",
+    summary:
+      "Un ospedale, un comune o una scuola ha bisogno di un interprete. La piattaforma ne trova uno libero, organizza l'incontro di persona, in video o al telefono, e calcola quanto fatturare al cliente e quanto pagare all'interprete.",
+    part: "Sono la persona che ha contribuito di più nel team, tra backend e web app. Gran parte del codice di fatturazione è mia.",
+    built: [
+      "Fatturazione per clienti e interpreti, con tariffe che cambiano da contratto a contratto.",
+      "Prenotazioni su più date, che l'interprete può accettare dal telefono.",
+      "Rinnovo dei contratti dalla web app, con email prima della scadenza.",
+      "Notifiche nell'app, esportazioni in PDF e interfaccia in tre lingue.",
+    ],
+    stack: en.projects[0].stack,
+    mock: en.projects[0].mock,
+    note: NOTE,
+    page: en.projects[0].page,
+  },
+  {
+    title: "Il telefono squilla, un interprete risponde",
+    ctx: "App di interpretariato telefonico · iOS e Android",
+    summary:
+      "Gli interpreti rispondono alle chiamate ovunque si trovino. L'app indica quale lingua serve, collega la chiamata e conserva lo storico.",
+    part: "Ci lavoro con un team mobile. Mi concentro sull'interfaccia e sui suoi test. I colleghi hanno realizzato gran parte del sistema che gestisce le chiamate e ne hanno esteso i test.",
+    built: [
+      "Una sola schermata chiara per tutta la chiamata, dallo squillo alla chiusura.",
+      "Home, profilo e storico delle chiamate ridisegnati.",
+      "Una guida all'uso per gli interpreti.",
+      "I primi test automatici che fanno chiamate vere su un server di prova.",
+    ],
+    stack: en.projects[1].stack,
+    mock: en.projects[1].mock,
+    note: "Schermate ridisegnate con dati inventati.",
+  },
+  {
+    title: "Dal sensore al grafico",
+    ctx: "Piattaforma di monitoraggio strutturale · web",
+    summary:
+      "I sensori su ponti ed edifici registrano come si comporta una struttura nel tempo. La piattaforma raccoglie le letture, le corregge e le trasforma in grafici che gli ingegneri possono controllare.",
+    part: "Ho realizzato il nucleo del backend: il modello dei dati, le correzioni e la prima API dei grafici. I colleghi hanno realizzato l'interfaccia web, gli allarmi, i report e l'importazione delle letture da file.",
+    built: [
+      "Dati dei grafici per sensore e periodo, con esportazione in Excel.",
+      "Correzioni che ricalcolano in background le letture passate.",
+      "Intervalli accettati, per segnalare le letture fuori dai limiti.",
+      "Importazione ed esportazione delle configurazioni dei sensori in Excel e JSON.",
+    ],
+    stack: en.projects[2].stack,
+    mock: en.projects[2].mock,
+    note: NOTE,
+    page: en.projects[2].page,
+  },
+];
+
+export const interpretingPlatform = {
+  title: "Una sola piattaforma, dalla richiesta alla fattura",
+  ctx: "Piattaforma per servizi di interpretariato · web · nel team dal 2024",
+  mock: en.interpretingPlatform.mock,
+  summary:
+    "Un ospedale, un comune o una scuola ha bisogno di un interprete. La piattaforma riceve la richiesta, trova l'interprete, segue l'incontro e calcola due importi: quanto paga il cliente e quanto guadagna l'interprete.",
+  note: NOTE,
+  flow: {
+    steps: ["Richiesta", "Ricerca", "Accettazione", "Incontro", "Approvazione"],
+    results: ["Fattura cliente", "Compenso interprete"],
+    text: "La ricerca parte dagli interpreti più adatti e si allarga un passo alla volta, finché qualcuno accetta.",
+  },
+  part: "Sono la persona che ha contribuito di più nel team, tra backend e web app. Ho scritto gran parte della fatturazione, delle prenotazioni su più date, delle notifiche nell'app e della documentazione. I colleghi hanno realizzato le stanze video, la console per le emergenze, l'area formazione e gran parte delle chiamate telefoniche.",
+  decisions: [
+    {
+      title: "Un incontro, due importi",
+      problem:
+        "Quanto paga il cliente e quanto guadagna l'interprete non dipendono dagli stessi minuti. In un incontro video, per ciascuno vale il tempo che ha passato nella stanza. Cambiano anche arrotondamenti, tempi di viaggio e tariffe.",
+      so: "i due importi sono calcolati e salvati separatamente.",
+      trade: {
+        label: "Lo svantaggio:",
+        text: "due insiemi di regole da testare e da spiegare. La guida per lo staff risponde alla domanda più frequente: perché le due durate sono diverse.",
+      },
+    },
+    {
+      title: "Anteprima e pagamento, un solo calcolo",
+      problem: "Il pagamento di un cliente riassume quanto deve per un periodo. Prima di crearlo, lo staff controlla un'anteprima.",
+      so: "anteprima e pagamento usano la stessa funzione. Quando il pagamento viene creato, i suoi incontri e le sue chiamate gli vengono collegati in un'unica transazione, così i pagamenti successivi li escludono.",
+      trade: {
+        label: "Lo svantaggio:",
+        text: "un pagamento sbagliato non si ricalcola. Lo staff lo elimina, incontri e chiamate tornano liberi, e ne crea uno nuovo.",
+      },
+      mock: "payment",
+    },
+    {
+      title: "Dieci date, un solo sì",
+      problem:
+        "Un cliente può chiedere lo stesso interprete per più date. Se l'interprete ne accettasse solo alcune, la richiesta perderebbe senso.",
+      so: "quando un interprete accetta, il sistema blocca tutte le date ancora aperte, le controlla una per una e le assegna tutte o nessuna. Se due interpreti premono “accetta” insieme, non possono ottenere entrambi la prenotazione.",
+      trade: {
+        label: "Cosa ho evitato:",
+        text: "un modello “pacchetto” separato. Le date sono incontri normali con un identificativo in comune, quindi fatturazione e documenti non sono dovuti cambiare.",
+      },
+    },
+    {
+      title: "Una sola regola per “approvato”",
+      problem:
+        "Una telefonata si può pagare subito, un incontro va prima approvato, e per le scuole si approva una sessione alla volta.",
+      so: "la regola sta in un punto solo, e la usano elenchi, filtri, anteprime e pagamenti.",
+    },
+  ],
+  also: [
+    "Notifiche senza WebSocket: la web app controlla se ci sono novità ogni 45 secondi. Qui basta, ed è molto più semplice da gestire.",
+    "Circa 300 test automatici su fatturazione e prenotazioni. Quelli sulla fatturazione sono in gran parte miei.",
+    "Guide per utenti e sviluppatori, conservate insieme al codice.",
+  ],
+  stack: en.interpretingPlatform.stack,
+  details: en.interpretingPlatform.details,
+};
+
+export const monitoringPlatform = {
+  title: "Dal sensore al grafico",
+  ctx: "Piattaforma di monitoraggio strutturale · web · dal 2026",
+  mock: en.monitoringPlatform.mock,
+  summary:
+    "I sensori su ponti ed edifici registrano come si comporta una struttura nel tempo. La piattaforma raccoglie le letture, le corregge e le trasforma in grafici che gli ingegneri possono controllare.",
+  note: NOTE,
+  flow: {
+    steps: ["Sensore", "Importazione", "Lettura originale", "Correzione", "Controllo limiti"],
+    results: ["Grafici", "Allarmi"],
+    text: "Salvare una lettura è veloce. La correzione e i controlli avvengono in background.",
+  },
+  part: "Ho realizzato il nucleo del backend: il modello dei dati, le correzioni, il controllo dei limiti e la prima API dei grafici, oltre alle esportazioni in Excel. I colleghi hanno realizzato l'interfaccia web, gli allarmi, i report, l'importazione delle letture da file e i riepiloghi orari e giornalieri dei grafici.",
+  decisions: [
+    {
+      title: "Tenere l'originale, correggere una copia",
+      problem:
+        "I valori di un sensore si spostano nel tempo, o il sensore viene azzerato, quindi vanno corretti. Ma un ingegnere deve sempre poter vedere che cosa ha inviato davvero il sensore.",
+      so: "ogni lettura è salvata due volte: com'è arrivata e corretta. Grafici e allarmi usano quella corretta, e una correzione non modifica mai l'originale.",
+      trade: {
+        label: "Lo svantaggio:",
+        text: "il doppio delle righe, e una breve attesa prima che una nuova lettura compaia nei grafici.",
+      },
+    },
+    {
+      title: "Una sola correzione per lettura",
+      problem:
+        "Negli anni un sensore può essere corretto molte volte. Se le correzioni si sommassero, per spiegare un valore bisognerebbe ripercorrerle tutte.",
+      so: "ogni lettura ne usa al massimo una: l'ultima già in vigore in quel momento.",
+      trade: {
+        label: "Lo svantaggio:",
+        text: "una correzione con una data passata può incontrarne altre successive. Chi la inserisce sceglie: sostituirle, fermarsi alla prossima o aggiungere il nuovo valore a ciascuna.",
+      },
+      mock: "correction",
+    },
+    {
+      title: "Il grafico lo costruisce il database",
+      problem: "Un grafico può coprire più sensori per un lungo periodo, con un valore per ogni lettura.",
+      so: "PostgreSQL costruisce ogni serie in JSON, e Python si limita ad arrotondare i valori e a inviarli. Non viene creato un oggetto Django per ogni lettura.",
+      trade: {
+        label: "Lo svantaggio:",
+        text: "l'SQL scritto a mano richiede più attenzione. I nomi dei valori misurati, come media o massimo, entrano nella query, quindi sia l'app sia il database accettano solo nomi semplici.",
+      },
+    },
+    {
+      title: "Cinque indici che nessuno usava",
+      problem:
+        "Un indice velocizza le ricerche, ma va aggiornato a ogni nuova lettura. Sulla tabella più trafficata, le statistiche di produzione ne mostravano cinque che nessuna query usava da circa due mesi.",
+      so: "li ho rimossi senza fermare le letture in arrivo. Occupavano più di metà dello spazio degli indici della tabella.",
+      trade: {
+        label: "Cosa non ho toccato:",
+        text: "le colonne su cui erano costruiti, perché l'API le restituisce ancora.",
+      },
+    },
+  ],
+  also: [
+    "Ho scritto quasi metà dei test automatici su letture, correzioni e grafici.",
+    "Ho avviato il registro delle decisioni tecniche del team, che spiega il perché di ogni scelta.",
+  ],
+  stack: en.monitoringPlatform.stack,
+  details: en.monitoringPlatform.details,
+};
+
+// Invented data for the recreated screens. Never copy names from a client.
+const [video, inPerson] = [en.mockAssignments.rows[0].icon, en.mockAssignments.rows[1].icon];
+
+export const mockAssignments = {
+  alt: "Schermata ridisegnata della piattaforma: l'elenco degli incontri di oggi, con ora, cliente, lingua e stato.",
+  nav: ["Home", "Incontri", "Interpreti", "Contratti", "Fatturazione"],
+  active: "Incontri",
+  title: "Incontri di oggi",
+  rows: [
+    { time: "09:00", who: "Ospedale Riverside", lang: "Arabo", icon: video, status: "Assegnato" },
+    { time: "10:30", who: "Comune di Northfield", lang: "Ucraino", icon: inPerson, status: "Assegnato" },
+    { time: "12:00", who: "Scuola primaria Oakwood", lang: "Mandarino", icon: inPerson, status: "Da assegnare", waiting: true },
+    { time: "14:30", who: "Clinica Lakeside", lang: "Francese", icon: video, status: "Assegnato" },
+    { time: "16:00", who: "Sportello legale Harbour", lang: "Bengalese", icon: video, status: "Assegnato" },
+  ],
+};
+
+export const mockPayment = {
+  alt: "Schermata ridisegnata della piattaforma: l'anteprima del pagamento di un cliente, con tre incontri inclusi, uno escluso e il totale.",
+  nav: mockAssignments.nav,
+  active: "Fatturazione",
+  title: "Anteprima pagamento",
+  period: "Ospedale Riverside, 1–31 maggio",
+  rows: [
+    { day: "4 mag", what: "Arabo, in video", time: "1 h", amount: "40,00 €", included: true },
+    { day: "11 mag", what: "Ucraino, di persona", time: "2 h", amount: "90,00 €", included: true },
+    { day: "19 mag", what: "Francese, in video", time: "1 h 30", amount: "60,00 €", included: true },
+    { day: "27 mag", what: "Mandarino, di persona", time: "1 h", amount: "45,00 €", included: false },
+  ],
+  totalLabel: "Totale, 3 incontri su 4",
+  total: "190,00 €",
+};
+
+export const mockPhones = {
+  alt: "Schermate ridisegnate dell'app: la home dell'interprete con le chiamate recenti e una chiamata in arrivo per l'arabo.",
+  welcome: "Ciao,",
+  user: "Sam Taylor",
+  connected: "Connesso",
+  available: "Disponibile",
+  recent: "Chiamate recenti",
+  calls: [
+    { lang: "Arabo", when: "Oggi, 10:42", length: "12 min" },
+    { lang: "Francese", when: "Oggi, 09:15", length: "7 min" },
+  ],
+  incoming: { title: "Chiamata in arrivo", lang: "Arabo", topic: "Sanità", decline: "Rifiuta", accept: "Rispondi" },
+};
+
+export const mockChart = {
+  alt: "Schermata ridisegnata della piattaforma: il grafico di due sensori in un mese, con l'intervallo accettato e una lettura segnalata fuori dai limiti.",
+  nav: ["Strutture", "Sensori", "Grafici", "Correzioni"],
+  active: "Grafici",
+  title: "Campata nord, inclinazione",
+  series: ["Sensore A", "Sensore B"],
+  limit: "Intervallo accettato",
+  flag: "Fuori limite",
+  ticks: ["1 mag", "8 mag", "15 mag", "22 mag", "29 mag"],
+};
+
+export const mockCorrection = {
+  alt: "Schermata ridisegnata della piattaforma: una nuova correzione per un sensore, con valori originali e corretti affiancati e tre modi di gestire le correzioni successive.",
+  nav: mockChart.nav,
+  active: "Correzioni",
+  title: "Nuova correzione",
+  subtitle: "Sensore A, −0,40 mm/m dal 15 maggio",
+  columns: ["Lettura", "Originale", "Corretta"],
+  rows: [
+    { day: "13 mag", original: "0,52", corrected: "0,52" },
+    { day: "14 mag", original: "0,49", corrected: "0,49" },
+    { day: "15 mag", original: "0,91", corrected: "0,51" },
+    { day: "16 mag", original: "0,93", corrected: "0,53" },
+  ],
+  question: "Correzioni successive",
+  options: ["Sostituiscile", "Fermati alla prossima", "Aggiungi il valore a ciascuna"],
+  selected: "Fermati alla prossima",
+};
+
+export const toolbox = [
+  { h: "Backend", items: en.toolbox[0].items },
+  { h: "Dati", items: ["PostgreSQL", "Indici parziali", "EXPLAIN", "json_agg / orjson"] },
+  { h: "Web e mobile", items: en.toolbox[2].items },
+  { h: "Test e rilascio", items: en.toolbox[3].items },
+];
+
+export const openSource = [
+  {
+    ...en.openSource[0],
+    tagline: "App Django · pubblicata su PyPI · MIT",
+    text: "I dati ufficiali ISTAT di regioni, province e comuni italiani, già pronti come modelli Django, fixture e admin. Non serve più importarli di nuovo a ogni progetto.",
+  },
+];
+
+export const contacts = en.contacts;

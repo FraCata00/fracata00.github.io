@@ -1,13 +1,17 @@
 <script setup>
-import { contacts } from '../data/portfolio'
+import { useI18n } from 'vue-i18n'
+
+const { t, tm } = useI18n()
 </script>
 
 <template>
   <footer id="contact" class="foot" v-reveal>
-    <h2 class="display foot-title">Let's <em>talk</em>.</h2>
+    <i18n-t keypath="ui.talk.text" tag="h2" class="display foot-title" scope="global">
+      <template #em><em>{{ t('ui.talk.em') }}</em></template>
+    </i18n-t>
 
     <v-row class="mt-3">
-      <v-col v-for="l in contacts" :key="l.label" cols="12" sm="6">
+      <v-col v-for="l in tm('contacts')" :key="l.label" cols="12" sm="6">
         <a v-if="l.href" :href="l.href" target="_blank" rel="noopener" class="contact-link">
           <span><span class="lab">{{ l.kind }} ·</span> {{ l.label }}</span>
           <span class="arr" aria-hidden="true">↗</span>
@@ -19,8 +23,7 @@ import { contacts } from '../data/portfolio'
     </v-row>
 
     <div class="colophon">
-      <span>Francesco · Turin, Italy</span>
-      <span>Built with Vue, Vuetify &amp; Tailwind</span>
+      <span v-for="c in tm('ui.colophon')" :key="c">{{ c }}</span>
     </div>
   </footer>
 </template>

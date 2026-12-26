@@ -1,7 +1,8 @@
 <script setup>
 import { computed, ref, watch, onMounted, onUnmounted } from 'vue'
-import { mdiGithub, mdiLinkedin, mdiMenu, mdiClose, mdiPasta, mdiWeatherSunny, mdiWeatherNight, mdiThemeLightDark } from '@mdi/js'
-import { profile } from '../data/portfolio'
+import { mdiCheck, mdiDotsHorizontal, mdiGithub, mdiLinkedin, mdiMenu, mdiClose, mdiPasta, mdiWeatherSunny, mdiWeatherNight, mdiThemeLightDark } from '@mdi/js'
+import { useI18n } from 'vue-i18n'
+import { otherPage } from '../i18n'
 import { useAppTheme } from '../composables/useAppTheme'
 
 const props = defineProps({
@@ -9,19 +10,15 @@ const props = defineProps({
   home: { type: String, default: '' },
 })
 
+const { t, tm } = useI18n()
+const profile = tm('profile')
+
 const { mode, setMode } = useAppTheme()
 
-const themeIcon = computed(() =>
-  mode.value === 'light' ? mdiWeatherSunny
-  : mode.value === 'dark' ? mdiWeatherNight
-  : mdiThemeLightDark,
-)
+const themeIcons = { system: mdiThemeLightDark, light: mdiWeatherSunny, dark: mdiWeatherNight }
+const themeIcon = computed(() => themeIcons[mode.value])
 
-const themeLabel = computed(() =>
-  mode.value === 'light' ? 'light'
-  : mode.value === 'dark' ? 'dark'
-  : 'system',
-)
+const themeLabel = computed(() => t(`ui.theme.${mode.value}`))
 
 const themeCycle = ['system', 'light', 'dark']
 function cycleMode() {
@@ -31,10 +28,10 @@ function cycleMode() {
 
 // The contact footer is on every page; the other sections are on the home page.
 const navItems = [
-  { id: 'work', href: `${props.home}#work`, label: 'work' },
-  { id: 'toolbox', href: `${props.home}#toolbox`, label: 'toolbox' },
-  { id: 'oss', href: `${props.home}#oss`, label: 'open source' },
-  { id: 'contact', href: '#contact', label: 'contact' },
+  { id: 'work', href: `${props.home}#work`, label: t('ui.nav.work') },
+  { id: 'toolbox', href: `${props.home}#toolbox`, label: t('ui.nav.toolbox') },
+  { id: 'oss', href: `${props.home}#oss`, label: t('ui.nav.oss') },
+  { id: 'contact', href: '#contact', label: t('ui.nav.contact') },
 ]
 
 function scrollToTop() {
@@ -94,13 +91,13 @@ onUnmounted(() => {
   <v-app-bar flat color="background" class="appbar" height="62">
     <v-container class="content d-flex align-center py-0">
       <a v-if="home" class="brand" :href="home">{{ profile.name }} {{ profile.surname }}</a>
-      <button v-else type="button" class="brand" aria-label="Back to top" @click="scrollToTop">
+      <button v-else type="button" class="brand" :aria-label="t('ui.backToTop')" @click="scrollToTop">
         {{ profile.name }} {{ profile.surname }}
       </button>
       <v-chip size="small" variant="tonal" color="primary" label class="ml-3 otw" :append-icon="mdiPasta">
         <i>ciao!</i>
       </v-chip>
-      <nav class="nav-links" aria-label="Page sections">
+      <nav class="nav-links" :aria-label="t('ui.nav.label')">
         <a
           v-for="item in navItems"
           :key="item.href"
@@ -110,14 +107,25 @@ onUnmounted(() => {
         >{{ item.label }}</a>
       </nav>
       <v-spacer />
-      <v-btn :icon="themeIcon" variant="text" color="primary" :aria-label="`Switch theme (current: ${themeLabel})`"
-        @click="cycleMode" />
-      <v-btn class="social-btn" :icon="mdiLinkedin" variant="text" color="primary" :href="profile.linkedin"
-        target="_blank" rel="noopener" aria-label="LinkedIn" />
-      <v-btn class="social-btn" :icon="mdiGithub" variant="text" color="primary" :href="profile.github" target="_blank"
-        rel="noopener" aria-label="GitHub" />
+      <a class="lang-switch" :href="otherPage.href" :hreflang="otherPage.lang" :lang="otherPage.lang"
+        :aria-label="otherPage.lang === 'it' ? 'Italiano' : 'English'">{{ otherPage.lang }}</a>
+      <v-menu location="bottom end" offset="6" z-index="2460">
+        <template #activator="{ props: activator }">
+          <v-btn v-bind="activator" class="options-btn" :icon="mdiDotsHorizontal" variant="text" color="primary"
+            :aria-label="t('ui.options')" />
+        </template>
+        <v-list class="options" density="compact" width="216">
+          <v-list-subheader>{{ t('ui.theme.title') }}</v-list-subheader>
+          <v-list-item v-for="m in themeCycle" :key="m" :title="t(`ui.theme.${m}`)" :prepend-icon="themeIcons[m]"
+            :append-icon="mode === m ? mdiCheck : undefined" :aria-current="mode === m ? 'true' : undefined"
+            @click="setMode(m)" />
+          <v-list-subheader>{{ t('ui.profiles') }}</v-list-subheader>
+          <v-list-item title="LinkedIn" :prepend-icon="mdiLinkedin" :href="profile.linkedin" target="_blank" rel="noopener" />
+          <v-list-item title="GitHub" :prepend-icon="mdiGithub" :href="profile.github" target="_blank" rel="noopener" />
+        </v-list>
+      </v-menu>
       <v-btn class="menu-btn" :icon="open ? mdiClose : mdiMenu" variant="text" color="primary"
-        :aria-label="open ? 'Close menu' : 'Open menu'" :aria-expanded="open" @click="open = !open" />
+        :aria-label="open ? t('ui.menu.close') : t('ui.menu.open')" :aria-expanded="open" @click="open = !open" />
     </v-container>
   </v-app-bar>
 
@@ -132,7 +140,7 @@ onUnmounted(() => {
         v-if="open"
         role="dialog"
         aria-modal="true"
-        aria-label="Menu"
+        :aria-label="t('ui.menu.label')"
         class="tw-fixed tw-inset-0 tw-z-[2400] tw-flex tw-flex-col tw-overflow-y-auto tw-bg-paper tw-px-4 tw-pt-[62px] tw-pb-[calc(26px+env(safe-area-inset-bottom))]"
       >
         <!-- same dot canvas as the page behind it -->
@@ -140,7 +148,7 @@ onUnmounted(() => {
 
         <nav
           class="tw-relative tw-z-[1] tw-flex tw-flex-1 tw-flex-col tw-justify-center tw-gap-0.5 tw-py-[18px]"
-          aria-label="Page sections"
+          :aria-label="t('ui.nav.label')"
         >
           <a
             v-for="(item, i) in navItems"
@@ -164,7 +172,7 @@ onUnmounted(() => {
 
         <div class="tw-relative tw-z-[1] tw-flex tw-items-center tw-gap-1 tw-border-t tw-border-rule tw-pt-[14px]">
           <v-btn :icon="themeIcon" variant="text" color="primary"
-            :aria-label="`Switch theme (current: ${themeLabel})`" @click="cycleMode" />
+            :aria-label="`${t('ui.theme.label')} ${themeLabel}`" @click="cycleMode" />
           <span class="tw-font-mono tw-text-[12px] tw-uppercase tw-tracking-[0.08em] tw-text-ink-soft">
             {{ themeLabel }}
           </span>
@@ -219,6 +227,7 @@ onUnmounted(() => {
   letter-spacing: 0.06em;
   color: var(--ink-soft);
   padding: 6px 10px;
+  white-space: nowrap;
   border-radius: 6px;
   transition: color 0.2s, background 0.2s;
   text-decoration: none;
@@ -235,13 +244,42 @@ onUnmounted(() => {
   background: var(--paper2);
 }
 
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.options {
+  border: 1px solid var(--rule);
+  border-radius: 10px !important;
+  background: var(--paper) !important;
+  color: var(--ink);
+}
+.options, .options :deep(*) { font-family: 'IBM Plex Sans', system-ui, sans-serif !important; }
+.options :deep(.v-list-item__spacer) { width: 12px; }
+.options :deep(.v-list-item) { min-height: 44px; color: var(--ink); text-decoration: none; }
+.options :deep(.v-list-item-title) { font-size: 15px; text-transform: capitalize; }
+.options :deep(.v-list-item[href] .v-list-item-title) { text-transform: none; }
+.options :deep(.v-icon) { color: var(--accent); opacity: 1; font-size: 20px; }
+.options :deep(.v-list-subheader) { min-height: 30px; font-size: 13px; color: var(--ink-soft); opacity: 1; }
+
 .menu-btn { display: none; }
 
-/* Below 768px the desktop header gets cramped — switch to the fullscreen menu */
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .otw { display: none; }
+}
+
+/* Below 860px the Italian labels no longer fit: switch to the fullscreen menu */
+@media (max-width: 860px) {
   .nav-links { display: none; }
-  .social-btn { display: none; }
+  .options-btn { display: none; }
   .menu-btn { display: inline-flex; }
 }
 

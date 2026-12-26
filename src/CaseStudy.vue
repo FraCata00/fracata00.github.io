@@ -1,4 +1,5 @@
 <script setup>
+import { useI18n } from 'vue-i18n'
 import PageShell from './components/PageShell.vue'
 import FlowDiagram from './components/FlowDiagram.vue'
 import MockAssignments from './components/MockAssignments.vue'
@@ -8,8 +9,11 @@ import MockPayment from './components/MockPayment.vue'
 import TechDetails from './components/TechDetails.vue'
 import ContactFooter from './components/ContactFooter.vue'
 
-// `study` is one of the case studies in data/portfolio.js.
-defineProps({ study: { type: Object, required: true } })
+// `name` is the key of a case study in data/.
+const props = defineProps({ name: { type: String, required: true } })
+
+const { t, tm } = useI18n()
+const study = tm(props.name)
 
 const home = '../../'
 const mocks = {
@@ -23,7 +27,7 @@ const mocks = {
 <template>
   <PageShell :home="home">
     <header class="top">
-      <a class="back" :href="`${home}#work`">← All projects</a>
+      <a class="back" :href="`${home}#work`">{{ t('ui.allProjects') }}</a>
       <p class="ctx">{{ study.ctx }}</p>
       <h1 class="display">{{ study.title }}</h1>
       <p class="lede">{{ study.summary }}</p>
@@ -34,22 +38,22 @@ const mocks = {
     </header>
 
     <section v-reveal>
-      <h2 class="sec-label"><span class="n">§</span> How it works</h2>
+      <h2 class="sec-label"><span class="n">§</span> {{ t('ui.sections.how') }}</h2>
       <FlowDiagram :steps="study.flow.steps" :results="study.flow.results" />
       <p class="after">{{ study.flow.text }}</p>
     </section>
 
     <section v-reveal>
-      <h2 class="sec-label"><span class="n">§</span> My part</h2>
+      <h2 class="sec-label"><span class="n">§</span> {{ t('ui.myPart') }}</h2>
       <p>{{ study.part }}</p>
     </section>
 
     <section v-reveal>
-      <h2 class="sec-label"><span class="n">§</span> Decisions</h2>
+      <h2 class="sec-label"><span class="n">§</span> {{ t('ui.sections.decisions') }}</h2>
       <article v-for="d in study.decisions" :key="d.title" class="decision">
         <h3 class="display">{{ d.title }}</h3>
         <p>{{ d.problem }}</p>
-        <p><b>So</b> {{ d.so }}</p>
+        <p><b>{{ t('ui.so') }}</b> {{ d.so }}</p>
         <p v-if="d.trade"><b>{{ d.trade.label }}</b> {{ d.trade.text }}</p>
         <div v-if="d.mock" class="shot">
           <component :is="mocks[d.mock]" />
@@ -59,7 +63,7 @@ const mocks = {
     </section>
 
     <section v-reveal>
-      <h2 class="sec-label"><span class="n">§</span> Also on this project</h2>
+      <h2 class="sec-label"><span class="n">§</span> {{ t('ui.sections.also') }}</h2>
       <ul>
         <li v-for="a in study.also" :key="a">{{ a }}</li>
       </ul>

@@ -1,16 +1,18 @@
 <script setup>
-import { mockAssignments as m } from '../data/portfolio'
+import { useI18n } from 'vue-i18n'
 import MockWindow from './MockWindow.vue'
+
+const m = useI18n().tm('mockAssignments')
 </script>
 
 <template>
-  <MockWindow :alt="m.alt" :nav="m.nav" active="Assignments">
-    <div class="head"><b>Today's assignments</b><span>{{ m.rows.length }}</span></div>
+  <MockWindow :alt="m.alt" :nav="m.nav" :active="m.active">
+    <div class="head"><b>{{ m.title }}</b><span>{{ m.rows.length }}</span></div>
     <div v-for="r in m.rows" :key="r.time" class="row">
       <span class="time">{{ r.time }}</span>
       <span class="who">{{ r.who }}</span>
       <span class="lang"><v-icon :icon="r.icon" size="16" />{{ r.lang }}</span>
-      <span class="status" :class="{ wait: r.status !== 'Assigned' }">{{ r.status }}</span>
+      <span class="status" :class="{ wait: r.waiting }">{{ r.status }}</span>
     </div>
   </MockWindow>
 </template>
@@ -29,7 +31,7 @@ import MockWindow from './MockWindow.vue'
 }
 .time { font-weight: 600; font-variant-numeric: tabular-nums; }
 .lang { display: flex; align-items: center; gap: 7px; color: var(--ink-soft); }
-.status {
+.status { white-space: nowrap;
   justify-self: end;
   font-size: 12.5px;
   padding: 3px 10px;

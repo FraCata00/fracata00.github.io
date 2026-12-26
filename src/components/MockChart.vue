@@ -1,6 +1,8 @@
 <script setup>
-import { mockChart as m } from '../data/portfolio'
+import { useI18n } from 'vue-i18n'
 import MockWindow from './MockWindow.vue'
+
+const m = useI18n().tm('mockChart')
 
 // Invented series: a slow daily wave with a fixed ripple, so every build is the same.
 const W = 640
@@ -15,7 +17,7 @@ const flag = { left: `${(x(FLAG) / W) * 100}%`, top: `${(a(FLAG) / H) * 100}%` }
 </script>
 
 <template>
-  <MockWindow :alt="m.alt" :nav="m.nav" active="Charts">
+  <MockWindow :alt="m.alt" :nav="m.nav" :active="m.active">
     <div class="head">
       <b>{{ m.title }}</b>
       <span class="key a">{{ m.series[0] }}</span>

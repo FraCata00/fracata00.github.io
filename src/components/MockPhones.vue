@@ -1,17 +1,19 @@
 <script setup>
 import { mdiAccountOutline, mdiHomeOutline, mdiPhone, mdiPhoneHangup, mdiPhoneIncoming } from '@mdi/js'
-import { mockPhones as m } from '../data/portfolio'
+import { useI18n } from 'vue-i18n'
+
+const m = useI18n().tm('mockPhones')
 </script>
 
 <template>
   <div class="phones" role="img" :aria-label="m.alt">
     <div class="phone home">
-      <small>Welcome back,</small>
+      <small>{{ m.welcome }}</small>
       <b class="user">{{ m.user }}</b>
-      <div class="pill">Connected <i class="dot" /></div>
-      <div class="pill">Available <i class="switch" /></div>
+      <div class="pill">{{ m.connected }} <i class="dot" /></div>
+      <div class="pill">{{ m.available }} <i class="switch" /></div>
       <div class="recent">
-        <b>Recent calls</b>
+        <b>{{ m.recent }}</b>
         <div v-for="c in m.calls" :key="c.when" class="call">
           <span>{{ c.lang }}<small>{{ c.when }}</small></span>
           <small>{{ c.length }}</small>
@@ -25,12 +27,12 @@ import { mockPhones as m } from '../data/portfolio'
     </div>
 
     <div class="phone ringing">
-      <small>Incoming call</small>
+      <small>{{ m.incoming.title }}</small>
       <b class="lang">{{ m.incoming.lang }}</b>
       <small>{{ m.incoming.topic }}</small>
       <div class="actions">
-        <span><i class="no"><v-icon :icon="mdiPhoneHangup" size="22" /></i>Decline</span>
-        <span><i class="yes"><v-icon :icon="mdiPhone" size="22" /></i>Accept</span>
+        <span><i class="no"><v-icon :icon="mdiPhoneHangup" size="22" /></i>{{ m.incoming.decline }}</span>
+        <span><i class="yes"><v-icon :icon="mdiPhone" size="22" /></i>{{ m.incoming.accept }}</span>
       </div>
     </div>
   </div>

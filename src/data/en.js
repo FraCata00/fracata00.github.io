@@ -5,13 +5,48 @@ import {
   mdiVideoOutline,
 } from "@mdi/js";
 
-// All page content lives here so copy edits never require touching components.
+// All the English content. it.js has the same exports in Italian: change them together.
+
+// Interface text shared by all pages.
+export const ui = {
+  skip: "Skip to content",
+  backToTop: "Back to top",
+  nav: { label: "Page sections", work: "work", toolbox: "toolbox", oss: "open source", contact: "contact" },
+  menu: { label: "Menu", open: "Open menu", close: "Close menu" },
+  options: "Open options",
+  profiles: "Profiles",
+  theme: { title: "Theme", label: "Switch theme, current:", system: "system", light: "light", dark: "dark" },
+  sections: {
+    projects: "Selected projects",
+    toolbox: "Toolbox",
+    openSource: "Open source",
+    how: "How it works",
+    decisions: "Decisions",
+    also: "Also on this project",
+  },
+  myPart: "My part",
+  built: "What I built",
+  readCase: "Read the case study →",
+  allProjects: "← All projects",
+  so: "So",
+  details: "Technical details",
+  talk: { text: "Let's {em}.", em: "talk" },
+  colophon: ["Francesco · Turin, Italy", "Built with Vue, Vuetify & Tailwind"],
+};
+
+export const hero = {
+  title: "Francesco builds the software behind {em} services.",
+  em: "data-heavy",
+  lede: "I'm a full-stack developer in Turin, mostly with Python and Django. I work on products people use every day, from the database to the web app to the phone in their hand.",
+  email: "Email me",
+  image: "Developer illustration",
+};
 
 export const profile = {
   name: "Francesco",
   surname: "Cataldo",
   role: "Full-stack developer · Python\u00a0&\u00a0Django",
-  yoe: "5+ yrs",
+  yoe: "5+ years",
   location: "Turin, Italy",
   github: "https://github.com/FraCata00",
   githubHandle: "@FraCata00",
@@ -34,7 +69,7 @@ export const projects = [
     title: "One platform, from the request to the invoice",
     ctx: "Interpreting services platform · web",
     summary:
-      "A hospital, a town hall or a school needs an interpreter. The platform finds one who is free, sets up the meeting in person, by video or by phone, and works out what to invoice and what to pay.",
+      "A hospital, a town hall or a school needs an interpreter. The platform finds one who is free, sets up the meeting in person, by video or by phone, and works out what to invoice the customer and what to pay the interpreter.",
     part: "I'm the largest contributor on the team, across the backend and the web app. Most of the billing code is mine.",
     built: [
       "Billing for customers and interpreters, with rates that change by contract.",
@@ -44,7 +79,7 @@ export const projects = [
     ],
     stack: ["Django", "PostgreSQL", "Celery", "Nuxt 4"],
     mock: "assignments",
-    note: "Private client software: this screen is redrawn, simplified on purpose, with invented data.",
+    note: "Private client software: a simplified, redrawn screen with invented data.",
     page: "./work/interpreting-platform/",
   },
   {
@@ -68,7 +103,7 @@ export const projects = [
     ctx: "Structural monitoring platform · web",
     summary:
       "Sensors on bridges and buildings record how a structure behaves over time. The platform collects the readings, corrects them and turns them into charts that engineers can check.",
-    part: "I built the core of the backend: the data model, the corrections and the first chart API. Colleagues built the web interface, the alerts, the reports and the file imports.",
+    part: "I built the core of the backend: the data model, the corrections and the first chart API. Colleagues built the web interface, the alerts, the reports and the import of readings from files.",
     built: [
       "Chart data by sensor and period, with export to Excel.",
       "Corrections that recalculate past readings in the background.",
@@ -77,7 +112,7 @@ export const projects = [
     ],
     stack: ["Django", "PostgreSQL", "Celery"],
     mock: "chart",
-    note: "Private client software: this screen is redrawn, simplified on purpose, with invented data.",
+    note: "Private client software: a simplified, redrawn screen with invented data.",
     page: "./work/monitoring-platform/",
   },
 ];
@@ -89,31 +124,31 @@ export const interpretingPlatform = {
   mock: "assignments",
   summary:
     "A hospital, a town hall or a school needs an interpreter. This platform takes the request, finds the interpreter, follows the meeting and works out two amounts: what the customer pays and what the interpreter earns.",
-  note: "Private client software: this screen is redrawn, simplified on purpose, with invented data.",
+  note: "Private client software: a simplified, redrawn screen with invented data.",
   flow: {
-    steps: ["Request", "Search", "Accepted", "Meeting", "Approval"],
+    steps: ["Request", "Search", "Acceptance", "Meeting", "Approval"],
     results: ["Customer invoice", "Interpreter payment"],
     text: "The search starts with the best matches and widens step by step until someone accepts.",
   },
-  part: "I'm the largest contributor on the team, across the backend and the web app. I wrote almost all of the billing, the multi-date bookings, the in-app notifications and most of the documentation. Colleagues built the video rooms, the emergency console, the training area and most of the phone calls.",
+  part: "I'm the largest contributor on the team, across the backend and the web app. I wrote most of the billing, the multi-date bookings, the in-app notifications and the documentation. Colleagues built the video rooms, the emergency console, the training area and most of the phone calls.",
   decisions: [
     {
       title: "One meeting, two amounts",
       problem:
-        "The customer and the interpreter are not billed on the same minutes. In a video meeting, each one is counted on their own time in the room. Rounding, travel time and rates differ too.",
-      so: "the two amounts are calculated and stored separately, and neither is derived from the other.",
+        "What the customer pays and what the interpreter earns are not based on the same minutes. In a video meeting, each one is counted on their own time in the room. Rounding, travel time and rates differ too.",
+      so: "the two amounts are calculated and stored separately.",
       trade: {
         label: "The cost:",
-        text: "two sets of rules to test and explain. The staff guide answers the question they ask most: why the two durations differ.",
+        text: "two sets of rules to test and explain. The staff guide answers the most common question: why the two durations differ.",
       },
     },
     {
-      title: "What you preview is what you pay",
-      problem: "Before creating a customer payment, the staff check a preview.",
-      so: "the preview and the payment call the same function. Creating the payment also links every item to it in one transaction, so later payments leave those items out.",
+      title: "Preview and payment, one calculation",
+      problem: "A customer payment adds up what they owe for a period. Before creating it, the staff check a preview.",
+      so: "the preview and the payment use the same function. Creating the payment also links its meetings and calls to it in one transaction, so later payments leave them out.",
       trade: {
         label: "The cost:",
-        text: "a wrong payment is not recalculated. You delete it, its items are free again, and you create a new one.",
+        text: "a wrong payment is not recalculated. The staff delete it, its meetings and calls are free again, and they create a new one.",
       },
       mock: "payment",
     },
@@ -121,7 +156,7 @@ export const interpretingPlatform = {
       title: "Ten dates, one yes",
       problem:
         "A customer can ask for the same interpreter on several dates. Accepting only some of them would defeat the purpose.",
-      so: "accepting locks all the open dates, checks each one, then assigns them all or none. Two interpreters pressing “accept” together cannot both get the booking.",
+      so: "when an interpreter accepts, the system locks all the open dates, checks each one, then assigns them all or none. Two interpreters pressing “accept” together cannot both get the booking.",
       trade: {
         label: "What I left out:",
         text: "a separate “package” model. The dates are normal meetings that share an identifier, so billing and documents did not have to change.",
@@ -130,13 +165,13 @@ export const interpretingPlatform = {
     {
       title: "One rule for “approved”",
       problem:
-        "A phone call can be paid straight away, a meeting needs approval, a school is approved session by session.",
+        "A phone call can be paid straight away, a meeting needs approval first, and work in a school is approved session by session.",
       so: "the rule lives in one place, and lists, filters, previews and payments all use it.",
     },
   ],
   also: [
-    "Notifications without WebSockets: the web app asks every 45 seconds, which is enough here and much simpler to run.",
-    "Around 300 automated tests on billing and bookings, most of the billing ones mine.",
+    "Notifications without WebSockets: the web app checks for new ones every 45 seconds, which is enough here and much simpler to run.",
+    "Around 300 automated tests on billing and bookings. I wrote most of the billing ones.",
     "User and developer guides, kept next to the code.",
   ],
   stack: ["Django", "DRF", "PostgreSQL", "Celery", "Redis", "Nuxt 4", "Vuetify"],
@@ -146,7 +181,7 @@ export const interpretingPlatform = {
       rows: [
         {
           k: "Problem",
-          v: "The amount for a meeting depends on its contract: in person or by video, on a working day, a holiday or in an emergency, by the hour or by the day, plus rounding and travel time.",
+          v: "The amount for a meeting depends on its contract: in person or by video, on a working day, on a holiday or in an emergency, by the hour or by the day, plus rounding and travel time.",
         },
         {
           k: "Constraints",
@@ -165,15 +200,15 @@ export const interpretingPlatform = {
       code: [
         '<span class="tk">def</span> <span class="tf">recalculate</span>(contract):',
         '    <span class="tc"># amounts already invoiced are never touched</span>',
-        '    <span class="tk">for</span> booking <span class="tk">in</span> contract.bookings.filter(invoice=<span class="tn">None</span>):',
+        '    <span class="tk">for</span> meeting <span class="tk">in</span> contract.meetings.filter(status=<span class="ts">"completed"</span>, invoice=<span class="tn">None</span>):',
         '        <span class="tk">try</span>:',
-        "            booking.update_amount()",
+        "            meeting.update_amount()",
         '        <span class="tk">except</span> <span class="tf">MissingRateError</span> <span class="tk">as</span> error:',
-        '            log.warning(<span class="ts">"Booking %s skipped: %s"</span>, booking.id, error)',
+        '            log.warning(<span class="ts">"Meeting %s skipped: %s"</span>, meeting.id, error)',
       ].join("\n"),
     },
     {
-      title: "Letting PostgreSQL answer the question",
+      title: "Checking availability in PostgreSQL",
       rows: [
         {
           k: "Problem",
@@ -185,7 +220,7 @@ export const interpretingPlatform = {
         },
         {
           k: "Outcome",
-          v: "The check takes one query per date, however long the interpreter's history is.",
+          v: "The check takes one query per date.",
         },
       ],
     },
@@ -199,13 +234,13 @@ export const monitoringPlatform = {
   mock: "chart",
   summary:
     "Sensors on bridges and buildings record how a structure behaves over time. The platform collects the readings, corrects them and turns them into charts that engineers can check.",
-  note: "Private client software: this screen is redrawn, simplified on purpose, with invented data.",
+  note: "Private client software: a simplified, redrawn screen with invented data.",
   flow: {
     steps: ["Sensor", "Import", "Original reading", "Correction", "Range check"],
     results: ["Charts", "Alerts"],
     text: "Saving a reading is quick. The correction and the checks run in the background.",
   },
-  part: "I built the core of the backend: the data model, the corrections, the range checks and the first chart API, plus the Excel exports. Colleagues built the web interface, the alerts, the reports, the file imports and the chart aggregation.",
+  part: "I built the core of the backend: the data model, the corrections, the range checks and the first chart API, plus the Excel exports. Colleagues built the web interface, the alerts, the reports, the import of readings from files and the hourly and daily chart summaries.",
   decisions: [
     {
       title: "Keep the original, correct a copy",
@@ -221,10 +256,10 @@ export const monitoringPlatform = {
       title: "One correction per reading",
       problem:
         "A sensor can be corrected many times over the years. If corrections added up, explaining a value would mean going through all of them.",
-      so: "each reading uses only one: the latest that starts before it.",
+      so: "each reading uses at most one: the latest already in force at that moment.",
       trade: {
         label: "The cost:",
-        text: "a correction added in the past has to deal with the later ones. From the chart, the operator chooses: replace them, stop at the next one, or add the new value to them.",
+        text: "a correction with a past date can meet later ones. Whoever adds it chooses: replace them, stop at the next one, or add the new value to each.",
       },
       mock: "correction",
     },
@@ -234,13 +269,13 @@ export const monitoringPlatform = {
       so: "PostgreSQL builds each series as JSON, and Python only rounds the values and sends them. No Django object is created for each reading.",
       trade: {
         label: "The cost:",
-        text: "hand-written SQL needs more care. Parameter names become part of the query, so both the app and the database accept only plain identifiers.",
+        text: "hand-written SQL needs more care. The names of the measured values, such as mean or maximum, become part of the query, so both the app and the database accept only simple names.",
       },
     },
     {
       title: "Five indexes nobody used",
       problem:
-        "Five indexes on the busiest table were updated on every new reading. Production statistics showed no query had used them in about two months.",
+        "An index makes searches faster, but every new reading has to update it. On the busiest table, production statistics showed five that no query had used in about two months.",
       so: "I removed them without stopping the incoming readings. They took up more than half of the table's index space.",
       trade: {
         label: "What I left alone:",
@@ -249,8 +284,7 @@ export const monitoringPlatform = {
     },
   ],
   also: [
-    "Sensor setups can be exported and imported in Excel and JSON.",
-    "Almost half of the automated tests on readings, corrections and charts are mine.",
+    "I wrote almost half of the automated tests on readings, corrections and charts.",
     "I started the team's log of technical decisions, which records why each choice was made.",
   ],
   stack: ["Django", "DRF", "PostgreSQL", "Celery", "Redis"],
@@ -260,15 +294,11 @@ export const monitoringPlatform = {
       rows: [
         {
           k: "Problem",
-          v: "A recalculation can cover the whole history of a sensor, and every reading needs the latest correction that starts before it.",
+          v: "A recalculation can cover the whole history of a sensor, and every reading needs the latest correction in force when it was recorded.",
         },
         {
           k: "Approach",
-          v: "A <code>Subquery</code> finds it in the same query that loads the readings. One more query loads the corrections, all together.",
-        },
-        {
-          k: "Outcome",
-          v: "Finding the corrections does not take a query for every reading.",
+          v: "A <code>Subquery</code> finds it in the same query that loads the readings. One more query loads all the corrections, instead of one query per reading.",
         },
       ],
       caption: "Simplified example with invented names",
@@ -289,12 +319,14 @@ export const monitoringPlatform = {
 
 // Invented data for the recreated screens. Never copy names from a client.
 export const mockAssignments = {
-  alt: "Recreated screen of the platform: the list of today's assignments, with time, customer, language and status.",
-  nav: ["Home", "Assignments", "Interpreters", "Contracts", "Billing"],
+  alt: "Recreated screen of the platform: the list of today's meetings, with time, customer, language and status.",
+  nav: ["Home", "Meetings", "Interpreters", "Contracts", "Billing"],
+  active: "Meetings",
+  title: "Today's meetings",
   rows: [
     { time: "09:00", who: "Riverside Hospital", lang: "Arabic", icon: mdiVideoOutline, status: "Assigned" },
     { time: "10:30", who: "Northfield Town Hall", lang: "Ukrainian", icon: mdiAccountGroupOutline, status: "Assigned" },
-    { time: "12:00", who: "Oakwood Primary School", lang: "Mandarin", icon: mdiAccountGroupOutline, status: "Searching" },
+    { time: "12:00", who: "Oakwood Primary School", lang: "Mandarin", icon: mdiAccountGroupOutline, status: "Searching", waiting: true },
     { time: "14:30", who: "Lakeside Clinic", lang: "French", icon: mdiVideoOutline, status: "Assigned" },
     { time: "16:00", who: "Harbour Legal Aid", lang: "Bengali", icon: mdiVideoOutline, status: "Assigned" },
   ],
@@ -302,7 +334,8 @@ export const mockAssignments = {
 
 export const mockPayment = {
   alt: "Recreated screen of the platform: the preview of a customer payment, with three meetings included, one left out and the total.",
-  nav: ["Home", "Assignments", "Interpreters", "Contracts", "Billing"],
+  nav: ["Home", "Meetings", "Interpreters", "Contracts", "Billing"],
+  active: "Billing",
   title: "Payment preview",
   period: "Riverside Hospital, 1–31 May",
   rows: [
@@ -317,17 +350,22 @@ export const mockPayment = {
 
 export const mockPhones = {
   alt: "Recreated screens of the app: the interpreter's home with recent calls, and an incoming call for Arabic.",
+  welcome: "Welcome back,",
   user: "Sam Taylor",
+  connected: "Connected",
+  available: "Available",
+  recent: "Recent calls",
   calls: [
     { lang: "Arabic", when: "Today, 10:42", length: "12 min" },
     { lang: "French", when: "Today, 09:15", length: "7 min" },
   ],
-  incoming: { lang: "Arabic", topic: "Healthcare" },
+  incoming: { title: "Incoming call", lang: "Arabic", topic: "Healthcare", decline: "Decline", accept: "Accept" },
 };
 
 export const mockChart = {
   alt: "Recreated screen of the platform: a chart of two sensors over a month, with the accepted range and one reading flagged outside it.",
   nav: ["Structures", "Sensors", "Charts", "Corrections"],
+  active: "Charts",
   title: "North span, tilt",
   series: ["Sensor A", "Sensor B"],
   limit: "Accepted range",
@@ -338,6 +376,7 @@ export const mockChart = {
 export const mockCorrection = {
   alt: "Recreated screen of the platform: a new correction for one sensor, with original and corrected values side by side and three ways to handle later corrections.",
   nav: ["Structures", "Sensors", "Charts", "Corrections"],
+  active: "Corrections",
   title: "New correction",
   subtitle: "Sensor A, −0.40 mm/m from 15 May",
   columns: ["Reading", "Original", "Corrected"],
@@ -348,7 +387,7 @@ export const mockCorrection = {
     { day: "16 May", original: "0.93", corrected: "0.53" },
   ],
   question: "Later corrections",
-  options: ["Replace them", "Stop at the next one", "Add this value to them"],
+  options: ["Replace them", "Stop at the next one", "Add this value to each"],
   selected: "Stop at the next one",
 };
 
@@ -393,7 +432,7 @@ export const openSource = [
   {
     title: "django-istat-italian-places",
     tagline: "Django app · published on PyPI · MIT",
-    text: "Ships official ISTAT data for Italian regions, provinces and municipalities as ready-to-use Django models, fixtures and admin — so you don't re-import the same reference data on every project.",
+    text: "Official data on Italian regions, provinces and municipalities from ISTAT, the national statistics office, as ready-to-use Django models, fixtures and admin. No need to import it again in every project.",
     install: "pip install django-istat-italian-places",
     actions: [
       {

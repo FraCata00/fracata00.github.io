@@ -103,6 +103,22 @@ export const projects = [
     note: NOTE,
     page: en.projects[2].page,
   },
+  {
+    title: "Ha risposto qualcuno?",
+    ctx: "Analisi di registrazioni telefoniche · strumento locale",
+    summary:
+      "Una telefonata registrata può durare ore ed essere quasi tutta menu e «resti in attesa». Questo strumento separa i messaggi registrati da quelle che probabilmente sono persone, e mostra una trascrizione da ascoltare riga per riga.",
+    part: "L'ho progettato e realizzato da solo: l'analisi dell'audio, l'API, la pagina web, i test e la guida.",
+    built: [
+      "Messaggi registrati riconosciuti dal suono, perché si ripetono.",
+      "Una trascrizione che fa partire la chiamata dalla riga su cui fai clic.",
+      "Trascrizione e modello linguistico sul computer, senza servizi esterni.",
+    ],
+    stack: en.projects[3].stack,
+    mock: en.projects[3].mock,
+    note: "Strumento privato: schermata ridisegnata e semplificata, con dati inventati.",
+    page: en.projects[3].page,
+  },
 ];
 
 export const interpretingPlatform = {
@@ -228,6 +244,67 @@ export const monitoringPlatform = {
   details: en.monitoringPlatform.details,
 };
 
+export const callRecordings = {
+  title: "Ha risposto qualcuno?",
+  ctx: "Analisi di registrazioni telefoniche · strumento locale · 2026",
+  mock: en.callRecordings.mock,
+  summary:
+    "Una telefonata registrata può durare ore ed essere quasi tutta menu e «resti in attesa». Questo strumento separa i messaggi registrati da quelle che probabilmente sono persone, e mostra una trascrizione da ascoltare riga per riga.",
+  note: "Strumento privato: schermata ridisegnata e semplificata, con dati inventati.",
+  flow: {
+    steps: ["Registrazione", "Suoni e pause", "Ripetizioni", "Trascrizione", "Controllo dei testi"],
+    results: ["Linea del tempo", "Testo da ascoltare"],
+    text: "Un messaggio registrato suona uguale ogni volta. Una persona no.",
+  },
+  part: "L'ho progettato e realizzato da solo: l'analisi dell'audio, l'API, la pagina web, i test e la guida.",
+  decisions: [
+    {
+      title: "Cercare le ripetizioni, non il significato",
+      problem:
+        "Le parole da sole non dicono se a parlare è una persona o una macchina, e trascrivere ore di audio è lento.",
+      so: "lo strumento confronta prima i suoni. Quello che si sente due o più volte è un messaggio registrato.",
+      trade: {
+        label: "Lo svantaggio:",
+        text: "un messaggio sentito una volta sola sembra una persona. Per questo «dal vivo» è sempre indicato come stima, da riascoltare con un clic.",
+      },
+    },
+    {
+      title: "Trascrivere ogni messaggio una volta sola",
+      problem: "La trascrizione è la parte lenta, e un centralino può ripetere la stessa frase migliaia di volte.",
+      so: "si trascrive una sola copia di ogni messaggio, più tutti i suoni unici. In una registrazione di 24 ore un messaggio può tornare migliaia di volte: lo si trascrive una volta.",
+      trade: {
+        label: "Lo svantaggio:",
+        text: "una chiamata senza ripetizioni non ci guadagna nulla.",
+      },
+    },
+    {
+      title: "Nel dubbio, è una persona",
+      problem: "Una segreteria si sente una volta sola, ma le sue parole la tradiscono.",
+      so: "un piccolo modello linguistico, facoltativo, legge quei testi. Se non è sicuro deve rispondere «persona», perché perdere una persona è peggio che perdere un messaggio.",
+      trade: {
+        label: "Lo svantaggio:",
+        text: "qualche messaggio registrato resta segnato come voce dal vivo.",
+      },
+    },
+    {
+      title: "Le registrazioni non escono dal computer",
+      problem: "Una telefonata può contenere conversazioni private.",
+      so: "trascrizione e modello linguistico girano in locale, senza servizi esterni.",
+      trade: {
+        label: "Lo svantaggio:",
+        text: "i modelli vanno scaricati e la velocità dipende dal computer.",
+      },
+    },
+  ],
+  also: [
+    "I test usano audio sintetico: nel repository non ci sono telefonate vere.",
+    "L'audio si legge a pezzi, quindi anche 24 ore non riempiono la memoria.",
+    "Se il modello linguistico si ferma, il report arriva lo stesso, con un avviso.",
+  ],
+  stack: en.callRecordings.stack,
+  details: en.callRecordings.details,
+};
+
 // Invented data for the recreated screens. Never copy names from a client.
 const [video, inPerson] = [en.mockAssignments.rows[0].icon, en.mockAssignments.rows[1].icon];
 
@@ -304,9 +381,21 @@ export const mockCorrection = {
   selected: "Fermati alla prossima",
 };
 
+export const mockRecording = {
+  alt: "Report di una chiamata, ridisegnato: una linea del tempo in cui una voce dal vivo spicca tra i messaggi registrati e, sotto, la trascrizione.",
+  title: "Dalle 2:10 solo messaggi registrati",
+  file: "chiamata.wav · 8:00",
+  legend: ["Messaggio registrato", "Voce dal vivo (stima)"],
+  rows: [
+    { time: "0:00", kind: "Registrato ×12", text: "Tutte le linee sono occupate. Resti in attesa." },
+    { time: "2:04", kind: "Dal vivo", text: "Pronto? C'è qualcuno?", live: true },
+    { time: "2:10", kind: "Registrato ×35", text: "Per gli orari prema 1. Per l'indirizzo prema 2." },
+  ],
+};
+
 export const toolbox = [
   { h: "Backend", items: en.toolbox[0].items },
-  { h: "Dati", items: ["PostgreSQL", "Indici parziali", "EXPLAIN", "json_agg / orjson"] },
+  { h: "Dati", items: ["PostgreSQL", "Indici parziali", "EXPLAIN", "json_agg / orjson", "NumPy", "faster-whisper / Ollama"] },
   { h: "Web e mobile", items: en.toolbox[2].items },
   { h: "Test e rilascio", items: en.toolbox[3].items },
 ];

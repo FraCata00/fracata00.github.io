@@ -26,14 +26,14 @@
 
     <!-- tagline -->
     <text x="80" y="335" font-family="Georgia, 'Times New Roman', serif" font-size="38"
-          font-style="italic" fill="#5c564b">Data-heavy backends that stay fast under load.</text>
+          font-style="italic" fill="#5c564b">The software behind data-heavy services.</text>
 
     <!-- accent rule -->
     <rect x="80" y="400" width="120" height="5" fill="#9a3b1f"/>
 
     <!-- stack -->
     <text x="80" y="495" font-family="'Courier New', monospace" font-size="25"
-          fill="#1f5c4a" letter-spacing="1">Django · DRF · Celery · PostgreSQL · Vue 3 · Nuxt 3</text>
+          fill="#1f5c4a" letter-spacing="1">Django · DRF · Celery · PostgreSQL · Nuxt 4 · Flutter</text>
 
     <!-- url -->
     <text x="80" y="550" font-family="'Courier New', monospace" font-size="23"

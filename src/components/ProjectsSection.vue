@@ -36,6 +36,7 @@ const mocks = { assignments: MockAssignments, phones: MockPhones, chart: MockCha
           </ul>
         </div>
         <p class="stack">{{ p.stack.join(' · ') }}</p>
+        <v-btn v-if="p.page" class="more" :href="p.page" color="primary" variant="outlined">Read the case study →</v-btn>
         <TechDetails v-if="p.details" :items="p.details" />
       </div>
     </article>
@@ -54,9 +55,10 @@ ul { list-style: none; padding: 0; margin: 0; }
 li { position: relative; padding: 0 0 8px 20px; }
 li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
 .stack { font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: var(--ink-soft); }
+.more { justify-self: start; }
 
 .with-window .body { display: grid; grid-template-columns: 2fr 3fr; gap: 20px 44px; }
-.with-window .body > .stack, .with-window .body > .tech { grid-column: 1 / -1; margin-top: 0; }
+.with-window .body > .stack, .with-window .body > .tech, .with-window .body > .more { grid-column: 1 / -1; margin-top: 0; }
 
 .with-phones .body { display: grid; gap: 20px; }
 @media (min-width: 769px) {

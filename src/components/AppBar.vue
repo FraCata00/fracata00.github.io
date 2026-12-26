@@ -4,6 +4,11 @@ import { mdiGithub, mdiLinkedin, mdiMenu, mdiClose, mdiPasta, mdiWeatherSunny, m
 import { profile } from '../data/portfolio'
 import { useAppTheme } from '../composables/useAppTheme'
 
+const props = defineProps({
+  // Relative path to the home page; empty on the home page itself.
+  home: { type: String, default: '' },
+})
+
 const { mode, setMode } = useAppTheme()
 
 const themeIcon = computed(() =>
@@ -24,11 +29,12 @@ function cycleMode() {
   setMode(next)
 }
 
+// The contact footer is on every page; the other sections are on the home page.
 const navItems = [
-  { href: '#work', label: 'work' },
-  { href: '#toolbox', label: 'toolbox' },
-  { href: '#oss', label: 'open source' },
-  { href: '#contact', label: 'contact' },
+  { id: 'work', href: `${props.home}#work`, label: 'work' },
+  { id: 'toolbox', href: `${props.home}#toolbox`, label: 'toolbox' },
+  { id: 'oss', href: `${props.home}#oss`, label: 'open source' },
+  { id: 'contact', href: '#contact', label: 'contact' },
 ]
 
 function scrollToTop() {
@@ -42,7 +48,7 @@ const visibleIds = new Set()
 let observer = null
 onMounted(() => {
   const sections = navItems
-    .map(item => document.querySelector(item.href))
+    .map(item => document.getElementById(item.id))
     .filter(Boolean)
   if (!sections.length || typeof IntersectionObserver === 'undefined') return
   observer = new IntersectionObserver(
@@ -53,8 +59,8 @@ onMounted(() => {
       }
       // first section (in document order) currently in the band; when none are
       // (e.g. scrolled back up to the hero/top), clear the highlight entirely
-      const current = navItems.find(item => visibleIds.has(item.href.slice(1)))
-      activeId.value = current ? current.href : ''
+      const current = navItems.find(item => visibleIds.has(item.id))
+      activeId.value = current ? current.id : ''
     },
     // thin detection band just below the app bar
     { rootMargin: '-78px 0px -75% 0px', threshold: 0 },
@@ -87,7 +93,8 @@ onUnmounted(() => {
 <template>
   <v-app-bar flat color="background" class="appbar" height="62">
     <v-container class="content d-flex align-center py-0">
-      <button type="button" class="brand" aria-label="Back to top" @click="scrollToTop">
+      <a v-if="home" class="brand" :href="home">{{ profile.name }} {{ profile.surname }}</a>
+      <button v-else type="button" class="brand" aria-label="Back to top" @click="scrollToTop">
         {{ profile.name }} {{ profile.surname }}
       </button>
       <v-chip size="small" variant="tonal" color="primary" label class="ml-3 otw" :append-icon="mdiPasta">
@@ -98,8 +105,8 @@ onUnmounted(() => {
           v-for="item in navItems"
           :key="item.href"
           :href="item.href"
-          :class="{ active: activeId === item.href }"
-          :aria-current="activeId === item.href ? 'true' : undefined"
+          :class="{ active: activeId === item.id }"
+          :aria-current="activeId === item.id ? 'true' : undefined"
         >{{ item.label }}</a>
       </nav>
       <v-spacer />
@@ -141,8 +148,8 @@ onUnmounted(() => {
             :href="item.href"
             :style="{ animationDelay: `${i * 60 + 90}ms` }"
             class="tw-group tw-flex tw-animate-menu-rise tw-items-baseline tw-gap-4 tw-border-b tw-border-rule-soft tw-py-2.5 tw-font-serif tw-text-[clamp(34px,13vw,58px)] tw-font-medium tw-leading-[1.06] tw-tracking-[-0.02em] tw-no-underline tw-transition-[color,padding] tw-duration-200 hover:tw-pl-2 hover:tw-text-accent active:tw-pl-2 active:tw-text-accent motion-reduce:tw-animate-none"
-            :class="activeId === item.href ? 'tw-text-accent tw-pl-2' : 'tw-text-ink'"
-            :aria-current="activeId === item.href ? 'true' : undefined"
+            :class="activeId === item.id ? 'tw-text-accent tw-pl-2' : 'tw-text-ink'"
+            :aria-current="activeId === item.id ? 'true' : undefined"
             @click="open = false"
           >
             <span class="tw-font-mono tw-text-[13px] tw-font-medium tw-tracking-[0.06em] tw-text-accent2">
@@ -197,6 +204,7 @@ onUnmounted(() => {
 
 .brand:hover {
   color: var(--accent);
+  text-decoration: none;
 }
 
 .nav-links {

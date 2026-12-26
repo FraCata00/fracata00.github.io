@@ -5,7 +5,7 @@ Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind
 ## Checks
 
 - `npm run lint` and `npm run build` are what CI runs. There are no unit tests.
-- `npm run check`, after a build, opens every page in a browser, in light and dark, at 1280, 820, 390 and 320 px. It fails on console messages (hydration included), accessibility problems, sideways scroll and content outside the page column. `npm run check -- it/work` checks only those pages.
+- `npm run check`, after a build, opens every page in a browser, in light and dark, at 1280, 820, 390 and 320 px. It fails on console messages (hydration included), accessibility problems, low contrast, sideways scroll and content outside the page column. `npm run check -- it/work` checks only those pages.
 - After a change that can be seen, run it and look at the screenshots it leaves in `.screenshots/`: it does not judge how a page looks. For a review of the design, use the `visual-review` skill.
 - A hook lints each file you edit. It does not see the changes made with shell commands: run the lint yourself after those.
 - `security.yml` scans dependencies and secrets with Trivy.

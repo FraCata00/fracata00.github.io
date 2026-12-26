@@ -49,6 +49,6 @@ defineProps({
 @media (max-width: 768px) {
   .flow { flex-direction: column; align-items: stretch; }
   .flow > li + li::before { top: calc(var(--gap) / -2); left: 50%; content: '↓'; }
-  .results { grid-template-columns: 1fr 1fr; }
+  .results { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
 }
 </style>

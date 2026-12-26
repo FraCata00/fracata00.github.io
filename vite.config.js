@@ -3,7 +3,7 @@ import vue from '@vitejs/plugin-vue'
 import vuetify from 'vite-plugin-vuetify'
 
 // The case studies: work/<slug>/, it/work/<slug>/ and src/<slug>.js.
-const caseStudies = ['interpreting-platform', 'monitoring-platform', 'call-recordings']
+const caseStudies = ['interpreting-platform', 'interpreter-app', 'monitoring-platform', 'call-recordings']
 
 // Every HTML page of the site is an entry point.
 const pages = ['', 'it/'].flatMap(lang => [

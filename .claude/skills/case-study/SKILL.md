@@ -13,11 +13,17 @@ Done when every claim you plan to make points to a commit or file by Francesco. 
 
 ## 2. Draft
 
-Pick one problem with a real trade-off. Write the entry in the shape used by `caseStudies` in `src/data/portfolio.js`:
+Pick one problem with a real trade-off. Add it to `src/data/portfolio.js`: under the `details` of its project in `projects`, or as an entry in `moreWork`.
 
-- `no`: next number, two digits.
-- `title`: what changed, in one line.
+A `moreWork` entry has:
+
+- `title` and `summary`: what changed and for whom, in words an HR reader understands.
 - `ctx`: domain · main technologies.
+- `details`: a list with one technical entry.
+
+A technical entry has:
+
+- `title`: only under a project.
 - `rows`: two to four `{ k, v }`, from Problem, Constraints, Approach, Outcome. `v` is HTML; use only `<code>`.
 - Optional `chips`, or `code` with `caption`. Code uses the spans `tk` keyword, `ts` string, `tc` comment, `tf` function, `tn` constant, and escapes `<`, `>` and `&`.
 

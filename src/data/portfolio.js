@@ -11,7 +11,7 @@ export const profile = {
   name: "Francesco",
   surname: "Cataldo",
   role: "Python · Django developer",
-  yoe: "4+ yrs",
+  yoe: "5+ yrs",
   location: "Turin, Italy",
   github: "https://github.com/FraCata00",
   githubHandle: "@FraCata00",

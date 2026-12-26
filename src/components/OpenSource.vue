@@ -38,4 +38,8 @@ code { display: block; margin-top: 16px; padding: 12px 16px; overflow-x: auto; w
   article { grid-template-columns: minmax(0, 1fr); }
   code { font-size: 0.7812rem; }
 }
+/* Too narrow for one line: two are easier to read than a scroll. */
+@media (max-width: 380px) {
+  code { white-space: pre-wrap; }
+}
 </style>

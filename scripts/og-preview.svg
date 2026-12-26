@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <!-- Fonts of the site: Fraunces, IBM Plex Sans and JetBrains Mono. -->
+  <!-- Drawn by scripts/social-images.js -->
   <rect width="1200" height="630" fill="#f9f5d7"/>
   <text font-family="Fraunces Variable, Fraunces, Georgia, serif" font-size="96" font-weight="500" letter-spacing="-2" fill="#3c3836"><tspan x="64" y="150">Francesco Cataldo</tspan></text>
   <text x="66" y="208" font-family="IBM Plex Sans, Arial, sans-serif" font-size="32" font-weight="500" fill="#af3a03">The software behind data-heavy services</text>
   <text x="66" y="252" font-family="IBM Plex Sans, Arial, sans-serif" font-size="26" fill="#665c54">Full-stack developer, Python &amp; Django · Turin</text>
-  <!-- the code on the left, the chart on the right -->
   <rect y="330" width="600" height="300" fill="#1d2021"/>
-  <g font-family="JetBrains Mono, monospace" font-size="18" fill="#ebdbb2" style="white-space:pre;font-variant-ligatures:none">
+  <g font-family="JetBrains Mono, monospace" font-size="18" fill="#ebdbb2" style="font-variant-ligatures:none">
     <text x="66" y="358"><tspan fill="#fb4934">SELECT</tspan> sensor.name,</text>
     <text x="66" y="384">       <tspan fill="#8ec07c">json_agg</tspan>(</text>
     <text x="66" y="410">         <tspan fill="#8ec07c">json_build_array</tspan>(</text>

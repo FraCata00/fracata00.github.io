@@ -26,7 +26,7 @@ The screens of private software are redrawn with invented data. On the home page
 
 ## Run it locally
 
-You need the Node version in `.nvmrc`.
+You need the Node version in `.nvmrc`. `check` and `images` also need Chrome, Brave or Chromium.
 
 ```bash
 npm ci
@@ -34,6 +34,8 @@ npm run dev        # development server
 npm run build      # production build in dist/, with prerendered pages
 npm run preview    # serve the production build
 npm run lint       # ESLint, and the same keys in both languages
+npm run check      # opens every built page in a browser and looks for problems
+npm run images     # draws the social images again
 ```
 
 ## Where things are
@@ -42,7 +44,8 @@ npm run lint       # ESLint, and the same keys in both languages
 index.html, work/<slug>/      # the English pages
 it/                           # the same pages in Italian
 public/                       # copied as is: 404 page, sitemap, social images
-scripts/                      # prerendering, translation check, sources of the social images
+scripts/                      # prerendering, checks, social images
+.claude/                      # instructions, rules and skills for Claude Code
 src/
 ├── data/en.js, it.js         # all the text of the site
 ├── data/code.js              # the invented code shown behind the screens

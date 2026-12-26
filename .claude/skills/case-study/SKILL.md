@@ -52,8 +52,7 @@ Show Francesco the full text in chat, in both languages, with the commits behind
 
 Add the text, and update `toolbox` if it introduces a technology. For a new page or a new screen, follow the steps in `CLAUDE.md`, under Content. A new screen is a `Mock*.vue`; use `MockWindow.vue` for a web app. Its colour is a gruvbox one that no other project has.
 
-Then run the checks in `CLAUDE.md`. Also:
+Draw the social images with `npm run images`. Then build and run `npm run check`. In its screenshots, the flow diagram must stay in the column at 820 px. At 390 px, also:
 
-- press "Show the code" at 390 px: the lines must not wrap;
-- open the technical details at 390 px: long code must scroll inside its box;
-- look at the page at 820 px: the flow diagram must stay in the column.
+- press "Show the code": the lines must not wrap;
+- open the technical details: long code must scroll inside its box.

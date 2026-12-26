@@ -4,7 +4,7 @@
 
 <img src="preview.png" width="49%" alt="Light mode" /> <img src="preview-dark.png" width="49%" alt="Dark mode" />
 
-Personal engineering portfolio built as a static single-page site with
+Personal engineering portfolio built as a static site with
 **Vue 3 + Vuetify 4 + Tailwind CSS**, bundled by **Vite**, and shipped to
 **GitHub Pages** via **GitHub Actions**.
 
@@ -22,16 +22,18 @@ Personal engineering portfolio built as a static single-page site with
 ## Project layout
 
 ```
+work/<slug>/index.html     # one HTML page per long case study
 src/
 ├── assets/main.css        # Tailwind layers + theme tokens + shared classes
-├── components/            # AppBar, HeroSection, ProjectsSection,
+├── components/            # PageShell, AppBar, HeroSection, ProjectsSection,
 │                          # TechDetails, Mock*, ToolboxSection, OpenSource,
 │                          # ContactFooter
 ├── data/portfolio.js      # all page content (edit copy here, not in components)
 ├── directives/reveal.js   # v-reveal: IntersectionObserver fade-in
 ├── plugins/vuetify.js     # Vuetify instance + editorial theme
-├── App.vue
-└── main.js
+├── App.vue, main.js       # the home page
+├── InterpretingPlatform.vue, interpreting-platform.js  # its case-study page
+└── mountPage.js           # setup shared by all pages
 ```
 
 ## Local development

@@ -28,7 +28,7 @@ export const heroMeta = [
 ];
 
 // Projects open the page and are written for any reader. The technical part of
-// each one goes in `details`, which is closed by default.
+// each one goes in `details`, which is closed by default, or in its own `page`.
 export const projects = [
   {
     title: "One platform, from the request to the invoice",
@@ -45,56 +45,7 @@ export const projects = [
     stack: ["Django", "PostgreSQL", "Celery", "Nuxt 4"],
     mock: "assignments",
     note: "Private client software: this screen is redrawn, simplified on purpose, with invented data.",
-    details: [
-      {
-        title: "Billing rules that name what is missing",
-        rows: [
-          {
-            k: "Problem",
-            v: "The amount for a meeting depends on its contract: in person or by video, on a working day, a holiday or in an emergency, by the hour or by the day, plus rounding and travel time.",
-          },
-          {
-            k: "Constraints",
-            v: "A change to a contract must not alter amounts already invoiced.",
-          },
-          {
-            k: "Approach",
-            v: "For customers, one method picks the rate and another computes the amount. If the contract has no such rate, <code>MissingRateError</code> says which one. When a customer rate changes, only completed meetings not yet invoiced are recalculated.",
-          },
-          {
-            k: "Outcome",
-            v: "A missing customer rate is logged by name, and the other meetings are still recalculated.",
-          },
-        ],
-        caption: "Simplified example with invented names",
-        code: [
-          '<span class="tk">def</span> <span class="tf">recalculate</span>(contract):',
-          '    <span class="tc"># amounts already invoiced are never touched</span>',
-          '    <span class="tk">for</span> booking <span class="tk">in</span> contract.bookings.filter(invoice=<span class="tn">None</span>):',
-          '        <span class="tk">try</span>:',
-          "            booking.update_amount()",
-          '        <span class="tk">except</span> <span class="tf">MissingRateError</span> <span class="tk">as</span> error:',
-          '            log.warning(<span class="ts">"Booking %s skipped: %s"</span>, booking.id, error)',
-        ].join("\n"),
-      },
-      {
-        title: "Letting PostgreSQL answer the question",
-        rows: [
-          {
-            k: "Problem",
-            v: "When an interpreter accepts a meeting, the platform has to know whether they are already busy at that time.",
-          },
-          {
-            k: "Approach",
-            v: "PostgreSQL compares the time ranges with <code>tstzrange</code>, in a query that stops at the first overlap. The list of interpreters also gets availability from the database: two <code>EXISTS</code> subqueries in the main query instead of extra queries for every row.",
-          },
-          {
-            k: "Outcome",
-            v: "The check takes one query per date, however long the interpreter's history is.",
-          },
-        ],
-      },
-    ],
+    page: "./work/interpreting-platform/",
   },
   {
     title: "The phone rings, an interpreter answers",
@@ -183,6 +134,115 @@ export const projects = [
   },
 ];
 
+// The page at work/interpreting-platform/.
+export const interpretingPlatform = {
+  title: "One platform, from the request to the invoice",
+  ctx: "Interpreting services platform · web · on the team since 2024",
+  summary:
+    "A hospital, a town hall or a school needs an interpreter. This platform takes the request, finds the interpreter, follows the meeting and works out two amounts: what the customer pays and what the interpreter earns.",
+  note: "Private client software: this screen is redrawn, simplified on purpose, with invented data.",
+  flow: {
+    steps: ["Request", "Search", "Accepted", "Meeting", "Approval"],
+    results: ["Customer invoice", "Interpreter payment"],
+    text: "The search starts with the best matches and widens step by step until someone accepts.",
+  },
+  part: "I'm the largest contributor on the team, across the backend and the web app. I wrote almost all of the billing, the multi-date bookings, the in-app notifications and most of the documentation. Colleagues built the video rooms, the emergency console, the training area and most of the phone calls.",
+  decisions: [
+    {
+      title: "One meeting, two amounts",
+      problem:
+        "The customer and the interpreter are not billed on the same minutes. In a video meeting, each one is counted on their own time in the room. Rounding, travel time and rates differ too.",
+      so: "the two amounts are calculated and stored separately, and neither is derived from the other.",
+      trade: {
+        label: "The cost:",
+        text: "two sets of rules to test and explain. The staff guide answers the question they ask most: why the two durations differ.",
+      },
+    },
+    {
+      title: "What you preview is what you pay",
+      problem: "Before creating a customer payment, the staff check a preview.",
+      so: "the preview and the payment call the same function. Creating the payment also links every item to it in one transaction, so later payments leave those items out.",
+      trade: {
+        label: "The cost:",
+        text: "a wrong payment is not recalculated. You delete it, its items are free again, and you create a new one.",
+      },
+      mock: "payment",
+    },
+    {
+      title: "Ten dates, one yes",
+      problem:
+        "A customer can ask for the same interpreter on several dates. Accepting only some of them would defeat the purpose.",
+      so: "accepting locks all the open dates, checks each one, then assigns them all or none. Two interpreters pressing “accept” together cannot both get the booking.",
+      trade: {
+        label: "What I left out:",
+        text: "a separate “package” model. The dates are normal meetings that share an identifier, so billing and documents did not have to change.",
+      },
+    },
+    {
+      title: "One rule for “approved”",
+      problem:
+        "A phone call can be paid straight away, a meeting needs approval, a school is approved session by session.",
+      so: "the rule lives in one place, and lists, filters, previews and payments all use it.",
+    },
+  ],
+  also: [
+    "Notifications without WebSockets: the web app asks every 45 seconds, which is enough here and much simpler to run.",
+    "Around 300 automated tests on billing and bookings, most of the billing ones mine.",
+    "User and developer guides, kept next to the code.",
+  ],
+  stack: ["Django", "DRF", "PostgreSQL", "Celery", "Redis", "Nuxt 4", "Vuetify"],
+  details: [
+    {
+      title: "Billing rules that name what is missing",
+      rows: [
+        {
+          k: "Problem",
+          v: "The amount for a meeting depends on its contract: in person or by video, on a working day, a holiday or in an emergency, by the hour or by the day, plus rounding and travel time.",
+        },
+        {
+          k: "Constraints",
+          v: "A change to a contract must not alter amounts already invoiced.",
+        },
+        {
+          k: "Approach",
+          v: "For customers, one method picks the rate and another computes the amount. If the contract has no such rate, <code>MissingRateError</code> says which one. When a customer rate changes, only completed meetings not yet invoiced are recalculated.",
+        },
+        {
+          k: "Outcome",
+          v: "A missing customer rate is logged by name, and the other meetings are still recalculated.",
+        },
+      ],
+      caption: "Simplified example with invented names",
+      code: [
+        '<span class="tk">def</span> <span class="tf">recalculate</span>(contract):',
+        '    <span class="tc"># amounts already invoiced are never touched</span>',
+        '    <span class="tk">for</span> booking <span class="tk">in</span> contract.bookings.filter(invoice=<span class="tn">None</span>):',
+        '        <span class="tk">try</span>:',
+        "            booking.update_amount()",
+        '        <span class="tk">except</span> <span class="tf">MissingRateError</span> <span class="tk">as</span> error:',
+        '            log.warning(<span class="ts">"Booking %s skipped: %s"</span>, booking.id, error)',
+      ].join("\n"),
+    },
+    {
+      title: "Letting PostgreSQL answer the question",
+      rows: [
+        {
+          k: "Problem",
+          v: "When an interpreter accepts a meeting, the platform has to know whether they are already busy at that time.",
+        },
+        {
+          k: "Approach",
+          v: "PostgreSQL compares the time ranges with <code>tstzrange</code>, in a query that stops at the first overlap. The list of interpreters also gets availability from the database: two <code>EXISTS</code> subqueries in the main query instead of extra queries for every row.",
+        },
+        {
+          k: "Outcome",
+          v: "The check takes one query per date, however long the interpreter's history is.",
+        },
+      ],
+    },
+  ],
+};
+
 // Invented data for the recreated screens. Never copy names from a client.
 export const mockAssignments = {
   alt: "Recreated screen of the platform: the list of today's assignments, with time, customer, language and status.",
@@ -194,6 +254,21 @@ export const mockAssignments = {
     { time: "14:30", who: "Lakeside Clinic", lang: "French", icon: mdiVideoOutline, status: "Assigned" },
     { time: "16:00", who: "Harbour Legal Aid", lang: "Bengali", icon: mdiVideoOutline, status: "Assigned" },
   ],
+};
+
+export const mockPayment = {
+  alt: "Recreated screen of the platform: the preview of a customer payment, with three meetings included, one left out and the total.",
+  nav: ["Home", "Assignments", "Interpreters", "Contracts", "Billing"],
+  title: "Payment preview",
+  period: "Riverside Hospital, 1–31 May",
+  rows: [
+    { day: "4 May", what: "Arabic, by video", time: "1 h", amount: "€ 40.00", included: true },
+    { day: "11 May", what: "Ukrainian, in person", time: "2 h", amount: "€ 90.00", included: true },
+    { day: "19 May", what: "French, by video", time: "1 h 30", amount: "€ 60.00", included: true },
+    { day: "27 May", what: "Mandarin, in person", time: "1 h", amount: "€ 45.00", included: false },
+  ],
+  totalLabel: "Total, 3 of 4 meetings",
+  total: "€ 190.00",
 };
 
 export const mockPhones = {

@@ -1,5 +1,4 @@
 <script setup>
-import { mdiDownload } from '@mdi/js'
 import { profile, heroMeta } from '../data/portfolio'
 import undrawDeveloper from '../assets/undraw_developer.svg'
 </script>
@@ -28,18 +27,6 @@ import undrawDeveloper from '../assets/undraw_developer.svg'
           Django and PostgreSQL on the inside, Vue and Nuxt on the outside. I care about
           correctness, query plans, and code the next person can actually read.
         </p>
-        <div class="tw-mb-5">
-          <v-btn
-            href="/cv.pdf"
-            download
-            variant="tonal"
-            color="primary"
-            size="small"
-            :prepend-icon="mdiDownload"
-          >
-            Download CV
-          </v-btn>
-        </div>
 
         <div class="meta">
           <span v-for="m in heroMeta" :key="m.label">

@@ -70,7 +70,7 @@ const timelineLineColor = computed(() => isDark.value ? '#3a3630' : '#d8d1c2')
 }
 .case :deep(h2),
 .case h2 {
-  font-family: 'Fraunces', serif;
+  font-family: 'Fraunces Variable', serif;
   font-weight: 500;
   font-size: clamp(23px, 4vw, 30px);
   line-height: 1.12;
@@ -80,7 +80,7 @@ const timelineLineColor = computed(() => isDark.value ? '#3a3630' : '#d8d1c2')
 .ctx {
   font-style: italic;
   color: var(--ink-soft);
-  font-family: 'Fraunces', serif;
+  font-family: 'Fraunces Variable', serif;
   font-size: 18px;
   margin: 5px 0 18px;
 }

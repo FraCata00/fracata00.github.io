@@ -210,7 +210,7 @@ code {
 
 /* shared display type + section label, used across components */
 .display {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Fraunces Variable', Georgia, serif;
   font-weight: 500;
   letter-spacing: -0.018em;
   line-height: 1.03;

@@ -42,7 +42,7 @@ import { openSource } from '../data/portfolio'
 
 .os-title :deep(*),
 .os-title {
-  font-family: 'Fraunces', serif !important;
+  font-family: 'Fraunces Variable', serif !important;
   font-weight: 600;
   font-size: 23px !important;
   color: var(--ink);

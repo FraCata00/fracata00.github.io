@@ -180,7 +180,7 @@ onUnmounted(() => {
 }
 
 .brand {
-  font-family: 'Fraunces', serif;
+  font-family: 'Fraunces Variable', serif;
   font-weight: 500;
   font-size: 21px;
   letter-spacing: -0.01em;

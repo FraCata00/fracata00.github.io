@@ -450,7 +450,7 @@ export const mockRecording = {
 };
 
 export const realScreens = {
-  note: "Schermata vera, con dati inventati. © Spinforward",
+  note: "Schermata vera; codice e dati sono inventati. © Spinforward",
   rights: "Le schermate dei prodotti sono di Spinforward o dei suoi clienti. La licenza MIT di questo sito non le comprende.",
   assignments: {
     main: "Gli incontri di oggi: orario, ente, lingua e stato",

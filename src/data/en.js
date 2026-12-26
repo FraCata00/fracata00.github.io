@@ -630,7 +630,7 @@ export const mockRecording = {
 };
 
 export const realScreens = {
-  note: "Real screen, in Italian, with invented data. © Spinforward",
+  note: "Real screen, in Italian; code and data are invented. © Spinforward",
   rights: "The product screens belong to Spinforward or its clients. The MIT licence of this site does not cover them.",
   assignments: {
     main: "Today's meetings: time, organisation, language and status",

@@ -3,7 +3,10 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Francesco — full-stack developer portfolio (Vue 3 + Vuetify 4 + Tailwind)",
+  "description": "Portfolio of Francesco Cataldo, full-stack developer",
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",

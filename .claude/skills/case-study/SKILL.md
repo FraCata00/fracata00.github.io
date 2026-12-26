@@ -19,7 +19,7 @@ A technical entry has:
 
 - `title`: what changed, in one line.
 - `rows`: two to four `{ k, v }`, from Problem, Constraints, Approach, Outcome. `v` is HTML; use only `<code>`.
-- Optional `chips`, or `code` with `caption`. Code uses the spans `tk` keyword, `ts` string, `tc` comment, `tf` function, `tn` constant, and escapes `<`, `>` and `&`.
+- Optional `code` with `caption`. Code uses the spans `tk` keyword, `ts` string, `tc` comment, `tf` function, `tn` constant, and escapes `<`, `>` and `&`.
 
 State an outcome as a number only if it was measured. Otherwise describe what works now that did not before.
 

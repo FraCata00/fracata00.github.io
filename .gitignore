@@ -7,4 +7,3 @@ dist-ssr
 *.log
 .env
 .env.*
-!.env.example

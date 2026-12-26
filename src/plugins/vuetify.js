@@ -18,11 +18,11 @@ export default createVuetify({
       editorial: {
         dark: false,
         colors: {
-          background: '#f9f5d7',
-          surface: '#f2e5bc',
+          background: '#faf7ef',
+          surface: '#f1ebdd',
           primary: '#af3a03',
           secondary: '#076678',
-          'on-primary': '#f9f5d7',
+          'on-primary': '#faf7ef',
           'on-background': '#3c3836',
           'on-surface': '#3c3836',
         },

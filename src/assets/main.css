@@ -3,20 +3,20 @@
 @tailwind utilities;
 
 :root {
-  /* gruvbox, light */
-  --paper:     #f9f5d7;
-  --paper2:    #f2e5bc;
+  /* gruvbox, light, on ivory: its own papers are too yellow for a whole page */
+  --paper:     #faf7ef;
+  --paper2:    #f1ebdd;
   --ink:       #3c3836;
   --ink-soft:  #665c54;
-  --rule:      #d5c4a1;
-  --rule-soft: #ebdbb2;
+  --rule:      #dcd3c0;
+  --rule-soft: #e9e2d3;
   --accent:    #af3a03;
   --accent2:   #076678;
   /* the redrawn screens */
-  --screen:       #f9f5d7;
-  --range:        #f2e5bc;
+  --screen:       #fffdf8;
+  --range:        #f3eee1;
   --phone:        #3c3836;
-  --phone-ground: #f2e5bc;
+  --phone-ground: #f1ebdd;
   --red:    #9d0006;
   --orange: #af3a03;
   --aqua:   #427b58;
@@ -28,7 +28,7 @@
   --handle:  #fe8019;
   /* the footer */
   --foot:     #af3a03;
-  --foot-ink: #fbf1c7;
+  --foot-ink: #faf7ef;
   color-scheme: light;
 }
 
@@ -61,7 +61,7 @@
    The fields are gruvbox colours mixed with its greys, darker in the dark theme. */
 .hue-assignments { --field: #2b5660; --handle: #83a598; --accent2: #076678; }
 .hue-phones      { --field: #43654d; --handle: #8ec07c; --accent2: #356647; }
-.hue-chart       { --field: #98620f; --handle: #fabd2f; --accent2: #7c4f0a; }
+.hue-chart       { --field: #8a6526; --handle: #fabd2f; --accent2: #7c4f0a; }
 .hue-recording   { --field: #723e5c; --handle: #d3869b; --accent2: #8f3f71; }
 [data-theme="dark"] :is(.hue-assignments, .hue-phones, .hue-chart, .hue-recording) { --accent2: var(--handle); }
 [data-theme="dark"] .hue-assignments { --field: #1e3f46; }

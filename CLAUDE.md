@@ -27,7 +27,7 @@ Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind
 
 ## Styling
 
-- The colours are [gruvbox](https://github.com/morhetz/gruvbox), as CSS variables at the top of `src/assets/main.css`. If you change one, update its copies: `src/plugins/vuetify.js` (light), the Vuetify block in `main.css` (dark), `public/404.html`, `public/favicon.svg` and the `theme-color` of every HTML page.
+- The colours are [gruvbox](https://github.com/morhetz/gruvbox), on an ivory background in the light theme, as CSS variables at the top of `src/assets/main.css`. If you change one, update its copies: `src/plugins/vuetify.js` (light), the Vuetify block in `main.css` (dark), `public/404.html`, `public/favicon.svg` and the `theme-color` of every HTML page.
 - Keep the colours calm. Each project has its own, in the `.hue-<mock>` classes. Orange (`--accent`) is for the brand, the navigation and the contacts.
 - Everything stays inside the page column. Only a background colour (`.band`) fills the window.
 - The opening of `CodeReveal.vue` is the only animation that starts by itself. Do not add others.

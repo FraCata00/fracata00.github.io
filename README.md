@@ -19,7 +19,7 @@ The screens of client software are redrawn with invented data.
 | Framework | Vue 3, plain JavaScript                                   |
 | UI        | Vuetify 4 and Tailwind CSS 3 (`tw-` prefix)               |
 | Languages | vue-i18n                                                  |
-| Build     | Vite 8, one HTML file per page and language, no router    |
+| Build     | Vite 8, one prerendered HTML file per page and language   |
 | Hosting   | GitHub Pages, deployed by GitHub Actions                  |
 
 ## Run it locally
@@ -29,7 +29,7 @@ You need the Node version in `.nvmrc`.
 ```bash
 npm ci
 npm run dev        # development server
-npm run build      # production build in dist/
+npm run build      # production build in dist/, with prerendered pages
 npm run preview    # serve the production build
 npm run lint       # ESLint, and the same keys in both languages
 ```
@@ -40,10 +40,10 @@ npm run lint       # ESLint, and the same keys in both languages
 index.html, work/<slug>/      # the English pages
 it/                           # the same pages in Italian
 public/                       # copied as is: 404 page, sitemap, social images
-scripts/                      # translation check, sources of the social images
+scripts/                      # prerendering, translation check, sources of the social images
 src/
 ├── data/en.js, it.js         # all the text of the site
-├── i18n.js                   # sets the language from the HTML page
+├── i18n.js                   # vue-i18n setup
 ├── mountPage.js              # setup shared by all pages
 ├── main.js, App.vue          # the home page
 ├── <slug>.js, CaseStudy.vue  # the case studies, which share one template

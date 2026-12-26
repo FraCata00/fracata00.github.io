@@ -4,7 +4,7 @@ Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind
 
 ## Checks
 
-`npm run lint` and `npm run build` are what CI runs; there is no test suite. For a visual change, also look at `npm run preview` at 390×844 and 1280×800, in light and dark, with an empty console.
+`npm run lint` and `npm run build` are what CI runs; there is no test suite. A second workflow, `security.yml`, scans dependencies and secrets with Trivy. For a visual change, also look at `npm run preview` at 390×844 and 1280×800, in light and dark, with an empty console.
 
 ## Content
 

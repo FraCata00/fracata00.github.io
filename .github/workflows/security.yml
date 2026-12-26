@@ -1,0 +1,38 @@
+name: Security scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Every Monday: new CVEs appear without any change here.
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Separate from the deploy, so a new CVE cannot block a release from main.
+jobs:
+  trivy:
+    name: Trivy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Scan dependencies and secrets
+        # The tags of this action were hijacked in March 2026 (GHSA-69fq-xp46-6x23):
+        # keep the commit SHA, and check the release before changing it.
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scanners: vuln,secret
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+        env:
+          # The build tools run in CI, so their CVEs count too.
+          TRIVY_INCLUDE_DEV_DEPS: 'true'

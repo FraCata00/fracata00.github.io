@@ -108,10 +108,6 @@ h1 { max-width: 18ch; font-size: clamp(2.0625rem, 1.0625rem + 4.3vw, 4.5rem); li
 section > h2 { margin-bottom: 32px; }
 section > p, .decision > p { max-width: 66ch; }
 .shot { margin-top: 36px; }
-.field { padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 48px); border-radius: 10px; background: var(--field); }
-@media (max-width: 600px) {
-  .field { padding: 16px; }
-}
 .field > div { max-width: 860px; margin: 0 auto; }
 .note { margin-top: 12px; font-size: 0.875rem; color: var(--ink-soft); }
 .after { margin-top: 26px; }

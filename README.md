@@ -16,7 +16,7 @@ Personal engineering portfolio built as a static single-page site with
 | UI kit       | Vuetify 3 (custom `editorial` theme, MDI icons)              |
 | Utilities    | Tailwind CSS 3 (preflight disabled to coexist with Vuetify)  |
 | Build        | Vite 8 + `vite-plugin-vuetify` (component auto-import)       |
-| Lint         | ESLint 9 (flat config) + `eslint-plugin-vue`                 |
+| Lint         | ESLint 10 (flat config) + `eslint-plugin-vue`                 |
 | CI/CD        | GitHub Actions → GitHub Pages                                |
 
 ## Project layout

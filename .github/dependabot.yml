@@ -5,9 +5,15 @@ updates:
     schedule:
       interval: monthly
     groups:
+      # Peer dependencies tie these together: separate PRs do not install.
+      eslint:
+        patterns: [eslint, "@eslint/*", eslint-plugin-*, globals]
       minor-and-patch:
         update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

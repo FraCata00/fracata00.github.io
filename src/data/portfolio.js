@@ -78,59 +78,7 @@ export const projects = [
     stack: ["Django", "PostgreSQL", "Celery"],
     mock: "chart",
     note: "Private client software: this screen is redrawn, simplified on purpose, with invented data.",
-    details: [
-      {
-        title: "Charts built by the database",
-        rows: [
-          {
-            k: "Problem",
-            v: "A chart can cover several sensors over a long period, with one value for every reading.",
-          },
-          {
-            k: "Approach",
-            v: "PostgreSQL builds the series of each sensor with <code>json_agg</code>. Python only rounds the values, and <code>orjson</code> encodes the response. The same endpoint also produces the Excel file.",
-          },
-          {
-            k: "Outcome",
-            v: "A chart does not need a Django object for every reading.",
-          },
-        ],
-      },
-      {
-        title: "Correcting the past without losing it",
-        rows: [
-          {
-            k: "Problem",
-            v: "When a sensor is reset, its readings from that date on need a correction, while new ones keep arriving.",
-          },
-          {
-            k: "Approach",
-            v: "A correction never overwrites the original values: corrected ones live in their own table. A Celery task recalculates them, and a new correction is refused while another is running on the same sensor. The operator chooses how it combines with later corrections.",
-          },
-          {
-            k: "Outcome",
-            v: "The recalculated values are saved all together or not at all, and the original values stay available to compare.",
-          },
-        ],
-      },
-      {
-        title: "Removing indexes nobody used",
-        rows: [
-          {
-            k: "Problem",
-            v: "Five indexes on the busiest table were updated on every new reading. Were they worth it?",
-          },
-          {
-            k: "Approach",
-            v: "Production statistics showed that no query had used them in about two months. I removed them with <code>DROP INDEX CONCURRENTLY</code>, so readings could keep arriving.",
-          },
-          {
-            k: "Outcome",
-            v: "They took up more than half of the table's index space. Every new reading now needs five fewer index writes.",
-          },
-        ],
-      },
-    ],
+    page: "./work/monitoring-platform/",
   },
 ];
 
@@ -138,6 +86,7 @@ export const projects = [
 export const interpretingPlatform = {
   title: "One platform, from the request to the invoice",
   ctx: "Interpreting services platform · web · on the team since 2024",
+  mock: "assignments",
   summary:
     "A hospital, a town hall or a school needs an interpreter. This platform takes the request, finds the interpreter, follows the meeting and works out two amounts: what the customer pays and what the interpreter earns.",
   note: "Private client software: this screen is redrawn, simplified on purpose, with invented data.",
@@ -243,6 +192,101 @@ export const interpretingPlatform = {
   ],
 };
 
+// The page at work/monitoring-platform/.
+export const monitoringPlatform = {
+  title: "From the sensor to the chart",
+  ctx: "Structural monitoring platform · web · since 2026",
+  mock: "chart",
+  summary:
+    "Sensors on bridges and buildings record how a structure behaves over time. The platform collects the readings, corrects them and turns them into charts that engineers can check.",
+  note: "Private client software: this screen is redrawn, simplified on purpose, with invented data.",
+  flow: {
+    steps: ["Sensor", "Import", "Original reading", "Correction", "Range check"],
+    results: ["Charts", "Alerts"],
+    text: "Saving a reading is quick. The correction and the checks run in the background.",
+  },
+  part: "I built the core of the backend: the data model, the corrections, the range checks and the first chart API, plus the Excel exports. Colleagues built the web interface, the alerts, the reports, the file imports and the chart aggregation.",
+  decisions: [
+    {
+      title: "Keep the original, correct a copy",
+      problem:
+        "Sensors drift or get reset, so their values need correcting. But an engineer must still be able to see what the sensor really sent.",
+      so: "every reading is stored twice: as it arrived, and corrected. Charts and alerts use the corrected one, and a correction never changes the original.",
+      trade: {
+        label: "The cost:",
+        text: "twice the rows, and a short wait before a new reading appears in the charts.",
+      },
+    },
+    {
+      title: "One correction per reading",
+      problem:
+        "A sensor can be corrected many times over the years. If corrections added up, explaining a value would mean going through all of them.",
+      so: "each reading uses only one: the latest that starts before it.",
+      trade: {
+        label: "The cost:",
+        text: "a correction added in the past has to deal with the later ones. From the chart, the operator chooses: replace them, stop at the next one, or add the new value to them.",
+      },
+      mock: "correction",
+    },
+    {
+      title: "Let the database build the chart",
+      problem: "A chart can cover several sensors over a long period, with one value for every reading.",
+      so: "PostgreSQL builds each series as JSON, and Python only rounds the values and sends them. No Django object is created for each reading.",
+      trade: {
+        label: "The cost:",
+        text: "hand-written SQL needs more care. Parameter names become part of the query, so both the app and the database accept only plain identifiers.",
+      },
+    },
+    {
+      title: "Five indexes nobody used",
+      problem:
+        "Five indexes on the busiest table were updated on every new reading. Production statistics showed no query had used them in about two months.",
+      so: "I removed them without stopping the incoming readings. They took up more than half of the table's index space.",
+      trade: {
+        label: "What I left alone:",
+        text: "the columns behind them, because the API still returns them.",
+      },
+    },
+  ],
+  also: [
+    "Sensor setups can be exported and imported in Excel and JSON.",
+    "Almost half of the automated tests on readings, corrections and charts are mine.",
+    "I started the team's log of technical decisions, which records why each choice was made.",
+  ],
+  stack: ["Django", "DRF", "PostgreSQL", "Celery", "Redis"],
+  details: [
+    {
+      title: "Finding the right correction",
+      rows: [
+        {
+          k: "Problem",
+          v: "A recalculation can cover the whole history of a sensor, and every reading needs the latest correction that starts before it.",
+        },
+        {
+          k: "Approach",
+          v: "A <code>Subquery</code> finds it in the same query that loads the readings. One more query loads the corrections, all together.",
+        },
+        {
+          k: "Outcome",
+          v: "Finding the corrections does not take a query for every reading.",
+        },
+      ],
+      caption: "Simplified example with invented names",
+      code: [
+        'latest = Correction.objects.filter(',
+        '    sensor=<span class="tf">OuterRef</span>(<span class="ts">"sensor"</span>),',
+        '    starts_at__lte=<span class="tf">OuterRef</span>(<span class="ts">"recorded_at"</span>),',
+        ').order_by(<span class="ts">"-starts_at"</span>)',
+        "",
+        '<span class="tc"># each reading carries the id of the one correction it needs</span>',
+        'readings = Reading.objects.annotate(',
+        '    correction_id=<span class="tf">Subquery</span>(latest.values(<span class="ts">"pk"</span>)[:<span class="tn">1</span>]),',
+        ')',
+      ].join("\n"),
+    },
+  ],
+};
+
 // Invented data for the recreated screens. Never copy names from a client.
 export const mockAssignments = {
   alt: "Recreated screen of the platform: the list of today's assignments, with time, customer, language and status.",
@@ -289,6 +333,23 @@ export const mockChart = {
   limit: "Accepted range",
   flag: "Outside range",
   ticks: ["1 May", "8 May", "15 May", "22 May", "29 May"],
+};
+
+export const mockCorrection = {
+  alt: "Recreated screen of the platform: a new correction for one sensor, with original and corrected values side by side and three ways to handle later corrections.",
+  nav: ["Structures", "Sensors", "Charts", "Corrections"],
+  title: "New correction",
+  subtitle: "Sensor A, −0.40 mm/m from 15 May",
+  columns: ["Reading", "Original", "Corrected"],
+  rows: [
+    { day: "13 May", original: "0.52", corrected: "0.52" },
+    { day: "14 May", original: "0.49", corrected: "0.49" },
+    { day: "15 May", original: "0.91", corrected: "0.51" },
+    { day: "16 May", original: "0.93", corrected: "0.53" },
+  ],
+  question: "Later corrections",
+  options: ["Replace them", "Stop at the next one", "Add this value to them"],
+  selected: "Stop at the next one",
 };
 
 export const toolbox = [

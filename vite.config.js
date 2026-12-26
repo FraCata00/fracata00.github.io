@@ -12,6 +12,7 @@ export default defineConfig({
       input: {
         index: 'index.html',
         'interpreting-platform': 'work/interpreting-platform/index.html',
+        'monitoring-platform': 'work/monitoring-platform/index.html',
       },
     },
   },

@@ -1,49 +1,59 @@
 <script setup>
-import { interpretingPlatform as c } from './data/portfolio'
 import PageShell from './components/PageShell.vue'
 import FlowDiagram from './components/FlowDiagram.vue'
 import MockAssignments from './components/MockAssignments.vue'
+import MockChart from './components/MockChart.vue'
+import MockCorrection from './components/MockCorrection.vue'
 import MockPayment from './components/MockPayment.vue'
 import TechDetails from './components/TechDetails.vue'
 import ContactFooter from './components/ContactFooter.vue'
 
+// `study` is one of the case studies in data/portfolio.js.
+defineProps({ study: { type: Object, required: true } })
+
 const home = '../../'
+const mocks = {
+  assignments: MockAssignments,
+  payment: MockPayment,
+  chart: MockChart,
+  correction: MockCorrection,
+}
 </script>
 
 <template>
   <PageShell :home="home">
     <header class="top">
       <a class="back" :href="`${home}#work`">← All projects</a>
-      <p class="ctx">{{ c.ctx }}</p>
-      <h1 class="display">{{ c.title }}</h1>
-      <p class="lede">{{ c.summary }}</p>
+      <p class="ctx">{{ study.ctx }}</p>
+      <h1 class="display">{{ study.title }}</h1>
+      <p class="lede">{{ study.summary }}</p>
       <div class="shot">
-        <MockAssignments />
-        <p class="note">{{ c.note }}</p>
+        <component :is="mocks[study.mock]" />
+        <p class="note">{{ study.note }}</p>
       </div>
     </header>
 
     <section v-reveal>
       <h2 class="sec-label"><span class="n">§</span> How it works</h2>
-      <FlowDiagram :steps="c.flow.steps" :results="c.flow.results" />
-      <p class="after">{{ c.flow.text }}</p>
+      <FlowDiagram :steps="study.flow.steps" :results="study.flow.results" />
+      <p class="after">{{ study.flow.text }}</p>
     </section>
 
     <section v-reveal>
       <h2 class="sec-label"><span class="n">§</span> My part</h2>
-      <p>{{ c.part }}</p>
+      <p>{{ study.part }}</p>
     </section>
 
     <section v-reveal>
       <h2 class="sec-label"><span class="n">§</span> Decisions</h2>
-      <article v-for="d in c.decisions" :key="d.title" class="decision">
+      <article v-for="d in study.decisions" :key="d.title" class="decision">
         <h3 class="display">{{ d.title }}</h3>
         <p>{{ d.problem }}</p>
         <p><b>So</b> {{ d.so }}</p>
         <p v-if="d.trade"><b>{{ d.trade.label }}</b> {{ d.trade.text }}</p>
-        <div v-if="d.mock === 'payment'" class="shot">
-          <MockPayment />
-          <p class="note">{{ c.note }}</p>
+        <div v-if="d.mock" class="shot">
+          <component :is="mocks[d.mock]" />
+          <p class="note">{{ study.note }}</p>
         </div>
       </article>
     </section>
@@ -51,10 +61,10 @@ const home = '../../'
     <section v-reveal>
       <h2 class="sec-label"><span class="n">§</span> Also on this project</h2>
       <ul>
-        <li v-for="a in c.also" :key="a">{{ a }}</li>
+        <li v-for="a in study.also" :key="a">{{ a }}</li>
       </ul>
-      <p class="stack">{{ c.stack.join(' · ') }}</p>
-      <TechDetails :items="c.details" />
+      <p class="stack">{{ study.stack.join(' · ') }}</p>
+      <TechDetails :items="study.details" />
     </section>
 
     <ContactFooter />

@@ -1,130 +1,87 @@
-// Draws the social images: scripts/og-*.svg and, from them, public/preview*.png.
-// The titles, the stacks and the code come from src/data/. Run `npm run images`.
-import { readFileSync, writeFileSync } from 'node:fs'
+// Draws the social images, public/preview*.png. The dev server gives the fonts and
+// the colours of the site; the titles and the code come from src/data/.
+// Run `npm run images`.
+import process from 'node:process'
 import { launch } from 'puppeteer-core'
+import { createServer } from 'vite'
 import * as code from '../src/data/code.js'
 import * as en from '../src/data/en.js'
 import * as it from '../src/data/it.js'
 import { highlight } from '../src/highlight.js'
 import { findBrowser } from './browser.js'
 
-// The light colours of src/assets/main.css.
-const PAPER = '#f9f5d7'
-const RANGE = '#f2e5bc'
-const INK = '#3c3836'
-const INK_SOFT = '#665c54'
-const CODE_BG = '#1d2021'
-const TOKENS = { tk: '#fb4934', ts: '#b8bb26', tf: '#8ec07c', tn: '#d3869b', tt: '#fabd2f' }
-
+const HOME = {
+  file: 'preview', code: code.heroCode, title: 'Francesco Cataldo',
+  en: ['The software behind data-heavy services', 'Full-stack developer, Python & Django · Turin'],
+  it: ['Il software dietro a servizi ricchi di dati', 'Sviluppatore full-stack, Python e Django · Torino'],
+  lines: ['--red', '--orange', '--aqua', '--blue', '--purple'],
+}
+const STUDY = {
+  en: ['Francesco Cataldo, full-stack developer'],
+  it: ['Francesco Cataldo, sviluppatore full-stack'],
+  lines: ['--paper', '--handle', '--code-bg'],
+}
 const CARDS = [
-  {
-    file: 'preview', code: code.heroCode, accent: '#af3a03', field: RANGE, handle: '#fe8019',
-    lines: ['#9d0006', '#af3a03', '#427b58', '#076678', '#8f3f71'],
-    text: {
-      en: ['The software behind data-heavy services', 'Full-stack developer, Python & Django · Turin'],
-      it: ['Il software dietro a servizi ricchi di dati', 'Sviluppatore full-stack, Python e Django · Torino'],
-    },
-  },
-  { file: 'preview-interpreting-platform', study: 'interpretingPlatform', stack: 'Django · PostgreSQL · Celery · Nuxt 4', code: code.acceptCode, accent: '#076678', field: '#2b5660', handle: '#83a598' },
-  { file: 'preview-interpreter-app', study: 'interpreterApp', stack: 'Flutter · Dart · SIP / WebRTC', code: code.callCode, accent: '#356647', field: '#43654d', handle: '#8ec07c' },
-  { file: 'preview-monitoring-platform', study: 'monitoringPlatform', stack: 'Django · PostgreSQL · Celery', code: code.correctCode, accent: '#7c4f0a', field: '#98620f', handle: '#fabd2f' },
-  { file: 'preview-call-recordings', study: 'callRecordings', stack: 'Python · FastAPI · faster-whisper', code: code.findLiveCode, accent: '#8f3f71', field: '#723e5c', handle: '#d3869b' },
+  HOME,
+  { ...STUDY, file: 'preview-interpreting-platform', study: 'interpretingPlatform', stack: 'Django · PostgreSQL · Celery · Nuxt 4', code: code.acceptCode },
+  { ...STUDY, file: 'preview-interpreter-app', study: 'interpreterApp', stack: 'Flutter · Dart · SIP / WebRTC', code: code.callCode },
+  { ...STUDY, file: 'preview-monitoring-platform', study: 'monitoringPlatform', stack: 'Django · PostgreSQL · Celery', code: code.correctCode },
+  { ...STUDY, file: 'preview-call-recordings', study: 'callRecordings', stack: 'Python · FastAPI · faster-whisper', code: code.findLiveCode },
 ]
-const AUTHOR = { en: 'Francesco Cataldo, full-stack developer', it: 'Francesco Cataldo, sviluppatore full-stack' }
+
+const CSS = `
+  body { --field: var(--range); --accent2: var(--accent); display: grid; grid-template: 330px 300px / 600px 600px; width: 1200px; background: var(--paper); font-family: var(--sans); line-height: 1.3; }
+  header { grid-column: 1 / 3; align-self: center; padding: 0 64px; color: var(--ink-soft); font-size: 26px; }
+  h1 { margin-bottom: 14px; color: var(--ink); font-size: 84px; text-wrap: balance; }
+  h1.long { max-width: 1000px; font-size: 72px; }
+  b { display: block; margin-bottom: 6px; color: var(--accent2); font-size: 32px; font-weight: 500; }
+  pre { overflow: hidden; padding: 14px 66px; background: var(--code-bg); color: var(--code-fg); font: 18px/26px 'JetBrains Mono'; font-variant-ligatures: none; }
+  svg { width: 100%; height: 100%; background: var(--field); border-left: 6px solid var(--handle); fill: none; stroke-width: 5; stroke-linejoin: round; }
+  i { position: absolute; top: 448px; left: 571px; width: 64px; border-radius: 50%; background: var(--handle); color: var(--code-bg); font: 500 30px/62px 'JetBrains Mono'; font-variant-ligatures: none; text-align: center; }
+`
 
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
 
-function wrap(text, max) {
-  const lines = ['']
-  for (const word of text.split(' ')) {
-    const longer = `${lines.at(-1)} ${word}`.trim()
-    if (longer.length > max) lines.push(word)
-    else lines[lines.length - 1] = longer
-  }
-  return lines
-}
-
-// SVG has no line breaks: one <text> per line, with spaces that do not collapse.
-function drawCode(snippet, first, step) {
-  const lines = [[]]
-  for (const { type, text } of highlight(snippet)) {
-    text.replaceAll(' ', '\u00a0').split('\n').forEach((part, i) => {
-      if (i) lines.push([])
-      if (part) lines.at(-1).push(type ? `<tspan fill="${TOKENS[type]}">${escape(part)}</tspan>` : escape(part))
-    })
-  }
-  return lines
-    .map((parts, i) => ({ y: first + i * step, text: parts.join('') }))
-    .filter(({ y, text }) => text && y < 620)
-    .map(({ y, text }) => `    <text x="66" y="${y}">${text}</text>`)
-    .join('\n')
-}
-
-function drawLine(color, i, count, height) {
-  const middle = 330 + (300 * (i + 1)) / (count + 1)
-  const points = Array.from({ length: 61 }, (_, n) => {
-    const y = middle + height * Math.sin(n / (5 + i * 1.3) + i * 1.7) + 3 * Math.sin(n * 2.3 + i * 1.7)
-    return `${600 + n * 10},${y.toFixed(1)}`
-  })
-  return `    <polyline stroke="${color}" points="${points.join(' ')}"/>`
+function wave(color, i, { length }) {
+  const y = n => (300 * (i + 1)) / (length + 1) + (90 / length) * Math.sin(n / (5 + i * 1.3) + i * 1.7) + 3 * Math.sin(n * 2.3 + i * 1.7)
+  const points = Array.from({ length: 61 }, (_, n) => `${n * 10},${y(n).toFixed(1)}`)
+  return `<polyline stroke="var(${color})" points="${points.join(' ')}"/>`
 }
 
 function draw(card, lang) {
-  const title = card.study ? wrap({ en, it }[lang][card.study].title, 28) : ['Francesco Cataldo']
-  const [subtitle, detail] = card.text?.[lang] ?? [AUTHOR[lang], card.stack]
-  const size = card.study ? (title.length > 1 ? 72 : 84) : 96
-  const top = title.length > 1 ? 112 : 150
-  const end = top + (title.length - 1) * size * 1.06
-  const lines = card.lines ?? [PAPER, card.handle, CODE_BG]
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <!-- Drawn by scripts/social-images.js -->
-  <rect width="1200" height="630" fill="${PAPER}"/>
-  <text font-family="Fraunces Variable, Fraunces, Georgia, serif" font-size="${size}" font-weight="500" letter-spacing="-2" fill="${INK}">${title.map((line, i) => `<tspan x="64" y="${Math.round(top + i * size * 1.06)}">${escape(line)}</tspan>`).join('')}</text>
-  <text x="66" y="${Math.round(end + 58)}" font-family="IBM Plex Sans, Arial, sans-serif" font-size="32" font-weight="500" fill="${card.accent}">${escape(subtitle)}</text>
-  <text x="66" y="${Math.round(end + 102)}" font-family="IBM Plex Sans, Arial, sans-serif" font-size="26" fill="${INK_SOFT}">${escape(detail)}</text>
-  <rect y="330" width="600" height="300" fill="${CODE_BG}"/>
-  <g font-family="JetBrains Mono, monospace" font-size="18" fill="#ebdbb2" style="font-variant-ligatures:none">
-${card.study ? drawCode(card.code, 366, 27) : drawCode(card.code, 358, 26)}
-  </g>
-  <rect x="600" y="330" width="600" height="300" fill="${card.field}"/>
-  <g fill="none" stroke-width="5" stroke-linejoin="round">
-${lines.map((color, i) => drawLine(color, i, lines.length, card.study ? 30 : 17)).join('\n')}
-  </g>
-  <rect x="597" y="330" width="6" height="300" fill="${card.handle}"/>
-  <circle cx="600" cy="480" r="32" fill="${card.handle}"/>
-  <path d="M592 469l-11 11 11 11M608 469l11 11-11 11" fill="none" stroke="${CODE_BG}" stroke-width="4"/>
-</svg>
-`
+  const study = { en, it }[lang][card.study]
+  const title = study?.title ?? card.title
+  const [subtitle, detail = card.stack] = card[lang]
+  return `<style>${CSS}</style>
+    <header><h1 class="display ${title.length > 28 ? 'long' : ''}">${escape(title)}</h1><b>${subtitle}</b>${escape(detail)}</header>
+    <pre>${highlight(card.code).map(p => `<span class="${p.type ?? ''}">${escape(p.text)}</span>`).join('')}</pre>
+    <svg>${card.lines.map(wave).join('')}</svg><i>&lt;&gt;</i>`
 }
 
-const font = (family, weight, file) => {
-  const data = readFileSync(`node_modules/${file}`).toString('base64')
-  return `@font-face { font-family: '${family}'; font-weight: ${weight}; src: url(data:font/woff2;base64,${data}) }`
-}
-const css = [
-  font('Fraunces Variable', '100 900', '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2'),
-  font('IBM Plex Sans', 400, '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2'),
-  font('IBM Plex Sans', 500, '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2'),
-  font('JetBrains Mono', 400, '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2'),
-].join('\n')
-
-const browser = await launch({ executablePath: findBrowser(), headless: true })
+const server = await createServer({ logLevel: 'warn' })
+await server.listen()
+const browser = await launch({ executablePath: findBrowser() })
 try {
   const page = await browser.newPage()
   await page.setViewport({ width: 1200, height: 630 })
+  await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }])
+  await page.goto(server.resolvedUrls.local[0], { waitUntil: 'networkidle0' })
   for (const card of CARDS) {
     for (const lang of ['en', 'it']) {
+      const hue = card.study ? `hue-${en[card.study].mock}` : ''
+      const tall = await page.evaluate(async (html, hue) => {
+        document.body.className = hue
+        document.body.innerHTML = html
+        await document.fonts.ready
+        return document.querySelector('header').offsetHeight > 330
+      }, draw(card, lang), hue)
       const name = card.file + (lang === 'it' ? '-it' : '')
-      const svg = draw(card, lang)
-      writeFileSync(`scripts/${name.replace(/^preview-(?!it$)/, 'og-').replace(/^preview/, 'og-preview')}.svg`, svg)
-      await page.setContent(`<style>${css} body { margin: 0 } svg { display: block }</style>${svg}`)
-      await page.evaluate(() => document.fonts.ready)
-      const wide = await page.$$eval('text', all => all.filter(t => t.getBBox().x + t.getBBox().width > 1150).length)
-      if (wide) throw new Error(`${name}: a line is too long`)
+      if (tall) throw new Error(`${name}: the text does not fit`)
       await page.screenshot({ path: `public/${name}.png` })
     }
   }
 } finally {
   await browser.close()
+  await server.close()
 }
+process.exit()

@@ -45,7 +45,7 @@ index.html, work/<slug>/      # the English pages
 it/                           # the same pages in Italian
 public/                       # copied as is: 404 page, sitemap, social images
 scripts/                      # prerendering, checks, social images
-.claude/                      # instructions, rules and skills for Claude Code
+.claude/                      # a hook and a skill for Claude Code
 src/
 ├── data/en.js, it.js         # all the text of the site
 ├── data/code.js              # the invented code shown behind the screens

@@ -85,6 +85,7 @@ export const projects = [
     stack: en.projects[1].stack,
     mock: en.projects[1].mock,
     note: "Schermate ridisegnate con dati inventati.",
+    page: en.projects[1].page,
   },
   {
     title: "Dal sensore al grafico",
@@ -244,6 +245,67 @@ export const monitoringPlatform = {
   details: en.monitoringPlatform.details,
 };
 
+export const interpreterApp = {
+  title: "Il telefono squilla, un interprete risponde",
+  ctx: "App di interpretariato telefonico · iOS e Android · 2026",
+  mock: en.interpreterApp.mock,
+  summary:
+    "Gli interpreti ricevono le chiamate ovunque si trovino. L'app dice quale lingua serve, collega la chiamata e ne conserva lo storico.",
+  note: "Schermate ridisegnate con dati inventati.",
+  flow: {
+    steps: ["Richiesta", "Squillo", "Accettazione", "Conversazione"],
+    results: ["Storico"],
+    text: "La richiesta squilla su più telefoni. La prende il primo interprete che accetta.",
+  },
+  part: "Lavoro in un team mobile. Mi occupo soprattutto dell'interfaccia, dei suoi test e della guida. Ho scritto i primi test con chiamate vere. I colleghi hanno realizzato gran parte del motore delle chiamate e portato i test anche sull'app chiusa e sul telefono bloccato.",
+  decisions: [
+    {
+      title: "Una chiamata, due server",
+      problem: "L'app è collegata a due server, e la stessa chiamata può arrivare da entrambi nello stesso istante.",
+      so: "la prima che arriva prende il posto e l'altra viene rifiutata. Quando il secondo server annulla la sua copia, la conversazione continua.",
+      trade: {
+        label: "Lo svantaggio:",
+        text: "l'app deve distinguere due copie che possono avere lo stesso identificativo.",
+      },
+    },
+    {
+      title: "Niente sotto il dito dopo «Accetta»",
+      problem: "Chi risponde di fretta può toccare due volte, e il secondo tocco potrebbe chiudere la chiamata.",
+      so: "dove c'era «Accetta» non resta nessun tasto.",
+      trade: {
+        label: "Lo svantaggio:",
+        text: "una parte dello schermo resta vuota.",
+      },
+    },
+    {
+      title: "Provare con chiamate vere, anche a telefono bloccato",
+      problem:
+        "Un test simulato non dice se le due persone si sentono, né se il telefono squilla quando l'app è chiusa.",
+      so: "un server di prova chiama telefoni veri. Patrol prova l'app aperta e controlla l'audio nei due sensi. Appium comanda il telefono dall'esterno e prova l'app chiusa e lo schermo bloccato.",
+      trade: {
+        label: "Lo svantaggio:",
+        text: "servono telefoni e un server dedicati, e i test sono più lenti. Per questo i casi più insoliti si provano prima sul computer.",
+      },
+    },
+    {
+      title: "Le immagini del tutorial nascono dall'app",
+      problem: "I disegni del tutorial mostravano ancora la vecchia interfaccia.",
+      so: "uno script disegna le schermate con i componenti veri e dati finti.",
+      trade: {
+        label: "Lo svantaggio:",
+        text: "va rilanciato a mano quando cambia l'interfaccia.",
+      },
+    },
+  ],
+  also: [
+    "Dopo «Accetta» si vede subito che la chiamata si sta collegando.",
+    "La guida per gli interpreti usa le stesse immagini generate dall'app.",
+    "Alla fine i test chiudono le chiamate di prova rimaste aperte, così non disturbano quelle successive.",
+  ],
+  stack: en.interpreterApp.stack,
+  details: en.interpreterApp.details,
+};
+
 export const callRecordings = {
   title: "Ha risposto qualcuno?",
   ctx: "Analisi di registrazioni telefoniche · strumento locale · 2026",
@@ -349,7 +411,7 @@ export const mockPhones = {
     { lang: "Arabo", when: "Oggi, 10:42", length: "12 min" },
     { lang: "Francese", when: "Oggi, 09:15", length: "7 min" },
   ],
-  incoming: { title: "Chiamata in arrivo", lang: "Arabo", topic: "Sanità", decline: "Rifiuta", accept: "Rispondi" },
+  incoming: { title: "Chiamata in arrivo", lang: "Arabo", topic: "Sanità", decline: "Rifiuta", accept: "Accetta" },
 };
 
 export const mockChart = {

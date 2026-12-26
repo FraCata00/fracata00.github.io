@@ -28,12 +28,12 @@ Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind
 ## Styling
 
 - Colours are the CSS variables at the top of `src/assets/main.css`. Tailwind maps to them. Update the copies too: `src/plugins/vuetify.js` (light), the Vuetify block in `main.css` (dark) and `public/404.html`.
-- The palette is [gruvbox](https://github.com/morhetz/gruvbox). Each project has its colour, the `.hue-<mock>` classes in `main.css`: `--field` behind the screen, `--handle` for the divider, `--accent2` for text.
+- The palette is [gruvbox](https://github.com/morhetz/gruvbox). Each project has its colour, the `.hue-<mock>` classes in `main.css`: `--field` behind the screen (darker in the dark theme), `--handle` for the divider, `--accent2` for text.
 - `CodeReveal.vue` shows a screen with its code behind it. Its opening animation is CSS, so it starts before hydration. It is the only animation of the page: keep it so.
 - Fonts are `var(--serif)` and `var(--sans)`, defined in `src/assets/fonts.css` with fallbacks scaled to the same width. If a font changes, measure its fallbacks again.
 - Tailwind classes take the `tw-` prefix, because unprefixed utilities belong to Vuetify.
 - Dark mode is `data-theme` on `<html>`, for Vuetify too: its theme never changes. The variables switch by themselves, so `dark:` variants are rarely needed.
-- `.page > *` draws the divider and its marks; `.band`, or `--band`, fills the width of the window with a colour. A new section only has to be a direct child of `PageShell` in `App.vue`, plus a link in `AppBar.vue`.
+- `.page > *` draws the rails, the divider and its marks; `.band`, or `--band`, fills the width of the window with a colour. A new section only has to be a direct child of `PageShell` in `App.vue`, plus a link in `AppBar.vue`.
 - Icons are imported one by one from `@mdi/js`; the MDI webfont is not installed.
 
 ## Security

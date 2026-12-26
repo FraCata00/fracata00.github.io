@@ -80,10 +80,14 @@ const m = useI18n().tm('mockPhones')
 .yes { background: var(--accent2); }
 
 @media (max-width: 600px) {
-  .phones { padding: 20px 8px 28px; font-size: 0.75rem; }
+  .phones { padding: 20px 4px 28px; font-size: 0.75rem; }
   .phone { width: 168px; flex-shrink: 1; padding: 24px 10px 10px; }
   .ringing { margin-left: -20px; }
   .actions { padding: 0 2px 10px; }
   .actions i { width: 44px; height: 44px; }
+}
+@media (max-width: 380px) {
+  .ringing { margin-left: -28px; }
+  .actions i { width: 38px; height: 38px; }
 }
 </style>

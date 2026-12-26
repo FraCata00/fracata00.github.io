@@ -20,6 +20,7 @@ defineProps({
 
 <style scoped>
 .browser {
+  display: grid;
   background: var(--screen);
   border-radius: 8px;
   overflow: hidden;
@@ -31,7 +32,7 @@ defineProps({
 .body.plain { grid-template-columns: minmax(0, 1fr); }
 .side { display: flex; flex-direction: column; gap: 3px; padding: 20px 10px 20px 20px; background: var(--range); }
 .side span { padding: 8px 12px; border-radius: 7px; color: var(--ink-soft); }
-.side .on { background: var(--accent2); color: var(--paper); }
+.side .on { background: color-mix(in srgb, var(--accent2) 14%, transparent); color: var(--ink); font-weight: 600; }
 .main { padding: 20px 24px 12px; }
 
 /* The window is narrower than the page: its own width decides. */

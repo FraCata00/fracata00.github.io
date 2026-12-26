@@ -9,8 +9,10 @@ import { highlight } from '../highlight'
 const props = defineProps({
   code: { type: String, required: true },
   label: { type: String, required: true },
+  // Tells the four buttons apart in a screen reader.
+  title: { type: String, default: '' },
   note: { type: String, default: '' },
-  // Full-width version for the first screen: it opens halfway.
+  // Version for the first screen: it opens halfway.
   hero: { type: Boolean },
 })
 
@@ -21,6 +23,7 @@ const x = ref(props.hero ? 50 : 0)
 const glide = ref(false)
 const touched = ref(false)
 const showsCode = computed(() => x.value > 50)
+const action = computed(() => t(showsCode.value ? 'ui.code.hide' : 'ui.code.show'))
 
 function moveTo(value) {
   touched.value = true
@@ -40,7 +43,8 @@ function follow(e) {
   moveTo(((e.clientX - left) / width) * 100)
 }
 function onDown(e) {
-  if (e.button) return
+  // One finger moves the divider; a second one is for zooming.
+  if (e.button || !e.isPrimary) return
   // Keeps the native slider from jumping: the whole box is the handle.
   e.preventDefault()
   dragging = true
@@ -49,10 +53,10 @@ function onDown(e) {
   if (e.pointerType === 'mouse') follow(e)
 }
 function onMove(e) {
-  if (dragging) follow(e)
+  if (dragging && e.isPrimary) follow(e)
 }
-function onUp() {
-  dragging = false
+function onUp(e) {
+  if (e.isPrimary) dragging = false
 }
 </script>
 
@@ -69,7 +73,7 @@ function onUp() {
   </div>
   <div class="caption">
     <slot name="caption"><p>{{ note }}</p></slot>
-    <button v-if="!hero" type="button" @click="toggle">{{ showsCode ? t('ui.code.hide') : t('ui.code.show') }}</button>
+    <button v-if="!hero" type="button" :aria-label="`${action}: ${title}`" @click="toggle">{{ action }}</button>
   </div>
 </template>
 
@@ -82,12 +86,11 @@ function onUp() {
 .field .code { position: static; }
 .field .screen { display: grid; grid-template-columns: minmax(0, 1fr); }
 
-.stage { width: 100vw; margin-left: calc(50% - 50vw); overflow: hidden; }
-.stage .box { height: clamp(340px, 50vh, 480px); }
+.stage .box { height: clamp(340px, 50vh, 480px); border: 1px solid var(--rule); }
+.stage .code, .stage .screen { border-radius: 7px; }
 .stage .screen { height: 100%; }
 
-.box { position: relative; background: var(--code-bg); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: ew-resize; border-radius: 8px; }
-.stage .box { border-radius: 0; }
+.box { position: relative; background: var(--code-bg); touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; cursor: ew-resize; border-radius: 8px; }
 .box.glide { transition: --x 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
 /* The one animation of the page: the code opens and the chart comes out. It is
    CSS, so it starts with the first paint, before the scripts. */
@@ -106,7 +109,7 @@ function onUp() {
   font-variant-ligatures: none;
 }
 .code code { all: unset; }
-.stage .code { display: flex; align-items: center; padding-block: 0; padding-left: calc((100vw - var(--frame)) / 2 + var(--pad)); }
+.stage .code { display: flex; align-items: center; padding-block: 0; }
 
 .screen { position: relative; clip-path: inset(0 0 0 calc(var(--x) * 1%)); }
 
@@ -124,21 +127,29 @@ function onUp() {
   background: var(--handle);
   color: var(--code-bg);
 }
-/* The stage ends at the edges of the window: keep the whole handle inside. */
-.stage .handle i { width: 46px; height: 46px; transform: translate(calc(-50% + (50 - var(--x)) * 0.46px), -50%); }
+.stage .handle i { width: 46px; height: 46px; }
 
 /* For the keyboard and screen readers. The pointer is handled on the whole box. */
 input { position: absolute; inset: auto 0 0; width: 100%; height: 44px; margin: 0; opacity: 0; pointer-events: none; }
 .box:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
-.stage .box:has(:focus-visible) { outline-offset: -3px; }
+.field .box:has(:focus-visible) { outline-color: var(--foot-ink); }
 
 .caption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 28px; margin-top: 12px; color: var(--ink-soft); font-size: 0.875rem; }
 .caption button { min-height: 44px; color: var(--accent2); font: 600 1rem var(--sans); text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; background: none; border: 0; }
 
+/* The rounded corners clip the line of a field; the handle keeps the knob. */
+.field .handle { background: none; z-index: 1; }
+.field .box::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(var(--handle), var(--handle)) calc(var(--x) * 1%) 0 / 3px 100% no-repeat; pointer-events: none; }
+
+/* The first screen ends with the caption, on a laptop too. */
+@media (min-width: 861px) {
+  .stage .box { height: clamp(320px, 100svh - 500px, 480px); }
+}
 @media (max-width: 860px) {
   .field .handle i { width: 32px; height: 32px; }
 }
 @media (max-width: 600px) {
+  .field { padding: 16px; }
   .field .code { white-space: pre-wrap; }
 }
 @media (prefers-reduced-motion: reduce) {

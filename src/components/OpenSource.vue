@@ -1,5 +1,6 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
+import { keepDots } from '../keepDots'
 
 const { t, tm } = useI18n()
 </script>
@@ -10,7 +11,7 @@ const { t, tm } = useI18n()
     <article v-for="o in tm('openSource')" :key="o.title">
       <div>
         <h3>{{ o.title }}</h3>
-        <p class="tagline">{{ o.tagline }}</p>
+        <p class="tagline">{{ keepDots(o.tagline) }}</p>
       </div>
       <div>
         <p>{{ o.text }}</p>

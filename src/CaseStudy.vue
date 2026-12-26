@@ -11,6 +11,7 @@ import MockPhones from './components/MockPhones.vue'
 import MockRecording from './components/MockRecording.vue'
 import TechDetails from './components/TechDetails.vue'
 import ContactFooter from './components/ContactFooter.vue'
+import { keepDots } from './keepDots'
 
 // `name` is the key of a case study in data/.
 const props = defineProps({ name: { type: String, required: true } })
@@ -40,7 +41,7 @@ const mocks = {
     <header class="top">
       <a class="back" :href="`${home}#work`"><v-icon :icon="mdiArrowLeft" size="20" />{{ t('ui.allProjects') }}</a>
       <h1 class="display">{{ study.title }}</h1>
-      <p class="ctx">{{ study.ctx }}</p>
+      <p class="ctx">{{ keepDots(study.ctx) }}</p>
       <p class="lede">{{ study.summary }}</p>
       <div class="shot">
         <div class="field"><div><component :is="mocks[study.mock]" /></div></div>
@@ -86,7 +87,7 @@ const mocks = {
       <a :href="home + next.page.slice(2)">
         <span class="next-label">{{ t('ui.nextProject') }}</span>
         <span class="display next-title">{{ next.title }} <v-icon class="arrow" :icon="mdiArrowRight" size="0.8em" /></span>
-        <span class="next-ctx">{{ next.ctx }}</span>
+        <span class="next-ctx">{{ keepDots(next.ctx) }}</span>
       </a>
     </nav>
 
@@ -102,6 +103,9 @@ section > h2 { margin-bottom: 32px; }
 section > p, .decision > p { max-width: 66ch; }
 .shot { margin-top: 36px; }
 .field { padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 48px); border-radius: 10px; background: var(--field); }
+@media (max-width: 600px) {
+  .field { padding: 16px; }
+}
 .field > div { max-width: 860px; margin: 0 auto; }
 .note { margin-top: 12px; font-size: 0.875rem; color: var(--ink-soft); }
 .after { margin-top: 26px; }

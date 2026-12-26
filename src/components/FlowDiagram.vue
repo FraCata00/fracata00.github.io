@@ -46,7 +46,7 @@ defineProps({
 .results { flex: 0 0 auto; display: grid; gap: 10px; }
 .results .step { border-color: var(--accent2); color: var(--accent2); }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .flow { flex-direction: column; align-items: stretch; }
   .flow > li + li::before { top: calc(var(--gap) / -2); left: 50%; content: '↓'; }
   .results { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }

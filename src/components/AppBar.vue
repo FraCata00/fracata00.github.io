@@ -148,7 +148,7 @@ onUnmounted(() => {
         v-if="open"
         role="dialog"
         :aria-label="t('ui.menu.label')"
-        class="tw-fixed tw-inset-0 tw-z-[2400] tw-flex tw-flex-col tw-overflow-y-auto tw-bg-paper tw-px-5 tw-pt-[62px] tw-pb-[calc(26px+env(safe-area-inset-bottom))]"
+        class="tw-fixed tw-inset-0 tw-z-[2400] tw-flex tw-flex-col tw-overflow-y-auto tw-bg-paper tw-font-sans tw-px-[calc((100vw-var(--frame))/2+var(--pad))] tw-pt-[62px] tw-pb-[calc(26px+env(safe-area-inset-bottom))]"
       >
         <nav
           class="tw-flex tw-flex-1 tw-flex-col tw-justify-center tw-gap-0.5 tw-py-[18px]"
@@ -159,7 +159,7 @@ onUnmounted(() => {
             :key="item.href"
             :href="item.href"
             :style="{ animationDelay: `${i * 60 + 90}ms` }"
-            class="tw-flex tw-animate-menu-rise tw-items-baseline tw-gap-4 tw-border-b tw-border-rule-soft tw-py-2.5 tw-font-serif tw-text-[clamp(2rem,1rem+7vw,3.25rem)] tw-font-medium tw-leading-[1.06] tw-tracking-[-0.02em] tw-no-underline tw-transition-[color,padding] tw-duration-200 hover:tw-pl-2 hover:tw-text-accent active:tw-pl-2 active:tw-text-accent motion-reduce:tw-animate-none"
+            class="tw-flex tw-animate-menu-rise tw-items-baseline tw-gap-4 tw-border-0 tw-border-b tw-border-solid tw-border-rule-soft tw-py-2.5 tw-font-serif tw-text-[clamp(2rem,1rem+7vw,3.25rem)] tw-font-medium tw-leading-[1.06] tw-tracking-[-0.02em] tw-no-underline tw-transition-[color,padding] tw-duration-200 hover:tw-pl-2 hover:tw-text-accent active:tw-pl-2 active:tw-text-accent motion-reduce:tw-animate-none"
             :class="activeId === item.id ? 'tw-text-accent tw-pl-2' : 'tw-text-ink'"
             :aria-current="activeId === item.id ? 'true' : undefined"
             @click="open = false"
@@ -168,7 +168,7 @@ onUnmounted(() => {
           </a>
         </nav>
 
-        <div class="tw-flex tw-items-center tw-gap-1 tw-border-t tw-border-rule tw-pt-[14px]">
+        <div class="tw-flex tw-items-center tw-gap-1 tw-border-0 tw-border-t tw-border-solid tw-border-rule tw-pt-[14px]">
           <v-btn :icon="themeIcon" variant="text" color="primary"
             :aria-label="`${t('ui.theme.label')} ${themeLabel}`" @click="cycleMode" />
           <span class="tw-text-[0.9375rem] tw-capitalize tw-text-ink-soft">
@@ -186,6 +186,8 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+/* The dots, not their button, line up with the edge of the column. */
+.options-btn { margin-right: -15px; }
 .appbar {
   border-bottom: 1px solid var(--rule) !important;
   /* keep the real bar above the open menu panel (z-2400) so the brand stays put */

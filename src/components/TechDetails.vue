@@ -52,6 +52,7 @@ summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; b
 .entry { padding: 12px 0 14px; }
 .entry + .entry { border-top: 1px solid var(--rule); padding-top: 24px; }
 h3 {
+  text-wrap: balance;
   font-family: var(--serif);
   font-weight: 500;
   font-size: 1.375rem;

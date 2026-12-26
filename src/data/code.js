@@ -1,9 +1,10 @@
 // Invented code for the home page, the same in both languages. Lines stay
-// under 45 characters, so that they fit in half of the first screen.
+// under 39 characters, so that they do not wrap on a phone.
 export const heroCode = `SELECT sensor.name,
        json_agg(
-         json_build_array(r.time, r.value)
-         ORDER BY r.time
+         json_build_array(
+           r.time, r.value
+         ) ORDER BY r.time
        ) AS points
 FROM readings r
 JOIN sensors sensor
@@ -24,8 +25,9 @@ def accept(booking, interpreter):
     for date in dates:
         date.assign(interpreter)`;
 
-export const callCode = `class IncomingCall extends StatelessWidget {
-  const IncomingCall({required this.call});
+export const callCode = `class IncomingCall
+    extends StatelessWidget {
+  const IncomingCall(this.call);
   final Call call;
 
   Widget build(BuildContext context) {
@@ -40,8 +42,10 @@ export const callCode = `class IncomingCall extends StatelessWidget {
 
 export const correctCode = `def correct(reading, corrections):
     """Only the last one in force."""
-    active = [c for c in corrections
-              if c.start <= reading.time]
+    active = [
+        c for c in corrections
+        if c.start <= reading.time
+    ]
     if not active:
         return reading.raw
 
@@ -49,12 +53,12 @@ export const correctCode = `def correct(reading, corrections):
     return reading.raw + last.offset`;
 
 export const findLiveCode = `def find_live(segments):
-    """Recordings repeat. People do not."""
+    """Only recordings repeat."""
     groups = group_by_sound(segments)
 
-    for segment in segments:
-        same = groups[segment.sound]
-        segment.recorded = len(same) > 1
+    for s in segments:
+        same = groups[s.sound]
+        s.recorded = len(same) > 1
 
     return [s for s in segments
             if not s.recorded]`;

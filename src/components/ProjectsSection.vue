@@ -1,6 +1,7 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
 import * as code from '../data/code'
+import { keepDots } from '../keepDots'
 import CodeReveal from './CodeReveal.vue'
 import MockAssignments from './MockAssignments.vue'
 import MockChart from './MockChart.vue'
@@ -23,11 +24,11 @@ const screens = {
     <h2 class="only-read">{{ t('ui.sections.projects') }}</h2>
     <article v-for="p in tm('projects')" :key="p.title" class="project" :class="`hue-${p.mock}`">
       <h3 class="display title">{{ p.title }}</h3>
-      <p class="ctx">{{ p.ctx }}</p>
+      <p class="ctx">{{ keepDots(p.ctx) }}</p>
       <p class="lede">{{ p.summary }}</p>
 
       <div class="shot">
-        <CodeReveal :code="screens[p.mock].code" :label="t('ui.code.label', { title: p.title })" :note="p.note">
+        <CodeReveal :code="screens[p.mock].code" :title="p.title" :label="t('ui.code.label', { title: p.title })" :note="p.note">
           <component :is="screens[p.mock].mock" />
         </CodeReveal>
       </div>
@@ -45,7 +46,7 @@ const screens = {
           <ul class="marks">
             <li v-for="b in p.built" :key="b">{{ b }}</li>
           </ul>
-          <p class="stack">{{ p.stack.join(' · ') }}</p>
+          <p class="stack">{{ keepDots(p.stack.join(' · ')) }}</p>
         </div>
       </div>
       <TechDetails v-if="p.details" :items="p.details" />
@@ -60,7 +61,8 @@ section { padding: 0; }
 .shot { margin: 32px 0 26px; }
 .body { display: grid; grid-template-columns: 1fr 1.35fr; gap: 26px 56px; }
 h4 { font-size: 1.0625rem; font-weight: 600; margin-bottom: 6px; }
-.more { margin-top: 22px; }
+/* The project's colour: orange is for the brand and the contacts. */
+.more.v-btn { margin-top: 22px; color: var(--accent2) !important; }
 .stack { margin-top: 10px; font-size: 0.9375rem; color: var(--ink-soft); }
 
 @media (max-width: 768px) {

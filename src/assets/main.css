@@ -4,8 +4,8 @@
 
 :root {
   /* gruvbox, light */
-  --paper:     #fbf1c7;
-  --paper2:    #ebdbb2;
+  --paper:     #f9f5d7;
+  --paper2:    #f2e5bc;
   --ink:       #3c3836;
   --ink-soft:  #665c54;
   --rule:      #d5c4a1;
@@ -16,7 +16,7 @@
   --screen:       #f9f5d7;
   --range:        #f2e5bc;
   --phone:        #3c3836;
-  --phone-ground: #d9dcae;
+  --phone-ground: #f2e5bc;
   --red:    #9d0006;
   --orange: #af3a03;
   --aqua:   #427b58;
@@ -26,6 +26,9 @@
   --code-bg: #1d2021;
   --code-fg: #ebdbb2;
   --handle:  #fe8019;
+  /* the footer */
+  --foot:     #af3a03;
+  --foot-ink: #fbf1c7;
   color-scheme: light;
 }
 
@@ -48,16 +51,23 @@
   --aqua:   #8ec07c;
   --blue:   #83a598;
   --purple: #d3869b;
+  --foot:     #1d2021;
+  --foot-ink: #ebdbb2;
   color-scheme: dark;
 }
 
 /* Each project has its colour, on the home page and on its own page: the field
-   behind the screen, the divider, and a shade of it that can be read as text. */
-.hue-assignments { --field: #076678; --handle: #83a598; --accent2: #076678; }
-.hue-phones      { --field: #427b58; --handle: #8ec07c; --accent2: #356647; }
-.hue-chart       { --field: #b57614; --handle: #fabd2f; --accent2: #7c4f0a; }
-.hue-recording   { --field: #8f3f71; --handle: #d3869b; --accent2: #8f3f71; }
+   behind the screen, the divider, and a shade of it that can be read as text.
+   The fields are gruvbox colours mixed with its greys, darker in the dark theme. */
+.hue-assignments { --field: #2b5660; --handle: #83a598; --accent2: #076678; }
+.hue-phones      { --field: #43654d; --handle: #8ec07c; --accent2: #356647; }
+.hue-chart       { --field: #98620f; --handle: #fabd2f; --accent2: #7c4f0a; }
+.hue-recording   { --field: #723e5c; --handle: #d3869b; --accent2: #8f3f71; }
 [data-theme="dark"] :is(.hue-assignments, .hue-phones, .hue-chart, .hue-recording) { --accent2: var(--handle); }
+[data-theme="dark"] .hue-assignments { --field: #1e3f46; }
+[data-theme="dark"] .hue-phones      { --field: #2e4639; }
+[data-theme="dark"] .hue-chart       { --field: #5d4726; }
+[data-theme="dark"] .hue-recording   { --field: #4f2e42; }
 
 /* A number, so that CodeReveal.vue can animate its divider. */
 @property --x { syntax: '<number>'; inherits: true; initial-value: 0; }
@@ -119,17 +129,17 @@ html {
 :root {
   --frame: min(1120px, 100vw - 2 * max(4vw, 16px));
   --pad: clamp(16px, 3vw, 36px);
-  --mark: linear-gradient(var(--ink-soft), var(--ink-soft));
 }
 .v-main { position: relative; z-index: 1; }
 .content { max-width: var(--frame); padding-inline: var(--pad); }
-.page { padding-block: 0; border-inline: 1px solid var(--rule); }
+.page { padding-block: 0; }
 
-/* Every block after the first gets a line across the window, with "+" marks
-   where it meets the rails, and can fill that width with a colour (--band). */
-.page > * + *,
+/* Every block draws the two rails of the column and can fill the window with a
+   colour (--band). After the first, it also gets a line across the window, with
+   "+" marks where it meets the rails. */
+.page > *,
 .project + .project { position: relative; }
-.page > * + *::before,
+.page > *::before,
 .project + .project::before {
   content: '';
   position: absolute;
@@ -137,23 +147,29 @@ html {
   z-index: -1;
   width: 100vw;
   transform: translateX(-50%);
-  border-top: 1px solid var(--rule);
-  background: var(--band, none);
   pointer-events: none;
 }
+.page > *::before {
+  background:
+    linear-gradient(var(--rule), var(--rule)) calc((100vw - var(--frame)) / 2) 0 / 1px 100% no-repeat,
+    linear-gradient(var(--rule), var(--rule)) calc((100vw + var(--frame)) / 2 - 1px) 0 / 1px 100% no-repeat,
+    var(--band, none);
+}
+.page > * + *::before,
+.project + .project::before { border-top: 1px solid var(--rule); }
 .page > * + *::after,
 .project + .project::after {
   content: '';
   position: absolute;
   top: -7px;
-  left: calc(-8px - var(--pad));
-  right: calc(-8px - var(--pad));
+  left: calc(-7px - var(--pad));
+  right: calc(-7px - var(--pad));
   height: 15px;
   background:
-    var(--mark) left center / 15px 1px no-repeat,
-    var(--mark) 7px center / 1px 15px no-repeat,
-    var(--mark) right center / 15px 1px no-repeat,
-    var(--mark) right 7px center / 1px 15px no-repeat;
+    linear-gradient(var(--ink-soft), var(--ink-soft)) left center / 15px 1px no-repeat,
+    linear-gradient(var(--ink-soft), var(--ink-soft)) 7px center / 1px 15px no-repeat,
+    linear-gradient(var(--ink-soft), var(--ink-soft)) right center / 15px 1px no-repeat,
+    linear-gradient(var(--ink-soft), var(--ink-soft)) right 7px center / 1px 15px no-repeat;
   pointer-events: none;
 }
 .band { --band: var(--paper2); --rule: color-mix(in srgb, var(--ink-soft) 40%, transparent); }
@@ -161,13 +177,16 @@ html {
 /* On a phone the text needs the width: no rails and no marks. */
 @media (max-width: 600px) {
   :root { --frame: 100vw; --pad: 20px; }
-  .page { border-inline: 0; }
+  .page > *::before { background: var(--band, none); }
   .page > * + *::after,
   .project + .project::after { display: none; }
 }
 
 a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:not(.v-btn):hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* No single words on the last line, where the browser can avoid them. */
+p, li { text-wrap: pretty; }
 
 /* Visible keyboard focus for links, native buttons and custom controls.
    Vuetify's .v-btn handles its own focus ring, so it's excluded. */

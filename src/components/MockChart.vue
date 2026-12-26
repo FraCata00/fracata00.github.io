@@ -42,7 +42,7 @@ const flag = { left: `${(x(FLAG) / W) * 100}%`, top: `${(a(FLAG) / H) * 100}%` }
 .head b { font-weight: 600; font-size: 1.125rem; margin-right: auto; }
 .key { display: flex; align-items: center; gap: 7px; font-size: 0.8125rem; color: var(--ink-soft); }
 .key::before { content: ''; width: 16px; height: 2px; background: var(--red); }
-.key.b::before { background: var(--blue); }
+.key.b::before { background: repeating-linear-gradient(90deg, var(--blue) 0 6px, transparent 6px 10px); }
 .key.range::before { height: 10px; background: color-mix(in srgb, var(--blue) 16%, transparent); }
 .plot { position: relative; height: 220px; }
 svg { display: block; width: 100%; height: 100%; }
@@ -51,7 +51,8 @@ svg { display: block; width: 100%; height: 100%; }
 .limits, polyline { fill: none; vector-effect: non-scaling-stroke; }
 polyline { stroke-width: 2; stroke-linejoin: round; }
 polyline.a { stroke: var(--red); }
-polyline.b { stroke: var(--blue); }
+/* Dashed, so that the two sensors differ without colour too. */
+polyline.b { stroke: var(--blue); stroke-dasharray: 7 4; }
 .flag { position: absolute; display: flex; align-items: center; gap: 7px; transform: translate(-6px, -50%); font-size: 0.8125rem; color: var(--red); white-space: nowrap; }
 .flag i { width: 12px; height: 12px; border-radius: 50%; background: var(--screen); border: 3px solid var(--red); }
 .ticks { display: flex; justify-content: space-between; padding: 8px 0 6px; font-size: 0.7812rem; color: var(--ink-soft); }
@@ -59,6 +60,7 @@ polyline.b { stroke: var(--blue); }
 @media (max-width: 600px) {
   .head b { flex-basis: 100%; }
   .plot { height: 170px; }
+  .flag { flex-direction: row-reverse; transform: translate(calc(-100% + 6px), -50%); }
   .ticks span:nth-child(even) { display: none; }
 }
 </style>

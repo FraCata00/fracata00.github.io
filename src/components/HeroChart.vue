@@ -38,7 +38,7 @@ const flag = { left: `${((x(FLAG) / W) * 100).toFixed(2)}%`, top: `${((sensors[0
 </template>
 
 <style scoped>
-.chart { position: relative; height: 100%; background: var(--screen); }
+.chart { position: relative; height: 100%; overflow: hidden; border-radius: inherit; background: var(--screen); }
 svg { display: block; width: 100%; height: 100%; }
 rect { fill: var(--range); }
 polyline { fill: none; stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }

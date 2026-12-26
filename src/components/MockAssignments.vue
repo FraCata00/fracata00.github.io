@@ -40,7 +40,7 @@ const m = useI18n().tm('mockAssignments')
   color: var(--accent2);
   background: color-mix(in srgb, var(--accent2) 13%, transparent);
 }
-.status.wait { color: var(--red); background: color-mix(in srgb, var(--red) 4%, transparent); }
+.status.wait { color: color-mix(in srgb, var(--red) 75%, var(--ink)); background: color-mix(in srgb, var(--red) 13%, transparent); }
 
 @media (max-width: 600px) {
   .row { grid-template-columns: 46px minmax(0, 1fr) auto; gap: 2px 10px; }

@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Francesco — full-stack developer portfolio (Vue 3 + Vuetify 3 + Tailwind)",
+  "description": "Francesco — full-stack developer portfolio (Vue 3 + Vuetify 4 + Tailwind)",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -16,7 +16,7 @@
     "@fontsource/jetbrains-mono": "^6.0.0",
     "@mdi/js": "^7.4.47",
     "vue": "^3.5.13",
-    "vuetify": "^3.7.6"
+    "vuetify": "^4.4.2"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

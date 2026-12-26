@@ -5,7 +5,7 @@
 <img src="preview.png" width="49%" alt="Light mode" /> <img src="preview-dark.png" width="49%" alt="Dark mode" />
 
 Personal engineering portfolio built as a static single-page site with
-**Vue 3 + Vuetify 3 + Tailwind CSS**, bundled by **Vite**, and shipped to
+**Vue 3 + Vuetify 4 + Tailwind CSS**, bundled by **Vite**, and shipped to
 **GitHub Pages** via **GitHub Actions**.
 
 ## Stack
@@ -13,7 +13,7 @@ Personal engineering portfolio built as a static single-page site with
 | Layer        | Choice                                                       |
 | ------------ | ------------------------------------------------------------ |
 | Framework    | Vue 3 (`<script setup>` SFCs)                                 |
-| UI kit       | Vuetify 3 (custom `editorial` theme, MDI icons)              |
+| UI kit       | Vuetify 4 (custom `editorial` theme, MDI icons)              |
 | Utilities    | Tailwind CSS 3 (preflight disabled to coexist with Vuetify)  |
 | Build        | Vite 8 + `vite-plugin-vuetify` (component auto-import)       |
 | Lint         | ESLint 10 (flat config) + `eslint-plugin-vue`                 |

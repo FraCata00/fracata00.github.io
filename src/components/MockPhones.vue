@@ -39,7 +39,7 @@ const m = useI18n().tm('mockPhones')
 </template>
 
 <style scoped>
-.phones { display: flex; justify-content: center; font-size: 13px; line-height: 1.35; }
+.phones { padding: 28px 0; background: var(--phone-ground); border-radius: 8px; display: flex; justify-content: center; font-size: 0.8125rem; line-height: 1.35; }
 .phone {
   display: flex;
   flex-direction: column;
@@ -47,15 +47,13 @@ const m = useI18n().tm('mockPhones')
   height: 404px;
   flex-shrink: 0;
   padding: 30px 14px 14px;
-  background: var(--paper);
-  border: 5px solid var(--code-bg);
+  background: var(--screen);
+  border: 5px solid var(--phone);
   border-radius: 30px;
-  box-shadow: 0 24px 44px -26px rgba(43, 38, 34, 0.6);
 }
-[data-theme='dark'] .phone { border-color: var(--rule); }
-.phone small { font-size: 11.5px; color: var(--ink-soft); }
-.ringing { position: relative; margin: 44px 0 0 -34px; align-items: center; background: linear-gradient(var(--paper2), var(--paper)); }
-.user { font-size: 17px; margin-bottom: 14px; }
+.phone small { font-size: 0.75rem; color: var(--ink-soft); }
+.ringing { position: relative; margin: 40px 0 -12px -14px; align-items: center; background: var(--screen); }
+.user { font-size: 1.0625rem; margin-bottom: 14px; }
 .pill {
   display: flex;
   justify-content: space-between;
@@ -63,25 +61,29 @@ const m = useI18n().tm('mockPhones')
   padding: 10px 14px;
   margin-bottom: 7px;
   border-radius: 20px;
-  background: var(--paper2);
+  background: var(--range);
 }
 .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--accent2); }
-.switch { width: 28px; height: 16px; border-radius: 8px; background: radial-gradient(circle at 20px 8px, var(--paper) 5px, transparent 5.5px) var(--accent2); }
-.recent { flex: 1; padding: 12px 14px; border-radius: 18px; background: color-mix(in srgb, var(--accent) 11%, var(--paper)); }
+.switch { width: 28px; height: 16px; border-radius: 8px; background: radial-gradient(circle at 20px 8px, var(--screen) 5px, transparent 5.5px) var(--accent2); }
+.recent { flex: 1; padding: 12px 14px; border-radius: 18px; background: var(--range); }
 .call { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; }
 .call + .call { border-top: 1px solid var(--rule); }
 .call span small { display: block; }
-.tabs { display: flex; margin-top: 10px; padding: 4px; border-radius: 22px; background: var(--accent); color: var(--paper); }
+.tabs { display: flex; margin-top: 10px; padding: 4px; border-radius: 22px; background: var(--accent2); color: var(--screen); }
 .tabs span { flex: 1; display: grid; place-items: center; height: 32px; border-radius: 18px; }
-.tabs .on { background: var(--paper); color: var(--accent); }
-.lang { font-size: 27px; line-height: 1.3; }
+.tabs .on { background: var(--screen); color: var(--accent2); }
+.lang { font-size: 1.6875rem; line-height: 1.3; }
 .actions { display: flex; justify-content: space-between; width: 100%; margin-top: auto; padding: 0 8px 14px; }
-.actions span { display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 12px; }
-.actions i { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; color: var(--paper); }
-.no { background: var(--accent); }
+.actions span { display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 0.75rem; }
+.actions i { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; color: var(--screen); }
+.no { background: var(--red); }
 .yes { background: var(--accent2); }
 
-@media (max-width: 400px) {
-  .phone { width: 178px; }
+@media (max-width: 600px) {
+  .phones { padding: 20px 8px 28px; font-size: 0.75rem; }
+  .phone { width: 168px; flex-shrink: 1; padding: 24px 10px 10px; }
+  .ringing { margin-left: -20px; }
+  .actions { padding: 0 2px 10px; }
+  .actions i { width: 44px; height: 44px; }
 }
 </style>

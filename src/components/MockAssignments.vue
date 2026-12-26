@@ -18,9 +18,9 @@ const m = useI18n().tm('mockAssignments')
 </template>
 
 <style scoped>
-.head { display: flex; gap: 10px; align-items: baseline; font-size: 18px; margin-bottom: 8px; }
+.head { display: flex; gap: 10px; align-items: baseline; font-size: 1.125rem; margin-bottom: 8px; }
 .head b { font-weight: 600; }
-.head span { color: var(--ink-soft); font-size: 15px; }
+.head span { color: var(--ink-soft); font-size: 0.9375rem; }
 .row {
   display: grid;
   grid-template-columns: 50px minmax(0, 1fr) 118px 88px;
@@ -34,18 +34,22 @@ const m = useI18n().tm('mockAssignments')
 .status {
   white-space: nowrap;
   justify-self: end;
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   padding: 3px 10px;
   border-radius: 6px;
   color: var(--accent2);
   background: color-mix(in srgb, var(--accent2) 13%, transparent);
 }
-.status.wait { color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); }
+.status.wait { color: var(--red); background: color-mix(in srgb, var(--red) 4%, transparent); }
 
 @media (max-width: 600px) {
   .row { grid-template-columns: 46px minmax(0, 1fr) auto; gap: 2px 10px; }
   .who { grid-column: 2; }
-  .lang { grid-column: 2; grid-row: 2; font-size: 13.5px; }
+  .lang { grid-column: 2; grid-row: 2; font-size: 0.8438rem; }
   .status { grid-column: 3; grid-row: 1 / span 2; }
+}
+@media (max-width: 380px) {
+  .row { grid-template-columns: 46px minmax(0, 1fr); }
+  .status { grid-column: 2; grid-row: 3; justify-self: start; margin-top: 4px; }
 }
 </style>

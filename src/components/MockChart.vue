@@ -39,22 +39,22 @@ const flag = { left: `${(x(FLAG) / W) * 100}%`, top: `${(a(FLAG) / H) * 100}%` }
 
 <style scoped>
 .head { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; margin-bottom: 14px; }
-.head b { font-weight: 600; font-size: 18px; margin-right: auto; }
-.key { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--ink-soft); }
-.key::before { content: ''; width: 16px; height: 2px; background: var(--accent); }
-.key.b::before { background: var(--accent2); }
-.key.range::before { height: 10px; background: color-mix(in srgb, var(--accent2) 16%, transparent); }
+.head b { font-weight: 600; font-size: 1.125rem; margin-right: auto; }
+.key { display: flex; align-items: center; gap: 7px; font-size: 0.8125rem; color: var(--ink-soft); }
+.key::before { content: ''; width: 16px; height: 2px; background: var(--red); }
+.key.b::before { background: var(--blue); }
+.key.range::before { height: 10px; background: color-mix(in srgb, var(--blue) 16%, transparent); }
 .plot { position: relative; height: 220px; }
 svg { display: block; width: 100%; height: 100%; }
-.band { fill: color-mix(in srgb, var(--accent2) 9%, transparent); }
+.band { fill: color-mix(in srgb, var(--blue) 9%, transparent); }
 .limits { stroke: var(--ink-soft); stroke-dasharray: 5 5; opacity: 0.55; }
 .limits, polyline { fill: none; vector-effect: non-scaling-stroke; }
 polyline { stroke-width: 2; stroke-linejoin: round; }
-polyline.a { stroke: var(--accent); }
-polyline.b { stroke: var(--accent2); }
-.flag { position: absolute; display: flex; align-items: center; gap: 7px; transform: translate(-6px, -50%); font-size: 13px; color: var(--accent); white-space: nowrap; }
-.flag i { width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 3px solid var(--accent); }
-.ticks { display: flex; justify-content: space-between; padding: 8px 0 6px; font-size: 12.5px; color: var(--ink-soft); }
+polyline.a { stroke: var(--red); }
+polyline.b { stroke: var(--blue); }
+.flag { position: absolute; display: flex; align-items: center; gap: 7px; transform: translate(-6px, -50%); font-size: 0.8125rem; color: var(--red); white-space: nowrap; }
+.flag i { width: 12px; height: 12px; border-radius: 50%; background: var(--screen); border: 3px solid var(--red); }
+.ticks { display: flex; justify-content: space-between; padding: 8px 0 6px; font-size: 0.7812rem; color: var(--ink-soft); }
 
 @media (max-width: 600px) {
   .head b { flex-basis: 100%; }

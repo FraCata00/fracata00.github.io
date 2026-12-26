@@ -24,24 +24,24 @@ const m = useI18n().tm('mockRecording')
 
 <style scoped>
 .head { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; justify-content: space-between; margin-bottom: 18px; }
-.head b { font-weight: 600; font-size: 18px; }
-.head span { color: var(--ink-soft); font-size: 13px; }
+.head b { font-weight: 600; font-size: 1.125rem; }
+.head span { color: var(--ink-soft); font-size: 0.8125rem; }
 
 /* Eight minutes, with the live voice from 2:04 to 2:10. */
 .timeline { position: relative; height: 40px; border-radius: 6px; background: color-mix(in srgb, var(--ink-soft) 38%, transparent); }
-.timeline .live { position: absolute; inset: -6px auto -6px 25.8%; width: max(1.3%, 6px); border-radius: 3px; background: var(--accent); }
-.ticks { display: flex; justify-content: space-between; padding: 12px 0 10px; font-size: 12.5px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.timeline .live { position: absolute; inset: -6px auto -6px 25.8%; width: max(1.3%, 6px); border-radius: 3px; background: var(--accent2); }
+.ticks { display: flex; justify-content: space-between; padding: 12px 0 10px; font-size: 0.7812rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 
-.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 14px; font-size: 13px; color: var(--ink-soft); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 14px; font-size: 0.8125rem; color: var(--ink-soft); }
 .legend span { display: flex; align-items: center; gap: 7px; }
 .legend span::before { content: ''; width: 11px; height: 11px; border-radius: 3px; background: color-mix(in srgb, var(--ink-soft) 38%, transparent); }
-.legend .live::before { background: var(--accent); }
+.legend .live::before { background: var(--accent2); }
 
 .row { display: grid; grid-template-columns: 44px 116px minmax(0, 1fr); gap: 12px; padding: 11px 10px; border-top: 1px solid var(--rule-soft); }
 .time { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.kind { color: var(--ink-soft); font-size: 13px; line-height: 20px; }
-.row.live { background: color-mix(in srgb, var(--accent) 10%, transparent); }
-.row.live .kind { color: var(--accent); }
+.kind { color: var(--ink-soft); font-size: 0.8125rem; line-height: 20px; }
+.row.live { background: color-mix(in srgb, var(--accent2) 10%, transparent); }
+.row.live .kind { color: var(--accent2); }
 .row.live .text { font-weight: 600; }
 
 @media (max-width: 600px) {

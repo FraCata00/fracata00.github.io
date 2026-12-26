@@ -20,17 +20,20 @@ Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind
 - The site is in English (`/`) and Italian (`/it/`). All the copy lives in `src/data/en.js` and `src/data/it.js`, which have the same keys: change them together (`npm run lint` fails if a key is missing). `src/mountPage.js` sets the vue-i18n locale from the `lang` of the page. Use `t()` for single strings and `tm()` for lists and objects; `t()` treats `{`, `}`, `@` and `|` as syntax, `tm()` returns them as they are.
 - The technical `details` stay in English on the Italian pages too.
 - The role and stack are repeated in the `<head>` of `index.html` and `it/index.html` (meta tags, JSON-LD) and in the social images (`scripts/og-preview*.svg`, exported to `public/preview*.png`). Change them together.
-- A long case study has its own page, a real HTML file per language without a router: `work/<slug>/index.html` and `it/work/<slug>/index.html` (their own meta tags, `hreflang` links and the same CSP), the slug in `vite.config.js`, an entry script `src/<slug>.js` that passes the key of its text to `CaseStudy.vue`, both URLs in `public/sitemap.xml` and a social image per language. In `projects`, `page` links to it and replaces `details`.
+- A long case study has its own page, a real HTML file per language without a router: `work/<slug>/index.html` and `it/work/<slug>/index.html` (their own meta tags, `hreflang` links and the same CSP), the slug in `vite.config.js`, a colour if its `mock` is new, an entry script `src/<slug>.js` that passes the key of its text to `CaseStudy.vue`, both URLs in `public/sitemap.xml` and a social image per language. In `projects`, `page` links to it and replaces `details`.
+- `src/data/code.js` has the invented snippets behind the screens of the home page, the same in both languages. `src/highlight.js` colours them and knows only the words they use: add new keywords there.
 - `projects` is written for any reader, HR included. Technical text goes in `details`, closed by default. The screens (`Mock*.vue`) are recreated with invented data.
 - To add or rewrite a case study, use the `case-study` skill.
 
 ## Styling
 
 - Colours are the CSS variables at the top of `src/assets/main.css`. Tailwind maps to them. Update the copies too: `src/plugins/vuetify.js` (light), the Vuetify block in `main.css` (dark) and `public/404.html`.
+- The palette is [gruvbox](https://github.com/morhetz/gruvbox). Each project has its colour, the `.hue-<mock>` classes in `main.css`: `--field` behind the screen, `--handle` for the divider, `--accent2` for text.
+- `CodeReveal.vue` shows a screen with its code behind it. Its opening animation is CSS, so it starts before hydration. It is the only animation of the page: keep it so.
 - Fonts are `var(--serif)` and `var(--sans)`, defined in `src/assets/fonts.css` with fallbacks scaled to the same width. If a font changes, measure its fallbacks again.
 - Tailwind classes take the `tw-` prefix, because unprefixed utilities belong to Vuetify.
 - Dark mode is `data-theme` on `<html>`, for Vuetify too: its theme never changes. The variables switch by themselves, so `dark:` variants are rarely needed.
-- `.page > *` draws the divider and the section number. A new section only has to be a direct child of `PageShell` in `App.vue`, plus a link in `AppBar.vue`.
+- `.page > *` draws the divider and its marks; `.band`, or `--band`, fills the width of the window with a colour. A new section only has to be a direct child of `PageShell` in `App.vue`, plus a link in `AppBar.vue`.
 - Icons are imported one by one from `@mdi/js`; the MDI webfont is not installed.
 
 ## Security

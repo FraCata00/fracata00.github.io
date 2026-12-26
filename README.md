@@ -45,6 +45,7 @@ public/                       # copied as is: 404 page, sitemap, social images
 scripts/                      # prerendering, translation check, sources of the social images
 src/
 ├── data/en.js, it.js         # all the text of the site
+├── data/code.js              # the invented code shown behind the screens
 ├── i18n.js                   # vue-i18n setup
 ├── mountPage.js              # setup shared by all pages
 ├── main.js, App.vue          # the home page
@@ -65,4 +66,4 @@ To change a text, edit it in both `src/data/en.js` and `src/data/it.js`.
 
 ## License
 
-The code is under the [MIT License](LICENSE). The texts are © Francesco Cataldo. The illustration on the home page is from [unDraw](https://undraw.co).
+The code is under the [MIT License](LICENSE). The texts are © Francesco Cataldo. The colours are from [gruvbox](https://github.com/morhetz/gruvbox).

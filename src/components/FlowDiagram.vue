@@ -37,8 +37,8 @@ defineProps({
   padding: 12px 10px;
   border: 1px solid var(--rule);
   border-radius: 8px;
-  background: var(--paper2);
-  font-size: 15px;
+  background: var(--screen);
+  font-size: 0.9375rem;
   line-height: 1.35;
   text-align: center;
 }

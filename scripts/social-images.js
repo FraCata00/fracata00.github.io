@@ -2,7 +2,7 @@
 // the colours of the site; the titles and the code come from src/data/.
 // Run `npm run images`.
 import process from 'node:process'
-import { launch } from 'puppeteer-core'
+import { chromium } from 'playwright'
 import { createServer } from 'vite'
 import * as code from '../src/data/code.js'
 import * as en from '../src/data/en.js'
@@ -60,21 +60,19 @@ function draw(card, lang) {
 
 const server = await createServer({ logLevel: 'warn' })
 await server.listen()
-const browser = await launch({ executablePath: findBrowser() })
+const browser = await chromium.launch({ executablePath: findBrowser() })
 try {
-  const page = await browser.newPage()
-  await page.setViewport({ width: 1200, height: 630 })
-  await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }])
-  await page.goto(server.resolvedUrls.local[0], { waitUntil: 'networkidle0' })
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: 'light' })
+  await page.goto(server.resolvedUrls.local[0], { waitUntil: 'networkidle' })
   for (const card of CARDS) {
     for (const lang of ['en', 'it']) {
       const hue = card.study ? `hue-${en[card.study].mock}` : ''
-      const tall = await page.evaluate(async (html, hue) => {
+      const tall = await page.evaluate(async ([html, hue]) => {
         document.body.className = hue
         document.body.innerHTML = html
         await document.fonts.ready
         return document.querySelector('header').offsetHeight > 330
-      }, draw(card, lang), hue)
+      }, [draw(card, lang), hue])
       const name = card.file + (lang === 'it' ? '-it' : '')
       if (tall) throw new Error(`${name}: the text does not fit`)
       await page.screenshot({ path: `public/${name}.png` })

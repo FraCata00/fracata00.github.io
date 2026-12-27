@@ -53,31 +53,34 @@ export const about = {
 };
 
 export const story = {
-  title: "Chi sono",
-  lede: "Da un PC montato in famiglia al software su cui lavoro oggi, e quello che c'è fuori dal lavoro.",
+  title: "Sono Francesco Cataldo",
+  lede: "Sviluppatore full-stack di Torino, con più di 5 anni di esperienza. Da un PC montato in famiglia al software su cui lavoro oggi, e quello che c'è fuori dal lavoro.",
   chapters: [
     {
       when: "A 7 anni",
       title: "Il primo PC",
-      text: ["L'ho montato con mio papà e mio zio. Il monitor era ancora a tubo catodico."],
+      text: ["L'ho montato con mio papà e mio zio. Il monitor era ancora a tubo catodico. L'informatica mi affascina da allora."],
     },
     {
       when: "In prima superiore",
       title: "Le basi della programmazione",
-      text: ["Le ho viste per la prima volta all'istituto Carlo Grassi, dove ho studiato informatica."],
+      text: ["Le ho viste per la prima volta all'istituto Carlo Grassi, dove ho studiato informatica e reti."],
+      tags: ["C", "Java", "Reti"],
     },
     {
       when: "Dopo il diploma",
       title: "Da lì al lavoro",
-      text: ["Ho frequentato un ITS come Cloud Specialist. Da lì sono arrivato in Spinforward."],
+      text: ["Ho frequentato un ITS come Cloud Specialist. Poi sono entrato in Spinforward con uno stage sul backend, e Python e Django sono diventati i miei strumenti di ogni giorno."],
+      tags: en.story.chapters[2].tags,
     },
     {
       when: "Dal 2024",
       title: "Anni di lavoro, e poi in piedi",
       text: [
-        "La piattaforma per gli interpreti ha richiesto anni di sviluppo con i miei colleghi, e anche di errori.",
+        "La piattaforma per gli interpreti ha richiesto anni di sviluppo con i miei colleghi, e anche di errori. Io ho lavorato soprattutto su fatturazione, prenotazioni e notifiche, dal backend alla web app.",
         "Ho capito che stava in piedi quando sono arrivate le chiamate di emergenza, una dopo l'altra, e il sistema ha retto. È il lavoro di cui vado più fiero.",
       ],
+      tags: en.story.chapters[3].tags,
       page: "work/interpreting-platform/",
     },
     {
@@ -87,7 +90,18 @@ export const story = {
         "Mi piace sapere bene quello che c'è dietro, fino al momento in cui lo vedi. Per questo sono fiero anche della piattaforma di monitoraggio: raccoglie milioni di letture, e continuano ad aumentare.",
         "Lì una volta il miglioramento è stato togliere: cinque indici del database occupavano spazio e nessuna ricerca li usava.",
       ],
+      tags: en.story.chapters[4].tags,
       page: "work/monitoring-platform/",
+    },
+    {
+      when: "Oggi",
+      title: "Stesso schermo, nuovo modo di lavorare",
+      text: [
+        "Uso moltissimo Claude Code e i suoi agenti. Con loro faccio soprattutto l'analista e il code reviewer: studio il problema, decido la strada e rivedo il codice che scrivono.",
+        "Posso farlo perché prima vengono gli anni di esperienza: i pattern di sviluppo, i database, Git, Docker e lo stack che uso ogni giorno in azienda. Senza, non saprei cosa correggere.",
+        "Anche questo sito è fatto così. Le regole che do agli agenti sono nel suo repository, e niente va online finché non faccio io il merge.",
+      ],
+      tags: ["Analisi", "Code review", "Claude Code", "Agenti", "MCP"],
     },
   ],
   music: {
@@ -106,7 +120,7 @@ export const story = {
     text: [
       "Tra il 2025 e il 2026 ho preso 55 voli, quasi tutti verso il Nord Europa, soprattutto per amore.",
       "Per alcuni periodi ho vissuto a Oslo, lavorando da remoto per Spinforward: stessi progetti, stessi colleghi, un po' più di neve.",
-      "A terra ci sono la palestra, la mia Opel Astra GS Line e la musica: classica, o quasi qualsiasi altra cosa, mentre programmo.",
+      "A terra ci sono la palestra e la mia Opel Astra GS Line.",
     ],
     map: "Mappa dell'Europa: scegli una città",
     cities: [

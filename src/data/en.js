@@ -56,41 +56,55 @@ export const about = {
 };
 
 export const story = {
-  title: "About me",
-  lede: "From a PC put together with my family to the software I work on today, and what there is outside work.",
+  title: "I'm Francesco Cataldo",
+  lede: "Full-stack developer in Turin, with 5+ years of experience. From a PC put together with my family to the software I work on today, and what there is outside work.",
   chapters: [
     {
       when: "Age 7",
       title: "The first PC",
-      text: ["I built it with my dad and my uncle. The monitor still had a cathode-ray tube."],
+      text: ["I built it with my dad and my uncle. The monitor still had a cathode-ray tube. I have been fascinated by computers ever since."],
     },
     {
       when: "First year of high school",
       title: "The basics of programming",
-      text: ["I saw them for the first time at the Carlo Grassi technical school, where I studied computer science."],
+      text: ["I first met them at the Carlo Grassi technical school, where I studied computer science and networking."],
+      tags: ["C", "Java", "Networking"],
     },
     {
-      when: "After the diploma",
+      when: "After high school",
       title: "From there to work",
-      text: ["I took a post-diploma course as a Cloud Specialist. From there I came to Spinforward."],
+      text: ["I took a higher technical course as a Cloud Specialist. Then I joined Spinforward as an intern on the backend, and Python and Django became my everyday tools."],
+      tags: ["Python", "Django", "Django REST Framework", "PostgreSQL"],
     },
     {
       when: "Since 2024",
-      title: "Years of work, then it stood",
+      title: "Years of work, until it stood on its own",
       text: [
-        "The platform for interpreters took my colleagues and me years of development, and of mistakes too.",
-        "I knew it could stand on its own when the emergency calls came in, one after the other, and the system held. It is the work I'm most proud of.",
+        "The platform for interpreters took my colleagues and me years of development, and of mistakes too. I worked mostly on billing, bookings and notifications, from the backend to the web app.",
+        "I knew it was ready when the emergency calls came in, one after the other, and the system held. It is the work I'm most proud of.",
       ],
+      tags: ["Django", "PostgreSQL", "Celery", "Redis", "Nuxt", "Vuetify"],
       page: "work/interpreting-platform/",
     },
     {
       when: "Since 2026",
       title: "From the database to the screen",
       text: [
-        "I like to know well what is behind things, up to the moment you see them. That is why I'm proud of the monitoring platform too: it collects millions of readings, and they keep growing.",
+        "I like to know what is behind things, all the way to the moment you see them. That is why I'm proud of the monitoring platform too: it collects millions of readings, and they keep growing.",
         "There, one of the improvements was to take something away: five database indexes were using space, and no search needed them.",
       ],
+      tags: ["Django", "PostgreSQL", "Celery", "Redis"],
       page: "work/monitoring-platform/",
+    },
+    {
+      when: "Today",
+      title: "Same screen, new way of working",
+      text: [
+        "I use Claude Code and its agents a lot. With them I am mostly an analyst and a code reviewer: I study the problem, decide which way to go and review the code they write.",
+        "I can do it because years of experience come first: design patterns, databases, Git, Docker and the stack I use every day at work. Without them I would not know what to correct.",
+        "This site is made this way too. The rules I give the agents are in its repository, and nothing goes online until I merge it.",
+      ],
+      tags: ["Analysis", "Code review", "Claude Code", "Agents", "MCP"],
     },
   ],
   // Songs from Francesco's own playlists, and more by Undergrunn. Link to the songs,
@@ -144,7 +158,7 @@ export const story = {
     text: [
       "Between 2025 and 2026 I took 55 flights, most of them to Northern Europe, mainly for love.",
       "For some periods I lived in Oslo and worked remotely for Spinforward: same projects, same colleagues, a bit more snow.",
-      "On the ground there's the gym, my Opel Astra GS Line and music: classical, or almost anything else, while I code.",
+      "On the ground there's the gym, and my Opel Astra GS Line.",
     ],
     map: "Map of Europe: choose a city",
     cities: [

@@ -30,6 +30,9 @@ const home = '../'
           <div>
             <h2 class="display tw:mb-4">{{ c.title }}</h2>
             <p v-for="p in c.text" :key="p" class="tw:not-first-of-type:mt-4">{{ p }}</p>
+            <ul v-if="c.tags" class="tags" role="list">
+              <li v-for="tag in c.tags" :key="tag">{{ tag }}</li>
+            </ul>
             <v-btn v-if="c.page" class="tw:mt-5" :href="home + c.page" variant="outlined" size="large">{{ t('ui.readCase') }}</v-btn>
           </div>
         </li>
@@ -70,6 +73,9 @@ const home = '../'
 .timeline > li:last-child::after { background: var(--accent); }
 .moment { display: grid; justify-items: end; align-content: start; row-gap: 20px; }
 .when { padding-top: 0.35em; font-size: 1.375rem; font-style: italic; color: var(--accent); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding: 0; list-style: none; }
+.tags li { padding: 3px 10px; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper2); font-size: 0.9375rem; line-height: 1.5; }
 
 @media (max-width: 680px) {
   .timeline { --line: 7px; --dot: 0.4em; }

@@ -3,7 +3,7 @@
 // scale: from the monitor with a tube to an ultrawide. Only decoration.
 defineProps({ step: { type: Number, required: true } })
 
-const SIZES = [[164, 168], [204, 178], [252, 164], [304, 200], [420, 214]]
+const SIZES = [[164, 168], [204, 178], [252, 164], [304, 200], [420, 214], [420, 214]]
 
 // The lines of code: x, y, width, colour.
 const CODE = [
@@ -14,6 +14,15 @@ const CODE = [
   [24, 56, 56, 'text'], [86, 56, 14, 'purple'],
   [12, 70, 30, 'red'], [48, 70, 40, 'aqua'],
 ]
+
+// Four agents at work: the lines each one has written, as width and colour.
+const AGENTS = [
+  [[96, 'text'], [124, 'dim'], [72, 'dim']],
+  [[78, 'text'], [110, 'dim'], [132, 'dim']],
+  [[112, 'text'], [64, 'dim'], [98, 'dim']],
+  [[88, 'text'], [128, 'dim'], [54, 'dim']],
+]
+
 const wave = (mid, height, shift) => Array.from({ length: 27 }, (_, i) =>
   `${290 + i * 4.3},${(mid + height * Math.sin(i / 3.1 + shift) + height * 0.4 * Math.sin(i / 1.3 + shift)).toFixed(1)}`).join(' ')
 </script>
@@ -71,25 +80,35 @@ const wave = (mid, height, shift) => Array.from({ length: 27 }, (_, i) =>
       </g>
     </template>
 
-    <!-- 21:9: the database, the code and the screen side by side -->
+    <!-- 21:9: the database, the code and the screen side by side, then four agents -->
     <template v-else>
       <path class="case" d="M192 182h36v22h-36z" />
       <rect class="case" x="136" y="204" width="148" height="9" rx="4" />
       <rect class="case" width="420" height="188" rx="8" />
       <rect class="glass" x="9" y="9" width="402" height="170" rx="2" />
-      <path class="split" d="M136 9v170M272 9v170" />
-      <g transform="translate(25 30)">
-        <path v-for="y in 6" :key="y" class="split" :d="`M0 ${y * 19}h95`" />
-        <template v-for="y in 7" :key="y">
-          <rect :class="y === 1 ? 'yellow' : 'purple'" :y="(y - 1) * 19" width="14" height="5" rx="2.5" />
-          <rect :class="y === 1 ? 'yellow' : 'text'" x="26" :y="(y - 1) * 19" :width="[30, 24, 32, 20, 28, 34, 22][y - 1]" height="5" rx="2.5" />
-          <rect :class="y === 1 ? 'yellow' : 'dim'" x="70" :y="(y - 1) * 19" :width="[22, 25, 18, 24, 20, 25, 16][y - 1]" height="5" rx="2.5" />
-        </template>
+      <template v-if="step === 5">
+        <path class="split" d="M210 9v170M9 94h402" />
+        <g v-for="(lines, i) in AGENTS" :key="i" :transform="`translate(${27 + (i % 2) * 201} ${26 + (i > 1) * 85})`">
+          <path class="ink" :class="['orange', 'blue', 'green', 'purple'][i]" d="M0 0l5 4-5 4" />
+          <rect v-for="([w, c], n) in lines" :key="n" :class="c" :x="n ? 0 : 14" :y="n * 15 + 1.5" :width="w" height="5" rx="2.5" />
+          <rect :class="['orange', 'blue', 'green', 'purple'][i]" y="45" width="6" height="9" />
+        </g>
+      </template>
+      <template v-else>
+        <path class="split" d="M136 9v170M272 9v170" />
+        <g transform="translate(25 30)">
+          <path v-for="y in 6" :key="y" class="split" :d="`M0 ${y * 19}h95`" />
+          <template v-for="y in 7" :key="y">
+            <rect :class="y === 1 ? 'yellow' : 'purple'" :y="(y - 1) * 19" width="14" height="5" rx="2.5" />
+            <rect :class="y === 1 ? 'yellow' : 'text'" x="26" :y="(y - 1) * 19" :width="[30, 24, 32, 20, 28, 34, 22][y - 1]" height="5" rx="2.5" />
+            <rect :class="y === 1 ? 'yellow' : 'dim'" x="70" :y="(y - 1) * 19" :width="[22, 25, 18, 24, 20, 25, 16][y - 1]" height="5" rx="2.5" />
+          </template>
       </g>
       <g transform="translate(152 52)"><rect v-for="[x, y, w, c] in CODE" :key="`${x} ${y}`" :class="c" :x="x * .92" :y="y" :width="w * .92" height="5" rx="2.5" /></g>
       <polyline class="ink red" :points="wave(54, 9, 0.4)" />
       <polyline class="ink yellow" :points="wave(94, 8, 2.1)" />
       <polyline class="ink blue" :points="wave(134, 9, 3.6)" />
+      </template>
     </template>
   </svg>
 </template>
@@ -105,6 +124,7 @@ svg { display: block; height: auto; }
 .phone { fill: var(--code-bg); }
 .red { --c: #fb4934; }
 .green { --c: #b8bb26; }
+.orange { --c: #fe8019; }
 .yellow { --c: #fabd2f; }
 .blue { --c: #83a598; }
 .purple { --c: #d3869b; }

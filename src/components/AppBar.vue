@@ -1,5 +1,5 @@
 <script setup>
-import { computed, inject, ref, watch, onMounted, onUnmounted } from 'vue'
+import { computed, inject, nextTick, ref, watch, onMounted, onUnmounted } from 'vue'
 import { mdiCheck, mdiDotsHorizontal, mdiGithub, mdiLinkedin, mdiMenu, mdiClose, mdiPasta, mdiWeatherSunny, mdiWeatherNight, mdiThemeLightDark } from '@mdi/js'
 import { useDisplay } from 'vuetify'
 import { useI18n } from 'vue-i18n'
@@ -74,8 +74,12 @@ onMounted(() => {
 
 // Fullscreen mobile menu
 const open = ref(false)
+const menuButton = ref(null)
+const menu = ref(null)
 function onKey(e) {
-  if (e.key === 'Escape') open.value = false
+  if (e.key !== 'Escape') return
+  open.value = false
+  menuButton.value.$el.focus()
 }
 // Above this width the menu button is hidden, so an open menu could not be closed.
 const { mobile } = useDisplay({ mobileBreakpoint: 861 })
@@ -91,7 +95,11 @@ function setBackground(isOpen) {
 }
 watch(open, (isOpen) => {
   setBackground(isOpen)
-  if (isOpen) window.addEventListener('keydown', onKey)
+  if (isOpen) {
+    window.addEventListener('keydown', onKey)
+    // The menu is at the end of the document, far from its button.
+    nextTick(() => menu.value?.querySelector('a').focus())
+  }
   else window.removeEventListener('keydown', onKey)
 })
 onUnmounted(() => {
@@ -129,17 +137,22 @@ onUnmounted(() => {
           <v-btn v-bind="activator" class="options-btn" :icon="mdiDotsHorizontal" variant="text" color="primary"
             :aria-label="t('ui.options')" />
         </template>
-        <v-list class="options" density="compact" width="13.5rem">
-          <v-list-subheader>{{ t('ui.theme.title') }}</v-list-subheader>
-          <v-list-item v-for="m in themeCycle" :key="m" :title="t(`ui.theme.${m}`)" :prepend-icon="themeIcons[m]"
-            :append-icon="mode === m ? mdiCheck : undefined" :aria-current="mode === m ? 'true' : undefined"
-            @click="setMode(m)" />
-          <v-list-subheader>{{ t('ui.profiles') }}</v-list-subheader>
-          <v-list-item title="LinkedIn" :prepend-icon="mdiLinkedin" :href="profile.linkedin" target="_blank" rel="noopener" />
-          <v-list-item title="GitHub" :prepend-icon="mdiGithub" :href="profile.github" target="_blank" rel="noopener" />
+        <!-- The roles of a menu: those of v-list are for a list, which cannot contain these items. -->
+        <v-list class="options" density="compact" width="13.5rem" role="menu" :aria-label="t('ui.menu.label')">
+          <div role="group" :aria-label="t('ui.theme.title')">
+            <v-list-subheader aria-hidden="true">{{ t('ui.theme.title') }}</v-list-subheader>
+            <v-list-item v-for="m in themeCycle" :key="m" :title="t(`ui.theme.${m}`)" :prepend-icon="themeIcons[m]"
+              :append-icon="mode === m ? mdiCheck : undefined" role="menuitemradio" :aria-checked="mode === m"
+              @click="setMode(m)" />
+          </div>
+          <div role="group" :aria-label="t('ui.profiles')">
+            <v-list-subheader aria-hidden="true">{{ t('ui.profiles') }}</v-list-subheader>
+            <v-list-item title="LinkedIn" :prepend-icon="mdiLinkedin" :href="profile.linkedin" target="_blank" rel="noopener" role="menuitem" />
+            <v-list-item title="GitHub" :prepend-icon="mdiGithub" :href="profile.github" target="_blank" rel="noopener" role="menuitem" />
+          </div>
         </v-list>
       </v-menu>
-      <v-btn class="menu-btn" :icon="open ? mdiClose : mdiMenu" variant="text" color="primary"
+      <v-btn ref="menuButton" class="menu-btn" :icon="open ? mdiClose : mdiMenu" variant="text" color="primary"
         :aria-label="open ? t('ui.menu.close') : t('ui.menu.open')" :aria-expanded="open" @click="open = !open" />
     </v-container>
   </v-app-bar>
@@ -153,6 +166,7 @@ onUnmounted(() => {
     >
       <div
         v-if="open"
+        ref="menu"
         role="dialog"
         :aria-label="t('ui.menu.label')"
         class="tw:fixed tw:inset-0 tw:z-[2400] tw:flex tw:flex-col tw:overflow-y-auto tw:bg-paper tw:font-sans tw:px-[calc((100vw-var(--frame))/2+var(--pad))] tw:pt-[62px] tw:pb-[calc(26px+env(safe-area-inset-bottom))]"
@@ -272,6 +286,8 @@ onUnmounted(() => {
 .options :deep(.v-list-item) { min-height: 44px; color: var(--ink); text-decoration: none; }
 .options :deep(.v-list-item-title) { font-size: 0.9375rem; text-transform: capitalize; }
 .options :deep(.v-list-item[href] .v-list-item-title) { text-transform: none; }
+/* Inside the item: the menu cuts what is outside. */
+.options :deep(.v-list-item:focus-visible) { outline-offset: -3px; }
 .options :deep(.v-icon) { color: var(--accent); opacity: 1; font-size: 1.25rem; }
 .options :deep(.v-list-subheader) { min-height: 30px; font-size: 0.8125rem; color: var(--ink-soft); opacity: 1; }
 

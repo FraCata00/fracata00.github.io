@@ -1,0 +1,63 @@
+# /// script
+# dependencies = ["pyshp", "shapely"]
+# ///
+"""Writes src/data/comuni.json, the map of work/italian-places/.
+
+The municipalities come from the public API, so from the package itself. Their
+position comes from the boundaries of ISTAT (CC BY 4.0), which the package does not
+have: https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/
+
+    uv run scripts/comuni.py <folder of the unzipped boundaries>
+"""
+
+import json
+import sys
+from pathlib import Path
+from urllib.request import urlopen
+
+import shapefile
+from shapely.geometry import shape
+
+API = "https://djangoistat.koyeb.app/comuni_italiani/"
+HEIGHT = 1000
+
+
+def read(path):
+    results, url = [], f"{API}{path}/?page_size=500"
+    while url:
+        with urlopen(url) as response:
+            page = json.load(response)
+        results += page["results"]
+        url = page["next"]
+    return results
+
+
+[file] = Path(sys.argv[1]).rglob("Com*.shp")
+points = {}
+for item in shapefile.Reader(file, encoding="utf-8").iterShapeRecords():
+    point = shape(item.shape).representative_point()
+    points[item.record["PRO_COM_T"]] = (point.x, point.y)
+
+left, top = min(x for x, _ in points.values()), max(y for _, y in points.values())
+scale = HEIGHT / (top - min(y for _, y in points.values()))
+
+regions = sorted(read("regioni"), key=lambda r: r["code"])
+provinces = {}
+for region in regions:
+    for p in region["provinces"]:
+        provinces[p["code"]] = {
+            "name": p["denomination"], "sign": p["auto_code"], "code": p["code"],
+            "region": region["denomination"], "area": region["geographic_partition"], "comuni": [],
+        }
+
+for comune in sorted(read("comuni"), key=lambda c: c["code"]):
+    x, y = points.pop(comune["code"])
+    assert int(comune["code"][3:]) == comune["progressive"], comune
+    provinces[comune["province"]["code"]]["comuni"].append(
+        [comune["denomination"], comune["code"], round((x - left) * scale), round((top - y) * scale)]
+    )
+assert not points, points
+
+target = Path(__file__).parent.parent / "src/data/comuni.json"
+target.write_text(json.dumps(list(provinces.values()), ensure_ascii=False, separators=(",", ":")) + "\n")
+print(sum(len(p["comuni"]) for p in provinces.values()), "municipalities,", target.stat().st_size // 1024, "kB")

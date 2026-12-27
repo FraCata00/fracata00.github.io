@@ -135,19 +135,19 @@ onUnmounted(() => {
 
   <Teleport to="body">
     <Transition
-      enter-active-class="tw-transition-opacity tw-duration-300 tw-ease-out motion-reduce:tw-transition-none"
-      enter-from-class="tw-opacity-0"
-      leave-active-class="tw-transition-opacity tw-duration-200 tw-ease-in motion-reduce:tw-transition-none"
-      leave-to-class="tw-opacity-0"
+      enter-active-class="tw:transition-opacity tw:duration-300 tw:ease-out tw:motion-reduce:transition-none"
+      enter-from-class="tw:opacity-0"
+      leave-active-class="tw:transition-opacity tw:duration-200 tw:ease-in tw:motion-reduce:transition-none"
+      leave-to-class="tw:opacity-0"
     >
       <div
         v-if="open"
         role="dialog"
         :aria-label="t('ui.menu.label')"
-        class="tw-fixed tw-inset-0 tw-z-[2400] tw-flex tw-flex-col tw-overflow-y-auto tw-bg-paper tw-font-sans tw-px-[calc((100vw-var(--frame))/2+var(--pad))] tw-pt-[62px] tw-pb-[calc(26px+env(safe-area-inset-bottom))]"
+        class="tw:fixed tw:inset-0 tw:z-[2400] tw:flex tw:flex-col tw:overflow-y-auto tw:bg-paper tw:font-sans tw:px-[calc((100vw-var(--frame))/2+var(--pad))] tw:pt-[62px] tw:pb-[calc(26px+env(safe-area-inset-bottom))]"
       >
         <nav
-          class="tw-flex tw-flex-1 tw-flex-col tw-justify-center tw-gap-0.5 tw-py-[18px]"
+          class="tw:flex tw:flex-1 tw:flex-col tw:justify-center tw:gap-0.5 tw:py-[18px]"
           :aria-label="t('ui.nav.label')"
         >
           <a
@@ -155,8 +155,8 @@ onUnmounted(() => {
             :key="item.href"
             :href="item.href"
             :style="{ animationDelay: `${i * 60 + 90}ms` }"
-            class="tw-flex tw-animate-menu-rise tw-items-baseline tw-gap-4 tw-border-0 tw-border-b tw-border-solid tw-border-rule-soft tw-py-2.5 tw-font-serif tw-text-[clamp(2rem,1rem+7vw,3.25rem)] tw-font-medium tw-leading-[1.06] tw-tracking-[-0.02em] tw-no-underline tw-transition-[color,padding] tw-duration-200 hover:tw-pl-2 hover:tw-text-accent active:tw-pl-2 active:tw-text-accent motion-reduce:tw-animate-none"
-            :class="activeId === item.id ? 'tw-text-accent tw-pl-2' : 'tw-text-ink'"
+            class="tw:flex tw:animate-menu-rise tw:items-baseline tw:gap-4 tw:border-b tw:border-rule-soft tw:py-2.5 tw:font-serif tw:text-[clamp(2rem,1rem+7vw,3.25rem)] tw:font-medium tw:leading-[1.06] tw:tracking-[-0.02em] tw:transition-[color,padding] tw:duration-200 tw:hover:pl-2 tw:hover:text-accent tw:active:pl-2 tw:active:text-accent tw:motion-reduce:animate-none"
+            :class="activeId === item.id ? 'tw:text-accent tw:pl-2' : 'tw:text-ink'"
             :aria-current="activeId === item.id ? 'true' : undefined"
             @click="open = false"
           >
@@ -164,13 +164,13 @@ onUnmounted(() => {
           </a>
         </nav>
 
-        <div class="tw-flex tw-items-center tw-gap-1 tw-border-0 tw-border-t tw-border-solid tw-border-rule tw-pt-[14px]">
+        <div class="tw:flex tw:items-center tw:gap-1 tw:border-t tw:border-rule tw:pt-[14px]">
           <v-btn :icon="themeIcon" variant="text" color="primary"
             :aria-label="`${t('ui.theme.label')} ${themeLabel}`" @click="cycleMode" />
-          <span class="tw-text-[0.9375rem] tw-capitalize tw-text-ink-soft">
+          <span class="tw:text-[0.9375rem] tw:capitalize tw:text-ink-soft">
             {{ themeLabel }}
           </span>
-          <span class="tw-flex-1" />
+          <span class="tw:flex-1" />
           <v-btn :icon="mdiLinkedin" variant="text" color="primary" :href="profile.linkedin" target="_blank"
             rel="noopener" aria-label="LinkedIn" />
           <v-btn :icon="mdiGithub" variant="text" color="primary" :href="profile.github" target="_blank"

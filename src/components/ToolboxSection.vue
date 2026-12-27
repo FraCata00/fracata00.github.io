@@ -7,24 +7,13 @@ const { t, tm } = useI18n()
 <template>
   <section id="toolbox" class="band">
     <h2 class="display">{{ t('ui.sections.toolbox') }}</h2>
-    <div class="groups">
+    <div class="tw:mt-6.5 tw:grid tw:grid-cols-2 tw:gap-x-7 tw:gap-y-8 tw:min-[769px]:grid-cols-4">
       <div v-for="g in tm('toolbox')" :key="g.h">
-        <h3>{{ g.h }}</h3>
-        <ul>
-          <li v-for="tool in g.items" :key="tool">{{ tool }}</li>
+        <h3 class="tw:pb-2 tw:text-[1.0625rem] tw:font-semibold">{{ g.h }}</h3>
+        <ul class="tw:list-none">
+          <li v-for="tool in g.items" :key="tool" class="tw:border-t tw:border-rule tw:py-1.5 tw:text-[1rem] tw:wrap-anywhere">{{ tool }}</li>
         </ul>
       </div>
     </div>
   </section>
 </template>
-
-<style scoped>
-.groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 28px; margin-top: 26px; }
-h3 { font-size: 1.0625rem; font-weight: 600; padding-bottom: 8px; }
-ul { list-style: none; }
-li { padding: 6px 0; border-top: 1px solid var(--rule); font-size: 1rem; overflow-wrap: anywhere; }
-
-@media (max-width: 768px) {
-  .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-</style>

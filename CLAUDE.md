@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind 3, Vite) in plain JavaScript, served by GitHub Pages. Pushing to `main` deploys it.
+Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind 4, Vite) in plain JavaScript, served by GitHub Pages. Pushing to `main` deploys it.
 
 ## Checks
 
@@ -29,7 +29,8 @@ Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind
 ## Styling
 
 - The colours are [gruvbox](https://github.com/morhetz/gruvbox), on an ivory background in the light theme, as CSS variables at the top of `src/assets/main.css`. If you change one, update its copies: `src/plugins/vuetify.js` (light), the Vuetify block in `main.css` (dark), `public/404.html`, `public/favicon.svg` and the `theme-color` of every HTML page.
-- Vuetify's utility classes (`d-flex`, `mt-3`, `text-center`) are not loaded, because they were most of the CSS. Use the component's own styles.
+- Vuetify's utility classes (`d-flex`, `mt-3`, `text-center`) are not loaded, because they were most of the CSS: use the Tailwind ones, with the prefix (`tw:flex`, `tw:hover:underline`).
+- Tailwind is for layout, spacing and simple text. Its colours and fonts are the variables of `main.css`, listed there under `@theme`. Keep in the `<style>` of the component what is long or unusual as a class: animations, pseudo-elements, changes to Vuetify, states of a parent. That CSS wins over the classes, so do not set the same property in both.
 - Keep the colours calm. Each project has its own, in the `.hue-<mock>` classes. Orange (`--accent`) is for the brand, the navigation and the contacts.
 - Everything stays inside the page column. Only a background colour (`.band`) fills the window.
 - The opening of `CodeReveal.vue` is the only animation that starts by itself. Do not add others.

@@ -10,17 +10,20 @@ const { t, tm } = useI18n()
       <template #em><em>{{ t('ui.talk.em') }}</em></template>
     </i18n-t>
 
-    <div class="links">
-      <a v-for="l in tm('contacts')" :key="l.label" :href="l.href" :target="l.href.startsWith('http') ? '_blank' : undefined" rel="noopener" class="contact-link">
-        <span class="lab">{{ l.kind }}</span>
+    <div class="tw:mt-3 tw:grid tw:grid-cols-1 tw:gap-6 tw:min-[600px]:grid-cols-2">
+      <a
+        v-for="l in tm('contacts')" :key="l.label" :href="l.href" :target="l.href.startsWith('http') ? '_blank' : undefined" rel="noopener"
+        class="tw:flex tw:flex-wrap tw:gap-x-3.5 tw:border-b tw:border-rule tw:py-3 tw:text-[1.0625rem] tw:wrap-anywhere tw:text-inherit tw:hover:border-current tw:hover:no-underline"
+      >
+        <span class="tw:min-w-[76px]">{{ l.kind }}</span>
         <span>{{ l.label }}</span>
       </a>
     </div>
 
-    <div class="colophon">
+    <div class="tw:mt-12 tw:flex tw:flex-wrap tw:justify-between tw:gap-x-5 tw:gap-y-1.5 tw:text-[0.875rem]">
       <span v-for="c in tm('ui.colophon')" :key="c">{{ c }}</span>
     </div>
-    <p class="rights">{{ t('realScreens.rights') }}</p>
+    <p class="tw:mt-2.5 tw:text-[0.875rem]">{{ t('realScreens.rights') }}</p>
   </footer>
 </template>
 
@@ -30,19 +33,9 @@ const { t, tm } = useI18n()
 .foot::after { display: none; }
 [data-theme="dark"] .foot { --accent: #fe8019; }
 .foot-title { overflow-wrap: anywhere; font-size: clamp(3rem, 1.5rem + 6vw, 6rem); margin-bottom: 20px; }
-.links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 12px; }
-.contact-link { display: flex; flex-wrap: wrap; gap: 0 14px; padding: 12px 0; border-bottom: 1px solid var(--rule); color: inherit; font-size: 1.0625rem; overflow-wrap: anywhere; }
-.contact-link:hover { border-color: currentColor; text-decoration: none; }
-.lab { min-width: 76px; }
-.colophon { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; margin-top: 48px; font-size: 0.875rem; }
-
-.rights { margin-top: 10px; font-size: 0.875rem; }
 
 /* Room for the back-to-top button. */
 @media (max-width: 1100px) {
   .foot { padding-bottom: 88px; }
-}
-@media (max-width: 599px) {
-  .links { grid-template-columns: minmax(0, 1fr); }
 }
 </style>

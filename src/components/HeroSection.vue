@@ -14,14 +14,14 @@ const profile = tm('profile')
     <i18n-t keypath="hero.title" tag="h1" class="display" scope="global">
       <template #em><em>{{ t('hero.em') }}</em></template>
     </i18n-t>
-    <div class="intro">
+    <div class="tw:mt-5.5 tw:mb-[clamp(24px,3vw,40px)] tw:grid tw:grid-cols-1 tw:items-end tw:gap-x-14 tw:gap-y-5 tw:min-[861px]:grid-cols-[1.5fr_1fr]">
       <p class="lede">
         {{ t('hero.lede') }}
         <i18n-t keypath="hero.now" scope="global">
-          <template #company><a :href="profile.companyUrl" target="_blank" rel="noopener">{{ profile.company }}</a></template>
+          <template #company><a class="tw:underline" :href="profile.companyUrl" target="_blank" rel="noopener">{{ profile.company }}</a></template>
         </i18n-t>
       </p>
-      <div class="actions">
+      <div class="tw:flex tw:flex-wrap tw:gap-3 tw:min-[861px]:justify-end">
         <v-btn :href="`mailto:${profile.email}`" color="primary" variant="flat" size="large" :prepend-icon="mdiEmailOutline">
           {{ t('hero.email') }}
         </v-btn>
@@ -34,7 +34,7 @@ const profile = tm('profile')
     <CodeReveal hero :code="heroCode" :label="t('hero.slider')">
       <HeroChart />
       <template #caption>
-        <p class="drag">{{ t('hero.drag') }}</p>
+        <p class="tw:text-[0.9688rem] tw:font-semibold tw:text-ink">{{ t('hero.drag') }}</p>
         <p>{{ t('hero.note') }}</p>
       </template>
     </CodeReveal>
@@ -45,13 +45,4 @@ const profile = tm('profile')
 header { padding: clamp(28px, 4.4vw, 60px) 0 14px; }
 h1 { font-size: clamp(2.0625rem, 1.0625rem + 4.3vw, 4.5rem); line-height: 1.04; text-wrap: balance; }
 h1 em { white-space: nowrap; }
-.intro { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px 56px; align-items: end; margin: 22px 0 clamp(24px, 3vw, 40px); }
-.lede a { text-decoration: underline; }
-.actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 12px; }
-.drag { color: var(--ink); font-size: 0.9688rem; font-weight: 600; }
-
-@media (max-width: 860px) {
-  .intro { grid-template-columns: minmax(0, 1fr); }
-  .actions { justify-content: start; }
-}
 </style>

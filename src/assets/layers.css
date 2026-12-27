@@ -1,6 +1,7 @@
 /* Cascade order, loaded before any other stylesheet. Vuetify 4 lives in its
-   own layers; app-reset sits below them, unlayered app CSS always wins. */
-@layer app-reset, vuetify-core, vuetify-components, vuetify-overrides, vuetify-utilities, vuetify-final;
+   own layers; app-reset sits below them. Above them come the rules of the site for
+   plain elements, then the classes of Tailwind, then all the CSS without a layer. */
+@layer app-reset, vuetify-core, vuetify-components, vuetify-overrides, vuetify-utilities, vuetify-final, base, utilities;
 
 /* Vuetify 4 no longer clears the browser's default margins and padding. */
 @layer app-reset {

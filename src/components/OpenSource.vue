@@ -8,15 +8,16 @@ const { t, tm } = useI18n()
 <template>
   <section id="oss" class="band">
     <h2 class="display">{{ t('ui.sections.openSource') }}</h2>
-    <article v-for="o in tm('openSource')" :key="o.title">
+    <article v-for="o in tm('openSource')" :key="o.title" class="tw:mt-6.5 tw:grid tw:grid-cols-1 tw:gap-x-14 tw:gap-y-3.5 tw:min-[769px]:grid-cols-[1fr_1.35fr]">
       <div>
-        <h3>{{ o.title }}</h3>
-        <p class="tagline">{{ keepDots(o.tagline) }}</p>
+        <h3 class="tw:text-xl/[1.3] tw:font-semibold">{{ o.title }}</h3>
+        <p class="tw:font-medium tw:text-accent2">{{ keepDots(o.tagline) }}</p>
       </div>
       <div>
         <p>{{ o.text }}</p>
-        <code v-if="o.install">{{ o.install }}</code>
-        <div v-if="o.actions" class="actions">
+        <!-- On the narrowest phones, two lines are easier to read than a scroll. -->
+        <code v-if="o.install" class="tw:mt-4 tw:block tw:overflow-x-auto tw:border-0 tw:bg-code-bg tw:px-4 tw:py-3 tw:text-[0.9375rem] tw:whitespace-pre tw:text-code-fg tw:max-[769px]:text-[0.7812rem] tw:max-[381px]:whitespace-pre-wrap">{{ o.install }}</code>
+        <div v-if="o.actions" class="tw:mt-5 tw:flex tw:flex-wrap tw:gap-3">
           <v-btn v-for="a in o.actions" :key="a.label" :href="a.href" target="_blank" rel="noopener" variant="outlined"
             size="large" :prepend-icon="a.icon">
             {{ a.label }}
@@ -26,20 +27,3 @@ const { t, tm } = useI18n()
     </article>
   </section>
 </template>
-
-<style scoped>
-article { display: grid; grid-template-columns: 1fr 1.35fr; gap: 14px 56px; margin-top: 26px; }
-h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
-.tagline { color: var(--accent2); font-weight: 500; }
-code { display: block; margin-top: 16px; padding: 12px 16px; overflow-x: auto; white-space: pre; font-size: 0.9375rem; background: var(--code-bg); color: var(--code-fg); border: 0; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
-
-@media (max-width: 768px) {
-  article { grid-template-columns: minmax(0, 1fr); }
-  code { font-size: 0.7812rem; }
-}
-/* Too narrow for one line: two are easier to read than a scroll. */
-@media (max-width: 380px) {
-  code { white-space: pre-wrap; }
-}
-</style>

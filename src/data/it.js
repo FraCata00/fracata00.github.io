@@ -48,7 +48,7 @@ export const hero = {
 };
 
 export const about = {
-  text: "Il mio primo PC l'ho montato a 7 anni, con mio papà e mio zio. Oggi mi piace seguire le cose dal database allo schermo. Lavoro in Spinforward, su software che le persone usano ogni giorno.",
+  text: "Il mio primo PC l'ho montato a 7 anni, con mio papà e mio zio. Oggi mi piace seguire le cose dal database allo schermo. Lavoro in Spinforward, su software che le persone usano ogni giorno. Uso molto Claude Code e i suoi agenti: io studio il problema, decido la strada e rivedo il codice.",
   more: "Leggi la mia storia",
 };
 
@@ -512,7 +512,7 @@ export const realScreens = {
 
 export const toolbox = [
   { h: "Backend", items: en.toolbox[0].items },
-  { h: "Dati", items: ["PostgreSQL", "Indici parziali", "EXPLAIN", "json_agg / orjson", "NumPy", "faster-whisper / Ollama"] },
+  { h: "Dati", items: en.toolbox[1].items },
   { h: "Web e mobile", items: en.toolbox[2].items },
   { h: "Test e rilascio", items: en.toolbox[3].items },
 ];

@@ -51,7 +51,7 @@ export const hero = {
 
 // The short version on the home page, and the whole story in about/.
 export const about = {
-  text: "I built my first PC at 7, with my dad and my uncle. Today I like to follow things from the database to the screen. I work at Spinforward, on software that people use every day.",
+  text: "I built my first PC at 7, with my dad and my uncle. Today I like to follow things from the database to the screen. I work at Spinforward, on software that people use every day. I use Claude Code and its agents a lot: I study the problem, decide which way to go and review the code.",
   more: "Read my story",
 };
 
@@ -735,7 +735,6 @@ export const toolbox = [
       "Django REST Framework",
       "Celery",
       "Redis",
-      "django-filter",
       "FastAPI",
     ],
   },
@@ -743,9 +742,6 @@ export const toolbox = [
     h: "Data",
     items: [
       "PostgreSQL",
-      "Partial indexes",
-      "EXPLAIN",
-      "json_agg / orjson",
       "NumPy",
       "faster-whisper / Ollama",
     ],
@@ -758,10 +754,11 @@ export const toolbox = [
     h: "Test & ship",
     items: [
       "pytest",
-      "factory_boy",
       "GitLab CI/CD",
       "Docker / Swarm",
       "Traefik · Gunicorn",
+      "Git",
+      "Claude Code",
     ],
   },
 ];

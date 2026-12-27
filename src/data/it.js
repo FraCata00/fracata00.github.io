@@ -461,6 +461,7 @@ export const italianPlaces = {
   search: {
     label: "Cerca un comune",
     placeholder: "Scrivi un nome",
+    clear: "Cancella la ricerca",
     tries: en.italianPlaces.search.tries,
     hint: "Molti nomi dicono da dove vengono: «ate» è soprattutto in Lombardia.",
     all: "{n} comuni, un punto per ognuno",

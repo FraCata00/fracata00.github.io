@@ -695,6 +695,7 @@ export const italianPlaces = {
   search: {
     label: "Search a municipality",
     placeholder: "Type a name",
+    clear: "Clear the search",
     tries: ["roma", "ate", "ago", "asco", "engo"],
     hint: "Many names tell you where they are: “ate” is mostly in Lombardy.",
     all: "{n} municipalities, one dot each",

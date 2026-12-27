@@ -1,4 +1,5 @@
 <script setup>
+import { mdiClose } from '@mdi/js'
 import { computed, onMounted, ref, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import CaseStudy from './CaseStudy.vue'
@@ -85,7 +86,14 @@ const answer = computed(() => {
 
         <div class="search">
           <label for="places-search">{{ study.search.label }}</label>
-          <input id="places-search" :value="query" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" :placeholder="study.search.placeholder" @input="search($event.target.value)">
+          <v-text-field id="places-search" type="search" class="field-search" :model-value="query" :placeholder="study.search.placeholder"
+            variant="outlined" color="var(--accent2)" base-color="var(--accent2)" hide-details clearable persistent-clear
+            autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" @update:model-value="search($event ?? '')">
+            <!-- The one of Vuetify has an English label and cannot be reached with the keyboard. -->
+            <template #clear="{ props: clear }">
+              <button v-bind="clear" type="button" class="clear" tabindex="0" :aria-label="study.search.clear"><v-icon :icon="mdiClose" /></button>
+            </template>
+          </v-text-field>
           <div class="tries">
             <button v-for="w in study.search.tries" :key="w" type="button" :aria-pressed="query === w" @click="search(query === w ? '' : w)">{{ w }}</button>
           </div>
@@ -166,9 +174,13 @@ Import completato.</pre>
 h1 { font-size: clamp(2.0625rem, 1.0625rem + 4.3vw, 3.5rem); line-height: 1.04; text-wrap: balance; }
 
 label { display: block; margin-bottom: 6px; font-weight: 600; }
-input { width: 100%; padding: 10px 16px; border: 2px solid var(--accent2); border-radius: 8px; background: var(--screen); color: var(--ink); font-size: 1.25rem; line-height: 1.5; caret-color: var(--accent2); }
-input::placeholder { color: var(--ink-soft); opacity: 1; }
-input:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent2) 35%, transparent); outline-offset: 0; }
+.field-search :deep(.v-field__outline) { --v-field-border-width: 2px; --v-field-border-opacity: 1; }
+.field-search :deep(.v-field) { border-radius: 8px; background: var(--screen); color: var(--ink); font-size: 1.25rem; }
+.field-search :deep(.v-field--focused) { outline: 3px solid color-mix(in srgb, var(--accent2) 35%, transparent); }
+.field-search :deep(input) { opacity: 1; caret-color: var(--accent2); }
+.field-search :deep(input::placeholder) { color: var(--ink-soft); opacity: 1; }
+.clear { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; border: 0; background: none; color: var(--ink-soft); cursor: pointer; }
+.clear:hover { color: var(--accent2); }
 .tries { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .tries button { min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 8px; background: none; color: var(--ink); cursor: pointer; transition: border-color 0.2s; }
 .tries button:hover { border-color: var(--accent2); }

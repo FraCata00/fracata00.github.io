@@ -1,5 +1,5 @@
 <script setup>
-import { mdiClose } from '@mdi/js'
+import { mdiClose, mdiOpenInNew } from '@mdi/js'
 import { computed, onMounted, ref, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import CaseStudy from './CaseStudy.vue'
@@ -122,21 +122,23 @@ $ python manage.py import_istat_data
     <template #after-decisions>
       <section>
         <h2 class="display">{{ study.api.title }}</h2>
-        <p>{{ study.api.text }}</p>
-        <div class="field api">
-          <a :href="API" target="_blank" rel="noopener">
-            <span>/comuni_italiani</span><span>/comuni/</span><span>?search=<mark>roma</mark></span>
-          </a>
-          <pre tabindex="0">{
-  "denomination": "<mark>Roma</mark>",
-  "code": "058091",
-  "province": {
-    "denomination": "Roma",
-    "auto_code": "RM"
+        <div class="api">
+          <p>{{ study.api.text }}</p>
+          <div>
+            <div class="call">
+              <a :href="API" target="_blank" rel="noopener"><b>GET</b> /comuni_italiani/comuni/<span>?search=<b>roma</b></span><v-icon :icon="mdiOpenInNew" size="18" /></a>
+              <pre tabindex="0">{
+  <span class="tt">"denomination"</span>: <span class="ts">"Roma"</span>,
+  <span class="tt">"code"</span>: <span class="ts">"058091"</span>,
+  <span class="tt">"province"</span>: {
+    <span class="tt">"denomination"</span>: <span class="ts">"Roma"</span>,
+    <span class="tt">"auto_code"</span>: <span class="ts">"RM"</span>
   }
 }</pre>
+            </div>
+            <p class="small">{{ study.api.note }}</p>
+          </div>
         </div>
-        <p class="small">{{ study.api.note }}</p>
       </section>
     </template>
   </CaseStudy>
@@ -182,13 +184,14 @@ pre { overflow-x: auto; padding: 18px 20px; border-radius: 10px; background: var
 
 h2 { margin-bottom: 32px; }
 .claim { font-size: clamp(1.1875rem, 2.4vw, 1.5rem); font-weight: 500; line-height: 1.4; }
-/* The address and its answer, on the colour of the project. */
-.api { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 28px clamp(28px, 5vw, 4rem); align-items: center; margin-top: 28px; color: #fbf1c7; font-family: 'JetBrains Mono', monospace; font-variant-ligatures: none; }
-.api a { color: inherit; font-size: clamp(1.25rem, 3.4vw, 2.25rem); line-height: 1.5; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
-.api a:hover { text-decoration-thickness: 3px; }
-.api span { display: block; }
-.api pre { padding: 0; border-radius: 0; background: none; color: inherit; font-size: clamp(0.8125rem, 1.4vw, 1rem); }
-.api mark { background: none; color: #fabd2f; }
+.api { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 24px clamp(28px, 5vw, 4rem); }
+/* The address and, under it, its answer. */
+.call { overflow: hidden; border-radius: 10px; background: var(--code-bg); }
+.call a { display: block; position: relative; padding: 14px 48px 14px 20px; border-bottom: 1px solid #3c3836; color: var(--code-fg); font: 0.8438rem/1.65 'JetBrains Mono', monospace; font-variant-ligatures: none; text-decoration: none; }
+.call a:hover { background: #282828; }
+.call a span { display: inline-block; }
+.call b { color: #b8bb26; font-weight: 400; }
+.call .v-icon { position: absolute; top: 16px; right: 18px; color: #a89984; }
 .package { max-width: 40rem; margin-top: 24px; }
 .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 24px clamp(28px, 5vw, 4rem); margin-top: 24px; }
 .apps dt { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; line-height: 1.2; text-wrap: balance; }
@@ -204,5 +207,6 @@ h2 { margin-bottom: 32px; }
 }
 @media (max-width: 600px) {
   pre { padding: 14px; font-size: 0.8125rem; }
+  .call a { padding-left: 14px; font-size: 0.8125rem; }
 }
 </style>

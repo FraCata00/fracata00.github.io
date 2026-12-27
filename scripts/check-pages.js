@@ -1,19 +1,28 @@
-// Opens every page of dist/ in a browser and fails if something is wrong:
+// Opens every page of dist/ in Chrome and in WebKit, the engine of Safari, or in the
+// browsers listed in ENGINES. It fails if something is wrong:
 // console messages, accessibility and contrast (axe), content outside the page
 // column. Run it after `npm run build`. Screenshots go in .screenshots/.
 //
-//   npm run check                 every page
-//   npm run check -- it/work      only the paths that contain this text
+//   npx playwright install webkit   once, and after an update of Playwright
+//   npm run check                   every page
+//   npm run check -- it/work        only the paths that contain this text
 import { globSync, mkdirSync, rmSync } from 'node:fs'
 import { availableParallelism } from 'node:os'
 import process from 'node:process'
 import axe from 'axe-core'
-import { launch } from 'puppeteer-core'
+import { chromium, firefox, webkit } from 'playwright'
 import { preview } from 'vite'
 import { findBrowser } from './browser.js'
 
 const SHOTS = '.screenshots'
-const SIZES = [[1280, 800], [820, 1180], [390, 844], [320, 640]]
+const COMPUTER = [1280, 800]
+const PHONE = [390, 844]
+const BROWSERS = [
+  { engine: 'chrome', open: () => chromium.launch({ executablePath: findBrowser() }), sizes: [COMPUTER, [820, 1180], PHONE, [320, 640]] },
+  { engine: 'webkit', open: () => webkit.launch(), sizes: [COMPUTER, PHONE] },
+  { engine: 'firefox', open: () => firefox.launch(), sizes: [COMPUTER, PHONE] },
+]
+const ENGINES = (process.env.ENGINES ?? 'chrome,webkit').split(',')
 
 // axe cannot measure a text over a pseudo-element, a gradient or another layer.
 // This gives the blocks of the page a plain background instead of the one on
@@ -45,21 +54,16 @@ function outsideColumn() {
     .map(e => `${e.tagName.toLowerCase()}.${e.classList[0] ?? ''}`)
 }
 
-async function check(path, theme, [width, height]) {
-  const name = `${path.replaceAll('/', '_') || 'home_'}${theme}-${width}`
+async function check(browser, engine, path, theme, [width, height]) {
+  const name = `${path.replaceAll('/', '_') || 'home_'}${theme}-${width}-${engine}`
   const report = text => problems.push(`${name}: ${text}`)
   // Its own context, so that it is a window and not a tab in the background.
-  const context = await browser.createBrowserContext()
+  const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme, reducedMotion: 'reduce' })
   const page = await context.newPage()
   page.on('console', m => report(`console: ${m.text()}`))
   page.on('pageerror', e => report(`error: ${e.message}`))
 
-  await page.emulateMediaFeatures([
-    { name: 'prefers-color-scheme', value: theme },
-    { name: 'prefers-reduced-motion', value: 'reduce' },
-  ])
-  await page.setViewport({ width, height })
-  await page.goto(server.resolvedUrls.local[0] + path, { waitUntil: 'networkidle0' })
+  await page.goto(server.resolvedUrls.local[0] + path, { waitUntil: 'networkidle' })
   // The screens load when they come near the window: the screenshot needs them all.
   await page.$$eval('img', all => Promise.all(all.map((img) => {
     img.loading = 'eager'
@@ -77,8 +81,13 @@ async function check(path, theme, [width, height]) {
   const { violations, incomplete } = await page.evaluate(() => window.axe.run())
   for (const { id, nodes } of violations) report(`axe ${id}: ${nodes.map(n => n.target).join(', ')}`)
   // A text that axe cannot measure is a problem too, except for symbols like the ticks.
-  const unknown = incomplete.filter(r => r.id === 'color-contrast').flatMap(r => r.nodes).filter(n => n.any[0].data.messageKey !== 'nonBmp')
-  if (unknown.length) report(`contrast not measured: ${unknown.map(n => n.target).join(', ')}`)
+  const unknown = await page.evaluate(nodes => nodes.filter(({ target, any: [{ data, relatedNodes }] }) => {
+    if (data.messageKey === 'nonBmp') return false
+    // In Firefox a text can be "partially obscured" by the block that contains it, which is behind it.
+    const text = document.querySelector(target)
+    return data.messageKey !== 'elmPartiallyObscured' || !relatedNodes.every(n => document.querySelector(n.target).contains(text))
+  }), incomplete.filter(r => r.id === 'color-contrast').flatMap(r => r.nodes))
+  if (unknown.length) report(`contrast not measured: ${unknown.map(({ target, any: [{ data, relatedNodes }] }) => `${target} (${data.messageKey} ${relatedNodes.map(n => n.target)})`).join(', ')}`)
   await context.close()
 }
 
@@ -86,15 +95,17 @@ rmSync(SHOTS, { recursive: true, force: true })
 mkdirSync(SHOTS)
 const problems = []
 const server = await preview({ logLevel: 'warn' })
-const browser = await launch({ executablePath: findBrowser() })
 try {
-  const views = paths.flatMap(path => SIZES.flatMap(size => ['light', 'dark'].map(theme => [path, theme, size])))
-  // A few at a time: the computers of GitHub are small.
-  await Promise.all(Array.from({ length: Math.min(4, availableParallelism()) }, async () => {
-    while (views.length) await check(...views.shift())
-  }))
+  for (const { engine, open, sizes } of BROWSERS.filter(b => ENGINES.includes(b.engine))) {
+    const browser = await open()
+    const views = paths.flatMap(path => sizes.flatMap(size => ['light', 'dark'].map(theme => [path, theme, size])))
+    // A few at a time: the computers of GitHub are small.
+    await Promise.all(Array.from({ length: Math.min(4, availableParallelism()) }, async () => {
+      while (views.length) await check(browser, engine, ...views.shift())
+    }))
+    await browser.close()
+  }
 } finally {
-  await browser.close()
   await server.close()
 }
 

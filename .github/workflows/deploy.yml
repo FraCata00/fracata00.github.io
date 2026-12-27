@@ -45,6 +45,9 @@ jobs:
         id: check
         # Uses the Chrome already installed on the runner.
         run: npm run check
+        env:
+          # The other browsers have their own workflow, browsers.yml.
+          ENGINES: chrome
         timeout-minutes: 5
 
       - name: Upload the screenshots

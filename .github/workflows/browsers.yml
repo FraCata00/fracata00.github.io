@@ -1,0 +1,57 @@
+name: Firefox and Safari
+
+# Separate from the deploy: downloading these browsers can take minutes, and must
+# not hold back a pull request or the site. It is not a required check.
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browsers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Firefox & WebKit
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install the browsers
+        run: npx playwright install --with-deps firefox webkit
+
+      - name: Build
+        run: npm run build
+
+      - name: Check the pages
+        id: check
+        run: npm run check
+        env:
+          ENGINES: firefox,webkit
+
+      - name: Upload the screenshots
+        if: failure() && steps.check.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots-firefox-webkit
+          path: .screenshots
+          include-hidden-files: true
+          retention-days: 7

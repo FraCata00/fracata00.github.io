@@ -60,6 +60,11 @@ async function check(path, theme, [width, height]) {
   ])
   await page.setViewport({ width, height })
   await page.goto(server.resolvedUrls.local[0] + path, { waitUntil: 'networkidle0' })
+  // The screens load when they come near the window: the screenshot needs them all.
+  await page.$$eval('img', all => Promise.all(all.map((img) => {
+    img.loading = 'eager'
+    return img.decode()
+  })))
   await page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true })
 
   const outside = await page.evaluate(outsideColumn)

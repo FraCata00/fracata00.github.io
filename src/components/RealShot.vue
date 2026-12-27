@@ -1,19 +1,25 @@
 <script setup>
 // Real screens from public/shots/: `phones`, a list of phone screens, or `file`,
-// a web page with a closer crop for phones (`<file>-small.webp`).
+// a web page. On phones, `<file>-small.webp` is a closer crop of a web page, or
+// the same phone screen 360 pixels wide. `eager` is for a screen at the top.
 defineProps({
   shot: { type: Object, required: true },
   alt: { type: String, required: true },
+  eager: Boolean,
 })
 </script>
 
 <template>
   <div v-if="shot.phones" class="phones" role="img" :aria-label="alt">
-    <img v-for="f in shot.phones" :key="f" :src="`/shots/${f}.webp`" alt="" width="590" height="1279" draggable="false">
+    <img
+      v-for="f in shot.phones" :key="f" :loading="eager ? 'eager' : 'lazy'"
+      sizes="(max-width: 600px) 45vw, 230px" :srcset="`/shots/${f}-small.webp 360w, /shots/${f}.webp 590w`"
+      :src="`/shots/${f}.webp`" alt="" width="590" height="1279" draggable="false"
+    >
   </div>
   <picture v-else class="web">
     <source media="(max-width: 600px)" :srcset="`/shots/${shot.file}-small.webp`" :width="shot.small[0]" :height="shot.small[1]">
-    <img :src="`/shots/${shot.file}.webp`" :alt="alt" :width="shot.size[0]" :height="shot.size[1]" draggable="false">
+    <img :loading="eager ? 'eager' : 'lazy'" :src="`/shots/${shot.file}.webp`" :alt="alt" :width="shot.size[0]" :height="shot.size[1]" draggable="false">
   </picture>
 </template>
 

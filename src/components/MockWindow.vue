@@ -28,7 +28,7 @@ defineProps({
   font-size: 0.9062rem;
   line-height: 1.4;
 }
-.body { display: grid; grid-template-columns: 156px minmax(0, 1fr); }
+.body { display: grid; grid-template-columns: 9.75rem minmax(0, 1fr); }
 .body.plain { grid-template-columns: minmax(0, 1fr); }
 .side { display: flex; flex-direction: column; gap: 3px; padding: 20px 10px 20px 20px; background: var(--range); }
 .side span { padding: 8px 12px; border-radius: 7px; color: var(--ink-soft); }

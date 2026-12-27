@@ -59,7 +59,7 @@ h3 {
   line-height: 1.2;
   margin-bottom: 14px;
 }
-.rows { max-width: 820px; display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 0 22px; }
+.rows { max-width: 51.25rem; display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: 0 22px; }
 .k {
   font-size: 0.9375rem;
   font-weight: 600;
@@ -69,7 +69,7 @@ h3 {
 .val { margin: 0 0 14px; font-size: 1rem; }
 .val:last-child { margin-bottom: 0; }
 
-figure { margin: 22px 0 0; max-width: 820px; }
+figure { margin: 22px 0 0; max-width: 51.25rem; }
 pre {
   /* CSS scroll-shadows: edge shadows show only while there's more to scroll */
   background:

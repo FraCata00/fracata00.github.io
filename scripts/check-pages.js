@@ -18,7 +18,7 @@ const SHOTS = '.screenshots'
 const COMPUTER = [1280, 800]
 const PHONE = [390, 844]
 const BROWSERS = [
-  { engine: 'chrome', open: () => chromium.launch({ executablePath: findBrowser() }), sizes: [COMPUTER, [820, 1180], PHONE, [320, 640]] },
+  { engine: 'chrome', open: () => chromium.launch({ executablePath: findBrowser() }), sizes: [[2560, 1440], COMPUTER, [820, 1180], PHONE, [320, 640]] },
   { engine: 'webkit', open: () => webkit.launch(), sizes: [COMPUTER, PHONE] },
   { engine: 'firefox', open: () => firefox.launch(), sizes: [COMPUTER, PHONE] },
 ]

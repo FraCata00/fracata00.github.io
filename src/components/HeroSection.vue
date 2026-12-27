@@ -14,7 +14,7 @@ const profile = tm('profile')
     <i18n-t keypath="hero.title" tag="h1" class="display" scope="global">
       <template #em><em>{{ t('hero.em') }}</em></template>
     </i18n-t>
-    <div class="tw:mt-5.5 tw:mb-[clamp(24px,3vw,40px)] tw:grid tw:grid-cols-1 tw:items-end tw:gap-x-14 tw:gap-y-5 tw:min-[861px]:grid-cols-[1.5fr_1fr]">
+    <div class="tw:mt-5.5 tw:mb-[clamp(24px,3vw,2.5rem)] tw:grid tw:grid-cols-1 tw:items-end tw:gap-x-14 tw:gap-y-5 tw:min-[861px]:grid-cols-[1.5fr_1fr]">
       <p class="lede">
         {{ t('hero.lede') }}
         <i18n-t keypath="hero.now" scope="global">
@@ -42,7 +42,7 @@ const profile = tm('profile')
 </template>
 
 <style scoped>
-header { padding: clamp(28px, 4.4vw, 60px) 0 14px; }
+header { padding: clamp(28px, 4.4vw, 3.75rem) 0 14px; }
 h1 { font-size: clamp(2.0625rem, 1.0625rem + 4.3vw, 4.5rem); line-height: 1.04; text-wrap: balance; }
 h1 em { white-space: nowrap; }
 </style>

@@ -31,7 +31,7 @@ img { display: block; height: auto; }
 .web img { width: 100%; }
 
 .phones { display: flex; justify-content: center; align-items: flex-start; gap: clamp(14px, 4vw, 44px); height: 100%; padding: 32px 16px; background: var(--phone-ground); border-radius: 8px; }
-.phones img { width: min(230px, 44%); margin-bottom: 36px; border: 5px solid var(--phone); border-radius: 15% / 7%; }
+.phones img { width: min(14.375rem, 44%); margin-bottom: 36px; border: 5px solid var(--phone); border-radius: 15% / 7%; }
 .phones img + img { margin: 36px 0 0; }
 
 /* White screens are too bright on the dark page. */

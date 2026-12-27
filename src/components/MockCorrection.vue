@@ -29,7 +29,7 @@ const m = useI18n().tm('mockCorrection')
 .head { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; font-size: 1.125rem; margin-bottom: 10px; }
 .head b { font-weight: 600; }
 .head span { color: var(--ink-soft); font-size: 0.9062rem; }
-.cols { display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: 32px; padding-bottom: 10px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 14.5rem; gap: 2rem; padding-bottom: 10px; }
 .row {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;

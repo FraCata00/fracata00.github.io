@@ -28,7 +28,7 @@ const wave = (mid, height, shift) => Array.from({ length: 27 }, (_, i) =>
 </script>
 
 <template>
-  <svg :viewBox="`-1 -1 ${SIZES[step][0] + 2} ${SIZES[step][1] + 2}`" :style="{ width: `${(SIZES[step][0] / 420) * 100}%`, maxWidth: `${SIZES[step][0]}px` }" aria-hidden="true">
+  <svg :viewBox="`-1 -1 ${SIZES[step][0] + 2} ${SIZES[step][1] + 2}`" :style="{ width: `${(SIZES[step][0] / 420) * 100}%`, maxWidth: `${SIZES[step][0] / 16}rem` }" aria-hidden="true">
     <!-- With a tube -->
     <template v-if="step === 0">
       <path class="case" d="M62 138h40l6 18H56z" />

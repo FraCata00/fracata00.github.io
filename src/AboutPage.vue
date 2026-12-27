@@ -14,7 +14,7 @@ const home = '../'
 
 <template>
   <PageShell :home="home">
-    <header class="tw:pt-[clamp(16px,3vw,32px)] tw:pb-[clamp(40px,5vw,64px)]">
+    <header class="tw:pt-[clamp(16px,3vw,2rem)] tw:pb-[clamp(40px,5vw,4rem)]">
       <a class="tw:mb-4.5 tw:inline-flex tw:min-h-11 tw:items-center tw:gap-2 tw:font-medium" :href="home"><v-icon :icon="mdiArrowLeft" size="20" />Home</a>
       <h1 class="display tw:mb-5 tw:text-[clamp(2.0625rem,1.0625rem+4.3vw,4.5rem)]">{{ story.title }}</h1>
       <p class="lede">{{ story.lede }}</p>
@@ -62,8 +62,8 @@ const home = '../'
 <style scoped>
 /* The line runs in the gap between the two columns, or on the left on a small
    screen, from the first dot to the last. */
-.timeline { --line: calc((100% - 56px) / 2.35 + 28px); --dot: 0.8em; list-style: none; padding: 0; }
-.timeline > li { position: relative; display: grid; grid-template-columns: 1fr 1.35fr; column-gap: 56px; padding-bottom: clamp(40px, 5vw, 64px); }
+.timeline { --line: calc((100% - 3.5rem) / 2.35 + 1.75rem); --dot: 0.8em; list-style: none; padding: 0; }
+.timeline > li { position: relative; display: grid; grid-template-columns: 1fr 1.35fr; column-gap: 3.5rem; padding-bottom: clamp(40px, 5vw, 4rem); }
 .timeline > li:last-child { padding-bottom: 0; }
 .timeline > li::before,
 .timeline > li::after { content: ''; position: absolute; left: var(--line); transform: translateX(-50%); }

@@ -25,7 +25,7 @@ const m = useI18n().tm('mockPayment')
 .head span { color: var(--ink-soft); font-size: 0.9062rem; }
 .row {
   display: grid;
-  grid-template-columns: 18px 58px minmax(0, 1fr) 70px 80px;
+  grid-template-columns: 18px 3.625rem minmax(0, 1fr) 4.375rem 5rem;
   gap: 12px;
   align-items: center;
   padding: 12px 0;

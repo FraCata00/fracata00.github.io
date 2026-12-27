@@ -116,6 +116,12 @@
   --v-elevation-overlay-color: white;
 }
 
+/* On a very wide monitor the whole site is larger. A percentage keeps the text size
+   chosen in the browser. What has to grow with the text is in rem, not in px. */
+@media (min-width: 2200px) {
+  html { font-size: 118.75%; }
+}
+
 html { scroll-behavior: smooth; overflow-x: clip; scroll-padding-top: 78px; }
 body { overflow-x: clip; }
 ::selection { background: #d79921; color: #1d2021; }
@@ -138,8 +144,8 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-soft) transparent; }
 
 /* The page column: its width, and the space between its rails and the text. */
 :root {
-  --frame: min(1120px, 100vw - 2 * max(4vw, 16px));
-  --pad: clamp(16px, 3vw, 36px);
+  --frame: min(70rem, 100vw - 2 * max(4vw, 16px));
+  --pad: clamp(16px, 3vw, 2.25rem);
 }
 .v-main { position: relative; z-index: 1; }
 .content { max-width: var(--frame); padding-inline: var(--pad); }
@@ -209,7 +215,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-soft) transparent; }
     border: 1px solid var(--rule);
   }
 
-  section { padding: clamp(44px, 6vw, 80px) 0; }
+  section { padding: clamp(44px, 6vw, 5rem) 0; }
 }
 
 /* Visible keyboard focus for links, native buttons and custom controls.
@@ -266,7 +272,7 @@ h2.display,
 .lede { max-width: 64ch; font-size: 1.1875rem; line-height: 1.55; color: var(--ink-soft); }
 
 /* The coloured ground behind a screen. */
-.field { padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 48px); border-radius: 10px; background: var(--field); }
+.field { padding: clamp(28px, 4vw, 3rem) clamp(20px, 4vw, 3rem); border-radius: 10px; background: var(--field); }
 
 .marks { display: grid; gap: 8px; list-style: none; }
 .marks li { position: relative; padding-left: 20px; }

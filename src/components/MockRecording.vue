@@ -37,7 +37,7 @@ const m = useI18n().tm('mockRecording')
 .legend span::before { content: ''; width: 11px; height: 11px; border-radius: 3px; background: color-mix(in srgb, var(--ink-soft) 38%, transparent); }
 .legend .live::before { background: var(--accent2); }
 
-.row { display: grid; grid-template-columns: 44px 116px minmax(0, 1fr); gap: 12px; padding: 11px 10px; border-top: 1px solid var(--rule-soft); }
+.row { display: grid; grid-template-columns: 2.75rem 7.25rem minmax(0, 1fr); gap: 12px; padding: 11px 10px; border-top: 1px solid var(--rule-soft); }
 .time { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .kind { color: var(--ink-soft); font-size: 0.8125rem; line-height: 20px; }
 .row.live { background: color-mix(in srgb, var(--accent2) 10%, transparent); }

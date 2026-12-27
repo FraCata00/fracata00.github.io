@@ -27,7 +27,7 @@ LIMIT 6;`))
       <ul class="tw:list-none" aria-live="polite">
         <li v-for="s in current.songs" :key="s.id" class="tw:border-t tw:border-rule">
           <a :href="`https://open.spotify.com/track/${s.id}`" target="_blank" rel="noopener"
-            class="tw:grid tw:grid-cols-[1fr_auto] tw:gap-x-4 tw:px-[clamp(18px,3vw,28px)] tw:py-2.5 tw:text-ink tw:hover:text-accent tw:hover:no-underline">
+            class="tw:grid tw:grid-cols-[1fr_auto] tw:gap-x-4 tw:px-[clamp(18px,3vw,1.75rem)] tw:py-2.5 tw:text-ink tw:hover:text-accent tw:hover:no-underline">
             <span class="tw:font-semibold">{{ s.title }}</span>
             <span class="tw:row-span-2 tw:self-center tw:text-[0.9375rem] tw:text-ink-soft tw:tabular-nums">{{ s.time }}</span>
             <span class="tw:text-[0.9375rem] tw:text-ink-soft">{{ s.artist }}</span>
@@ -40,6 +40,6 @@ LIMIT 6;`))
 </template>
 
 <style scoped>
-pre { padding: clamp(18px, 3vw, 28px); background: var(--code-bg); color: var(--code-fg); font: 0.875rem/1.75 'JetBrains Mono', monospace; font-variant-ligatures: none; white-space: pre-wrap; }
+pre { padding: clamp(18px, 3vw, 1.75rem); background: var(--code-bg); color: var(--code-fg); font: 0.875rem/1.75 'JetBrains Mono', monospace; font-variant-ligatures: none; white-space: pre-wrap; }
 pre code { all: unset; }
 </style>

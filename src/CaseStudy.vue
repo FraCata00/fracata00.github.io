@@ -102,13 +102,13 @@ const mocks = {
 </template>
 
 <style scoped>
-.top { padding: clamp(16px, 3vw, 32px) 0 clamp(40px, 5vw, 64px); }
+.top { padding: clamp(16px, 3vw, 2rem) 0 clamp(40px, 5vw, 4rem); }
 .back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 18px; font-weight: 500; }
 h1 { max-width: 18ch; font-size: clamp(2.0625rem, 1.0625rem + 4.3vw, 4.5rem); line-height: 1.04; text-wrap: balance; }
 section > h2 { margin-bottom: 32px; }
 section > p, .decision > p { max-width: 66ch; }
 .shot { margin-top: 36px; }
-.field > div { max-width: 860px; margin: 0 auto; }
+.field > div { max-width: 53.75rem; margin: 0 auto; }
 .note { margin-top: 12px; font-size: 0.875rem; color: var(--ink-soft); }
 .after { margin-top: 26px; }
 
@@ -120,7 +120,7 @@ h3 { font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.15; margin-bottom: 14px
 .marks { max-width: 66ch; }
 .stack { margin-top: 14px; font-size: 0.9375rem; color: var(--ink-soft); }
 
-.next { padding: clamp(40px, 6vw, 72px) 0; }
+.next { padding: clamp(40px, 6vw, 4.5rem) 0; }
 .next a { display: grid; gap: 8px; color: var(--ink); }
 .next a:hover { text-decoration: none; }
 .next a:hover .next-title { color: var(--accent2); }

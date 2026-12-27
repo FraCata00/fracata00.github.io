@@ -78,14 +78,14 @@ function onUp(e) {
 </template>
 
 <style scoped>
-.field .box { max-width: 860px; margin: 0 auto; }
+.field .box { max-width: 53.75rem; margin: 0 auto; }
 /* The code and the screen share one cell: the taller one sets the height. */
 .field .box { display: grid; grid-template-columns: minmax(0, 1fr); }
 .field .code, .field .screen { grid-area: 1 / 1; border-radius: 8px; }
 .field .code { position: static; }
 .field .screen { display: grid; grid-template-columns: minmax(0, 1fr); }
 
-.stage .box { height: clamp(340px, 50vh, 480px); border: 1px solid var(--rule); }
+.stage .box { height: clamp(340px, 50vh, 30rem); border: 1px solid var(--rule); }
 .stage .code, .stage .screen { border-radius: 7px; }
 .stage .screen { height: 100%; }
 
@@ -100,7 +100,7 @@ function onUp(e) {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  padding: clamp(18px, 3vw, 36px);
+  padding: clamp(18px, 3vw, 2.25rem);
   color: var(--code-fg);
   font-family: 'JetBrains Mono', monospace;
   font-size: clamp(0.75rem, 0.65rem + 0.36vw, 0.9375rem);
@@ -142,7 +142,7 @@ input { position: absolute; inset: auto 0 0; width: 100%; height: 44px; margin: 
 
 /* The first screen ends with the caption, on a laptop too. */
 @media (min-width: 861px) {
-  .stage .box { height: clamp(320px, 100svh - 500px, 480px); }
+  .stage .box { height: clamp(320px, 100svh - 31.25rem, 30rem); }
 }
 @media (max-width: 860px) {
   .field .handle i { width: 32px; height: 32px; }

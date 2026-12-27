@@ -15,7 +15,7 @@ const { t, tm } = useI18n()
         v-for="l in tm('contacts')" :key="l.label" :href="l.href" :target="l.href.startsWith('http') ? '_blank' : undefined" rel="noopener"
         class="tw:flex tw:flex-wrap tw:gap-x-3.5 tw:border-b tw:border-rule tw:py-3 tw:text-[1.0625rem] tw:wrap-anywhere tw:text-inherit tw:hover:border-current tw:hover:no-underline"
       >
-        <span class="tw:min-w-[76px]">{{ l.kind }}</span>
+        <span class="tw:min-w-[4.75rem]">{{ l.kind }}</span>
         <span>{{ l.label }}</span>
       </a>
     </div>

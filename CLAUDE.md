@@ -5,7 +5,7 @@ Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind
 ## Checks
 
 - CI runs `npm run lint`, `npm run build` and `npm run check`. There are no unit tests. A hook runs the lint when you finish a turn.
-- `npm run check`, after a build, opens every page in both themes: in Chrome at four widths, in WebKit (the engine of Safari) at two. Firefox runs only on GitHub, in `browsers.yml`: do not install it on this computer. It fails on console messages, accessibility problems, low contrast and content outside the page column. `npm run check -- it/work` checks only those pages.
+- `npm run check`, after a build, opens every page in both themes: in Chrome at five widths, in WebKit (the engine of Safari) at two. Firefox runs only on GitHub, in `browsers.yml`: do not install it on this computer. It fails on console messages, accessibility problems, low contrast and content outside the page column. `npm run check -- it/work` checks only those pages.
 - After a visible change, run it and look at the screenshots in `.screenshots/`. They do not show the open menu, keyboard focus or the code behind the screens: open those yourself if you changed them.
 - If the first screen changes, replace `preview.png` and `preview-dark.png`: the English home page at 1280×800, for the README.
 
@@ -31,6 +31,7 @@ Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind
 - The colours are [gruvbox](https://github.com/morhetz/gruvbox), on an ivory background in the light theme, as CSS variables at the top of `src/assets/main.css`. If you change one, update its copies: `src/plugins/vuetify.js` (light), the Vuetify block in `main.css` (dark), `public/404.html`, `public/favicon.svg` and the `theme-color` of every HTML page.
 - Vuetify's utility classes (`d-flex`, `mt-3`, `text-center`) are not loaded, because they were most of the CSS: use the Tailwind ones, with the prefix (`tw:flex`, `tw:hover:underline`).
 - Tailwind is for layout, spacing and simple text. Its colours and fonts are the variables of `main.css`, listed there under `@theme`. Keep in the `<style>` of the component what is long or unusual as a class: animations, pseudo-elements, changes to Vuetify, states of a parent. That CSS wins over the classes, so do not set the same property in both.
+- Above 2200 px the root font size grows, and the whole site with it. Use `rem` for the widths and the large spaces that must grow with the text.
 - Keep the colours calm. Each project has its own, in the `.hue-<mock>` classes. Orange (`--accent`) is for the brand, the navigation and the contacts.
 - Everything stays inside the page column. Only a background colour (`.band`) fills the window.
 - The opening of `CodeReveal.vue` is the only animation that starts by itself. Do not add others.

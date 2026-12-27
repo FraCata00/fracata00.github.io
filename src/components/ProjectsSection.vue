@@ -21,7 +21,7 @@ const snippets = {
 <template>
   <section id="work" class="tw:p-0">
     <h2 class="only-read">{{ t('ui.sections.projects') }}</h2>
-    <article v-for="p in tm('projects')" :key="p.title" class="project tw:py-[clamp(48px,6vw,88px)]" :class="`hue-${p.mock}`">
+    <article v-for="p in tm('projects')" :key="p.title" class="project tw:py-[clamp(48px,6vw,5.5rem)]" :class="`hue-${p.mock}`">
       <h3 class="display title tw:max-w-[20ch]">{{ p.title }}</h3>
       <p class="ctx">{{ keepDots(p.ctx) }}</p>
       <p class="lede">{{ p.summary }}</p>

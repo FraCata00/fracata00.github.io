@@ -129,7 +129,7 @@ onUnmounted(() => {
           <v-btn v-bind="activator" class="options-btn" :icon="mdiDotsHorizontal" variant="text" color="primary"
             :aria-label="t('ui.options')" />
         </template>
-        <v-list class="options" density="compact" width="216">
+        <v-list class="options" density="compact" width="13.5rem">
           <v-list-subheader>{{ t('ui.theme.title') }}</v-list-subheader>
           <v-list-item v-for="m in themeCycle" :key="m" :title="t(`ui.theme.${m}`)" :prepend-icon="themeIcons[m]"
             :append-icon="mode === m ? mdiCheck : undefined" :aria-current="mode === m ? 'true' : undefined"

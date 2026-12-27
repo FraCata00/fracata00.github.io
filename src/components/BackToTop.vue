@@ -31,16 +31,18 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
         v-if="visible"
         type="button"
         :aria-label="t('ui.backToTop')"
-        class="to-top tw:fixed tw:z-[2200] tw:bottom-[calc(20px+env(safe-area-inset-bottom))] tw:right-[calc(20px+env(safe-area-inset-right))] tw:flex tw:h-12 tw:w-12 tw:items-center tw:justify-center tw:rounded-full tw:border tw:border-ink tw:bg-paper tw:text-ink tw:transition tw:duration-200 tw:hover:bg-ink tw:hover:text-paper"
+        class="to-top tw:fixed tw:z-[2200] tw:bottom-[calc(20px+env(safe-area-inset-bottom))] tw:flex tw:h-12 tw:w-12 tw:items-center tw:justify-center tw:rounded-[4px] tw:border tw:border-ink tw:bg-paper tw:text-ink tw:transition tw:duration-200 tw:hover:bg-ink tw:hover:text-paper"
         @click="scrollToTop"
       >
-        <v-icon :icon="mdiArrowUp" size="22" />
+        <v-icon :icon="mdiArrowUp" size="1.375rem" />
       </button>
     </Transition>
   </Teleport>
 </template>
 
 <style scoped>
+/* Beside the page column or, where there is no room, in the corner of the window. */
+.to-top { right: max(20px + env(safe-area-inset-right), (100vw - var(--frame)) / 2 - 4.25rem); }
 /* Inside the button: the footer below it has the colour of the usual ring. */
-.to-top:focus-visible { outline-color: currentColor; outline-offset: -7px; border-radius: 50%; }
+.to-top:focus-visible { outline-color: currentColor; outline-offset: -7px; border-radius: 4px; }
 </style>

@@ -53,7 +53,7 @@ export const about = {
 };
 
 export const story = {
-  title: "Sono Francesco Cataldo",
+  title: "Chi sono",
   lede: "Sviluppatore full-stack di Torino, con più di 5 anni di esperienza. Da un PC montato in famiglia al software su cui lavoro oggi, e quello che c'è fuori dal lavoro.",
   chapters: [
     {

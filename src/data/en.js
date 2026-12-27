@@ -56,7 +56,7 @@ export const about = {
 };
 
 export const story = {
-  title: "I'm Francesco Cataldo",
+  title: "About me",
   lede: "Full-stack developer in Turin, with 5+ years of experience. From a PC put together with my family to the software I work on today, and what there is outside work.",
   chapters: [
     {

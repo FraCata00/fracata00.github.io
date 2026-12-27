@@ -475,8 +475,8 @@ export const italianPlaces = {
   },
   runs: {
     items: [
-      { title: "La prima volta crea", created: 7896, updated: 0 },
-      { title: "La seconda volta aggiorna", created: 0, updated: 7896 },
+      { title: "La prima volta crea", created: 7894, updated: 0 },
+      { title: "La seconda volta aggiorna", created: 0, updated: 7894 },
     ],
     note: "Output vero del comando.",
   },

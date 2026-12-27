@@ -709,8 +709,8 @@ export const italianPlaces = {
   },
   runs: {
     items: [
-      { title: "The first time, it creates", created: 7896, updated: 0 },
-      { title: "The second time, it updates", created: 0, updated: 7896 },
+      { title: "The first time, it creates", created: 7894, updated: 0 },
+      { title: "The second time, it updates", created: 0, updated: 7894 },
     ],
     note: "Real output of the command, which is in Italian.",
   },

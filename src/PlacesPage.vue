@@ -44,7 +44,7 @@ const number = n => n.toLocaleString(locale.value, { useGrouping: 'always' })
 const status = computed(() => {
   const say = (key, values = {}) => t(`italianPlaces.search.${key}`, values)
   if (failed.value) return say('failed')
-  if (!places.value.length || !word.value) return say('all', { n: number(7896) })
+  if (!places.value.length || !word.value) return say('all', { n: number(7894) })
   const n = found.value.length
   if (!n) return say('none')
   if (n === 1) return `${found.value[0].name}, ${found.value[0].province.region}`
@@ -135,9 +135,9 @@ const answer = computed(() => {
           <figcaption>{{ r.title }}</figcaption>
           <pre tabindex="0" class="run">$ python manage.py import_istat_data --force
 Downloading ISTAT data...
-Parsed 7896 records
+Parsed 7894 records
 Regioni: 20
-Province: 107
+Province: 110
 <b>Comuni creati: {{ r.created }}, aggiornati: {{ r.updated }}</b>
 Import completato.</pre>
         </figure>

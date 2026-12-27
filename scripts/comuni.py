@@ -17,9 +17,12 @@ from urllib.request import urlopen
 
 import shapefile
 from shapely.geometry import shape
+from shapely.ops import unary_union
 
 API = "https://djangoistat.koyeb.app/comuni_italiani/"
 HEIGHT = 1000
+# Municipalities merged after the date of the boundaries: the new code and the old ones.
+MERGED = {"024129": ["024027", "024071"]}
 
 
 def read(path):
@@ -33,10 +36,17 @@ def read(path):
 
 
 [file] = Path(sys.argv[1]).rglob("Com*.shp")
+shapes = {
+    item.record["PRO_COM_T"]: shape(item.shape)
+    for item in shapefile.Reader(file, encoding="utf-8").iterShapeRecords()
+}
+for code, old in MERGED.items():
+    if code not in shapes:
+        shapes[code] = unary_union([shapes.pop(c) for c in old])
 points = {}
-for item in shapefile.Reader(file, encoding="utf-8").iterShapeRecords():
-    point = shape(item.shape).representative_point()
-    points[item.record["PRO_COM_T"]] = (point.x, point.y)
+for code, area in shapes.items():
+    point = area.representative_point()
+    points[code] = (point.x, point.y)
 
 left, top = min(x for x, _ in points.values()), max(y for _, y in points.values())
 scale = HEIGHT / (top - min(y for _, y in points.values()))
@@ -56,7 +66,8 @@ for comune in sorted(read("comuni"), key=lambda c: c["code"]):
     provinces[comune["province"]["code"]]["comuni"].append(
         [comune["denomination"], comune["code"], round((x - left) * scale), round((top - y) * scale)]
     )
-assert not points, points
+# The ones that joined another municipality after the date of the boundaries.
+print("Not in the package:", *points)
 
 target = Path(__file__).parent.parent / "src/data/comuni.json"
 target.write_text(json.dumps(list(provinces.values()), ensure_ascii=False, separators=(",", ":")) + "\n")

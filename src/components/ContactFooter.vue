@@ -1,9 +1,7 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
-import { shots } from '../shots'
 
 const { t, tm } = useI18n()
-const hasShots = Object.keys(shots).length > 0
 </script>
 
 <template>
@@ -22,7 +20,7 @@ const hasShots = Object.keys(shots).length > 0
     <div class="colophon">
       <span v-for="c in tm('ui.colophon')" :key="c">{{ c }}</span>
     </div>
-    <p v-if="hasShots" class="rights">{{ t('realScreens.rights') }}</p>
+    <p class="rights">{{ t('realScreens.rights') }}</p>
   </footer>
 </template>
 

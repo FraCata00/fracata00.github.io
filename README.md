@@ -50,7 +50,7 @@ scripts/                      # prerendering, checks, social images
 src/
 ├── data/en.js, it.js         # all the text of the site
 ├── data/code.js              # the invented code shown behind the screens
-├── shots/                    # the real screens of each project
+├── shots.js                  # the real screens of each project
 ├── highlight.js              # colours that code
 ├── i18n.js                   # vue-i18n setup
 ├── mountPage.js              # setup shared by all pages

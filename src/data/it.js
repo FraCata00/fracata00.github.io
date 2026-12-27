@@ -18,6 +18,7 @@ export const ui = {
     openSource: "Open source",
     about: "Chi sono",
     how: "Come funziona",
+    usedIn: "Dove è usato",
     decisions: "Decisioni",
     also: "Altro su questo progetto",
   },
@@ -446,6 +447,88 @@ export const callRecordings = {
   details: en.callRecordings.details,
 };
 
+const PACKAGE_LINKS = [...en.italianPlaces.actions.slice(0, 2), { ...en.italianPlaces.actions[2], label: "Prova l'API" }];
+
+export const italianPlaces = {
+  title: "Tutti i comuni d'Italia, in\u00a0un\u00a0comando",
+  ctx: "Open source · pacchetto Django su PyPI · dal 2023",
+  mock: en.italianPlaces.mock,
+  summary:
+    "Regioni, province e comuni servono in quasi ogni gestionale italiano. Questo pacchetto prende i dati ufficiali ISTAT e li porta in un progetto Django, con ricerca e API già pronte.",
+  install: en.italianPlaces.install,
+  actions: PACKAGE_LINKS,
+  search: {
+    label: "Cerca un comune",
+    placeholder: "Scrivi un nome",
+    clear: "Cancella la ricerca",
+    tries: en.italianPlaces.search.tries,
+    hint: "Molti nomi dicono da dove vengono: «ate» è soprattutto in Lombardia. Scegli un punto per vederne il nome.",
+    all: "{n} comuni, un punto per ognuno",
+    many: "{n} comuni.",
+    region: "Regione più presente: {region}, {share}%",
+    first: "I primi {rows} di {n}",
+    none: "Nessun comune con questo nome.",
+    failed: "La mappa non si è caricata. Ricarica la pagina per riprovare.",
+    map: "Mappa dell'Italia fatta di un punto per ogni comune. Quelli trovati dalla ricerca sono accesi.",
+    source: "I nomi sono quelli del pacchetto. Le posizioni sulla mappa vengono dai confini pubblicati dall'ISTAT (CC BY 4.0) e nel pacchetto non ci sono.",
+  },
+  runs: "Output vero del comando, abbreviato.",
+  api: {
+    title: "La stessa ricerca, dall'API",
+    text: "Il pacchetto aggiunge anche gli indirizzi web per cercare regioni, province e comuni. Questo cerca «roma».",
+    note: "Il primo risultato, con i campi principali.",
+  },
+  flow: {
+    steps: ["File ISTAT", "Comando di import", "Database"],
+    results: ["Admin", "API"],
+    text: "Un comando scarica l'elenco e lo salva. Lo stesso comando lo aggiorna.",
+  },
+  usedIn: {
+    text: "È in produzione in due applicativi aziendali.",
+    apps: [
+      { name: "Una piattaforma per servizi di interpretariato", use: "Province e comuni di clienti, interpreti e interventi." },
+      { name: "Un gestionale di ordini e spedizioni", use: "Province di ordini e magazzini, e sigle per i corrieri." },
+    ],
+  },
+  part: "L'ho ideato, scritto e pubblicato io, e lo mantengo. Un collega ha aggiunto il filtro dei comuni per provincia.",
+  decisions: [
+    {
+      title: "Un import da ripetere senza paura",
+      problem: "I comuni cambiano: si fondono, cambiano nome, provincia o perfino codice, come in Sardegna nel 2026.",
+      so: "l'import cerca ogni comune con il codice ISTAT e, se è nuovo, con quello precedente. Aggiorna quelli che ci sono e aggiunge i nuovi. Se qualcosa va storto, non cambia nulla.",
+      trade: {
+        label: "Lo svantaggio:",
+        text: "i comuni soppressi restano nel database, da gestire a mano.",
+      },
+    },
+    {
+      title: "Un'API di sola lettura",
+      problem: "I dati sono dell'ISTAT, non di chi li usa.",
+      so: "l'API permette di cercare e filtrare, non di modificare.",
+      trade: {
+        label: "Lo svantaggio:",
+        text: "per le correzioni si passa dall'admin, e l'import successivo le sovrascrive.",
+      },
+    },
+    {
+      title: "Tenere anche la riga originale",
+      problem: "Il file ISTAT ha più colonne di quelle che servono di solito.",
+      so: "ogni comune conserva la sua riga completa, per esempio con il codice catastale.",
+      trade: {
+        label: "Lo svantaggio:",
+        text: "il database occupa più spazio.",
+      },
+    },
+  ],
+  also: [
+    "I test girano su Python dalla 3.10 alla 3.13 e Django 4.2, 5.2 e 6.0.",
+    "La ricerca mette prima i nomi più corti: «roma» trova subito Roma.",
+    "L'API pubblica è un secondo progetto open source, con Docker e documentazione Swagger.",
+  ],
+  stack: en.italianPlaces.stack,
+  details: en.italianPlaces.details,
+};
+
 // Invented data for the recreated screens. Never copy names from a client.
 export const mockPayment = {
   alt: "Schermata ridisegnata della piattaforma: l'anteprima del pagamento di un cliente, con tre incontri inclusi, uno escluso e il totale.",
@@ -520,8 +603,9 @@ export const toolbox = [
 export const openSource = [
   {
     ...en.openSource[0],
-    tagline: "App Django · pubblicata su PyPI · MIT",
-    text: "I dati ufficiali ISTAT di regioni, province e comuni italiani, già pronti come modelli Django, fixture e admin. Non serve più importarli di nuovo a ogni progetto.",
+    tagline: "App Django · pubblicata su PyPI · BSD",
+    text: "I dati ufficiali ISTAT di regioni, province e comuni italiani, come modelli Django con admin e API. Un comando li importa e li tiene aggiornati. È in produzione in due applicativi aziendali.",
+    actions: PACKAGE_LINKS,
   },
 ];
 

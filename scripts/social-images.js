@@ -1,6 +1,7 @@
 // Draws the social images, public/preview*.png. The dev server gives the fonts and
 // the colours of the site; the titles and the code come from src/data/.
 // Run `npm run images`.
+import { readFileSync } from 'node:fs'
 import process from 'node:process'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
@@ -27,6 +28,7 @@ const CARDS = [
   { ...STUDY, file: 'preview-interpreter-app', study: 'interpreterApp', stack: 'Flutter · Dart · SIP / WebRTC', code: code.callCode },
   { ...STUDY, file: 'preview-monitoring-platform', study: 'monitoringPlatform', stack: 'Django · PostgreSQL · Celery', code: code.correctCode },
   { ...STUDY, file: 'preview-call-recordings', study: 'callRecordings', stack: 'Python · FastAPI · faster-whisper', code: code.findLiveCode },
+  { ...STUDY, file: 'preview-italian-places', study: 'italianPlaces', stack: 'Python · Django · PyPI', dots: true, code: code.importCode },
 ]
 
 const CSS = `
@@ -48,6 +50,13 @@ function wave(color, i, { length }) {
   return `<polyline stroke="var(${color})" points="${points.join(' ')}"/>`
 }
 
+// The map of work/italian-places/, one dot for each municipality.
+function italy() {
+  const provinces = JSON.parse(readFileSync('src/data/comuni.json', 'utf8'))
+  const dots = provinces.flatMap(p => p.comuni.map(([,, x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`))
+  return `<g transform="translate(200 14) scale(0.272)" fill="var(--paper)">${dots.join('')}</g>`
+}
+
 function draw(card, lang) {
   const study = { en, it }[lang][card.study]
   const title = study?.title ?? card.title
@@ -55,7 +64,7 @@ function draw(card, lang) {
   return `<style>${CSS}</style>
     <header><h1 class="display ${title.length > 28 ? 'long' : ''}">${escape(title)}</h1><b>${subtitle}</b>${escape(detail)}</header>
     <pre>${highlight(card.code).map(p => `<span class="${p.type ?? ''}">${escape(p.text)}</span>`).join('')}</pre>
-    <svg>${card.lines.map(wave).join('')}</svg><i>&lt;&gt;</i>`
+    <svg>${card.dots ? italy() : card.lines.map(wave).join('')}</svg><i>&lt;&gt;</i>`
 }
 
 const server = await createServer({ logLevel: 'warn' })

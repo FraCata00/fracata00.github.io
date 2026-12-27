@@ -13,7 +13,11 @@ import { keepDots } from './keepDots'
 import { shots } from './shots'
 
 // `name` is the key of a case study in data/.
-const props = defineProps({ name: { type: String, required: true } })
+const props = defineProps({
+  name: { type: String, required: true },
+  // The section of the home page that leads here, with its title in `ui.sections`.
+  from: { type: Object, default: () => ({ id: 'work', title: '' }) },
+})
 
 const { t, tm } = useI18n()
 const study = tm(props.name)
@@ -36,25 +40,31 @@ const mocks = {
 <template>
   <PageShell :home="home" :class="`hue-${study.mock}`">
     <header class="top">
-      <a class="back" :href="`${home}#work`"><v-icon :icon="mdiArrowLeft" size="20" />{{ t('ui.allProjects') }}</a>
-      <h1 class="display">{{ study.title }}</h1>
-      <p class="ctx">{{ keepDots(study.ctx) }}</p>
-      <p class="lede">{{ study.summary }}</p>
-      <div class="shot">
-        <div class="field">
-          <div>
-            <RealShot v-if="real" eager :shot="real.main" :alt="t(`realScreens.${study.mock}.main`)" />
-            <component :is="mocks[study.mock]" v-else />
+      <a class="back" :href="`${home}#${from.id}`"><v-icon :icon="mdiArrowLeft" size="20" />{{ from.title ? t(`ui.sections.${from.title}`) : t('ui.allProjects') }}</a>
+      <!-- PlacesPage.vue has its own opening and more sections. -->
+      <slot name="header">
+        <h1 class="display">{{ study.title }}</h1>
+        <p class="ctx">{{ keepDots(study.ctx) }}</p>
+        <p class="lede">{{ study.summary }}</p>
+        <div class="shot">
+          <div class="field">
+            <div>
+              <RealShot v-if="real" eager :shot="real.main" :alt="t(`realScreens.${study.mock}.main`)" />
+              <component :is="mocks[study.mock]" v-else />
+            </div>
           </div>
+          <p class="note">{{ real ? t('realScreens.note') : study.note }}</p>
         </div>
-        <p class="note">{{ real ? t('realScreens.note') : study.note }}</p>
-      </div>
+      </slot>
     </header>
+
+    <slot name="before-how" />
 
     <section>
       <h2 class="display">{{ t('ui.sections.how') }}</h2>
       <FlowDiagram :steps="study.flow.steps" :results="study.flow.results" />
       <p class="after">{{ study.flow.text }}</p>
+      <slot name="how" />
       <div v-if="real" class="shot">
         <div class="field"><div><RealShot :shot="real.second" :alt="t(`realScreens.${study.mock}.second`)" /></div></div>
         <p class="note">{{ t('realScreens.note') }}</p>
@@ -79,6 +89,8 @@ const mocks = {
         </div>
       </article>
     </section>
+
+    <slot name="after-decisions" />
 
     <section>
       <h2 class="display">{{ t('ui.sections.also') }}</h2>

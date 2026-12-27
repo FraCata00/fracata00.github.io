@@ -6,7 +6,7 @@ import CaseStudy from './CaseStudy.vue'
 import PackageLinks from './components/PackageLinks.vue'
 import PlacesMap from './components/PlacesMap.vue'
 import { keepDots } from './keepDots'
-import { cleanQuery, loadPlaces, searchPlaces, topRegion } from './places'
+import { loadPlaces, searchPlaces, topRegion } from './places'
 
 const { t, tm, locale } = useI18n()
 const study = tm('italianPlaces')
@@ -15,7 +15,7 @@ const API = 'https://djangoistat.koyeb.app/comuni_italiani/comuni/?search=roma'
 const places = shallowRef([])
 const failed = ref(false)
 const query = ref('')
-const word = computed(() => cleanQuery(query.value))
+const word = computed(() => query.value.trim())
 const matches = computed(() => (word.value ? searchPlaces(places.value, word.value) : places.value))
 
 // A place chosen from the list or the map stays alone until the next search.

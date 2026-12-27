@@ -701,7 +701,7 @@ export const italianPlaces = {
     many: "{n} municipalities.",
     region: "Most common region: {region}, {share}%",
     first: "The first {rows} of {n}",
-    none: "No municipality with this name. Check the accents: “Forlì”, not “Forli”.",
+    none: "No municipality with this name.",
     failed: "The map could not load. Reload the page to try again.",
     map: "Map of Italy made of one dot for each municipality. The ones found by the search are lit.",
     source: "The names are those of the package. The positions on the map come from the boundaries published by ISTAT (CC BY 4.0) and are not in the package.",

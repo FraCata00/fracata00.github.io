@@ -467,7 +467,7 @@ export const italianPlaces = {
     many: "{n} comuni.",
     region: "Regione più presente: {region}, {share}%",
     first: "I primi {rows} di {n}",
-    none: "Nessun comune con questo nome. Controlla gli accenti: «Forlì», non «Forli».",
+    none: "Nessun comune con questo nome.",
     failed: "La mappa non si è caricata. Ricarica la pagina per riprovare.",
     map: "Mappa dell'Italia fatta di un punto per ogni comune. Quelli trovati dalla ricerca sono accesi.",
     source: "I nomi sono quelli del pacchetto. Le posizioni sulla mappa vengono dai confini pubblicati dall'ISTAT (CC BY 4.0) e nel pacchetto non ci sono.",

@@ -10,7 +10,7 @@ import { cleanQuery, loadPlaces, searchPlaces, topRegion } from './places'
 
 const { t, tm, locale } = useI18n()
 const study = tm('italianPlaces')
-const API = 'https://djangoistat.koyeb.app/comuni_italiani/comuni/'
+const API = 'https://djangoistat.koyeb.app/comuni_italiani/comuni/?search=roma'
 
 const places = shallowRef([])
 const failed = ref(false)
@@ -51,26 +51,6 @@ const status = computed(() => {
   // With few results, or spread over the country, the region says nothing.
   const { region, share } = topRegion(found.value)
   return say('many', { n: number(n) }) + (n >= 10 && share >= 40 ? ` ${say('region', { region, share })}` : '')
-})
-
-// The answer of the API to the same search, or to "roma" before there is one.
-const ROMA = { name: 'Roma', code: '058091', province: { name: 'Roma', sign: 'RM' } }
-const answer = computed(() => {
-  const searching = places.value.length && word.value
-  const text = searching ? word.value : 'roma'
-  const first = searching ? chosen.value ?? matches.value[0] : ROMA
-  return {
-    path: `/comuni_italiani/comuni/?search=${text}`,
-    href: `${API}?search=${encodeURIComponent(text)}`,
-    json: JSON.stringify({
-      count: searching ? matches.value.length : 42,
-      results: first ? [{
-        denomination: first.name,
-        code: first.code,
-        province: { denomination: first.province.name, auto_code: first.province.sign },
-      }] : [],
-    }, null, 2),
-  }
 })
 </script>
 
@@ -130,36 +110,33 @@ const answer = computed(() => {
     </template>
 
     <template #how>
-      <div class="runs">
-        <figure v-for="r in study.runs.items" :key="r.title">
-          <figcaption>{{ r.title }}</figcaption>
-          <pre tabindex="0" class="run">$ python manage.py import_istat_data --force
-Downloading ISTAT data...
-Parsed 7894 records
-Regioni: 20
-Province: 110
-<b>Comuni creati: {{ r.created }}, aggiornati: {{ r.updated }}</b>
-Import completato.</pre>
-        </figure>
-      </div>
-      <p class="small">{{ study.runs.note }}</p>
+      <pre tabindex="0" class="run">$ python manage.py import_istat_data
+<b>Comuni creati: 7894, aggiornati: 0</b>
+
+$ python manage.py import_istat_data
+<b>Comuni creati: 0, aggiornati: 7894</b></pre>
+      <p class="small">{{ study.runs }}</p>
       <div class="package"><PackageLinks :install="study.install" :actions="study.actions" /></div>
     </template>
 
     <template #after-decisions>
       <section>
         <h2 class="display">{{ study.api.title }}</h2>
-        <div class="api">
-          <div>
-            <p>{{ study.api.text }}</p>
-          </div>
-          <div>
-            <pre tabindex="0"><span class="tk">GET</span> {{ answer.path }}
-
-{{ answer.json }}</pre>
-            <p class="small">{{ study.api.note }} <a :href="answer.href" target="_blank" rel="noopener">{{ study.api.open }}</a></p>
-          </div>
+        <p>{{ study.api.text }}</p>
+        <div class="field api">
+          <a :href="API" target="_blank" rel="noopener">
+            <span>/comuni_italiani</span><span>/comuni/</span><span>?search=<mark>roma</mark></span>
+          </a>
+          <pre tabindex="0">{
+  "denomination": "<mark>Roma</mark>",
+  "code": "058091",
+  "province": {
+    "denomination": "Roma",
+    "auto_code": "RM"
+  }
+}</pre>
         </div>
+        <p class="small">{{ study.api.note }}</p>
       </section>
     </template>
   </CaseStudy>
@@ -196,21 +173,22 @@ label { display: block; margin-bottom: 6px; font-weight: 600; }
 .results span { color: var(--ink-soft); }
 .code { font-variant-numeric: tabular-nums; }
 .small { margin-top: 12px; font-size: 0.875rem; color: var(--ink-soft); }
-.small a { text-decoration: underline; text-underline-offset: 3px; }
 
-.runs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 24px; margin-top: 36px; }
-.runs figure { min-width: 0; margin: 0; }
-figcaption { margin-bottom: 10px; font-weight: 600; }
 pre { overflow-x: auto; padding: 18px 20px; border-radius: 10px; background: var(--code-bg); color: var(--code-fg); font: 0.8438rem/1.65 'JetBrains Mono', monospace; font-variant-ligatures: none; }
 
-/* Only the line that changes stands out. */
-.run { color: #a89984; }
+/* Only the results stand out. */
+.run { max-width: 40rem; margin-top: 24px; color: #a89984; }
 .run b { color: var(--code-fg); font-weight: 400; }
 
 h2 { margin-bottom: 32px; }
 .claim { font-size: clamp(1.1875rem, 2.4vw, 1.5rem); font-weight: 500; line-height: 1.4; }
-.api { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px clamp(28px, 5vw, 4rem); }
-.api pre { min-height: 17.5rem; }
+/* The address and its answer, on the colour of the project. */
+.api { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 28px clamp(28px, 5vw, 4rem); align-items: center; margin-top: 28px; color: #fbf1c7; font-family: 'JetBrains Mono', monospace; font-variant-ligatures: none; }
+.api a { color: inherit; font-size: clamp(1.25rem, 3.4vw, 2.25rem); line-height: 1.5; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+.api a:hover { text-decoration-thickness: 3px; }
+.api span { display: block; }
+.api pre { padding: 0; border-radius: 0; background: none; color: inherit; font-size: clamp(0.8125rem, 1.4vw, 1rem); }
+.api mark { background: none; color: #fabd2f; }
 .package { max-width: 40rem; margin-top: 24px; }
 .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 24px clamp(28px, 5vw, 4rem); margin-top: 24px; }
 .apps dt { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; line-height: 1.2; text-wrap: balance; }
@@ -223,9 +201,8 @@ h2 { margin-bottom: 32px; }
   .map { grid-area: italy; width: 100%; max-width: 29rem; margin: 16px auto; }
   .source { grid-area: source; }
   .results { min-height: 0; }
-  .api { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
-  pre { padding: 14px; font-size: 0.75rem; }
+  pre { padding: 14px; font-size: 0.8125rem; }
 }
 </style>

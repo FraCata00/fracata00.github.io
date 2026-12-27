@@ -664,7 +664,6 @@ export const callRecordings = {
   ],
 };
 
-// Invented data for the recreated screens. Never copy names from a client.
 const INSTALL = "pip install django-istat-italian-places";
 const PACKAGE_LINKS = [
   {
@@ -707,18 +706,11 @@ export const italianPlaces = {
     map: "Map of Italy made of one dot for each municipality. The ones found by the search are lit.",
     source: "The names are those of the package. The positions on the map come from the boundaries published by ISTAT (CC BY 4.0) and are not in the package.",
   },
-  runs: {
-    items: [
-      { title: "The first time, it creates", created: 7894, updated: 0 },
-      { title: "The second time, it updates", created: 0, updated: 7894 },
-    ],
-    note: "Real output of the command, which is in Italian.",
-  },
+  runs: "Real output of the command, shortened. It is in Italian.",
   api: {
     title: "The same search, from the API",
-    text: "The package also adds the web addresses to search regions, provinces and municipalities. Search at the top of the page and this answer changes too.",
-    note: "Shortened: the first result, with its main fields.",
-    open: "Open the full answer",
+    text: "The package also adds the web addresses to search regions, provinces and municipalities. This one searches “roma”.",
+    note: "The first result, with its main fields.",
   },
   flow: {
     steps: ["ISTAT file", "Import command", "Database"],
@@ -806,6 +798,7 @@ export const italianPlaces = {
   ],
 };
 
+// Invented data for the recreated screens. Never copy names from a client.
 export const mockPayment = {
   alt: "Recreated screen of the platform: the preview of a customer payment, with three meetings included, one left out and the total.",
   nav: ["Home", "Meetings", "Interpreters", "Contracts", "Billing"],

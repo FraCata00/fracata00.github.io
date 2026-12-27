@@ -447,7 +447,6 @@ export const callRecordings = {
   details: en.callRecordings.details,
 };
 
-// Invented data for the recreated screens. Never copy names from a client.
 const PACKAGE_LINKS = [...en.italianPlaces.actions.slice(0, 2), { ...en.italianPlaces.actions[2], label: "Prova l'API" }];
 
 export const italianPlaces = {
@@ -473,18 +472,11 @@ export const italianPlaces = {
     map: "Mappa dell'Italia fatta di un punto per ogni comune. Quelli trovati dalla ricerca sono accesi.",
     source: "I nomi sono quelli del pacchetto. Le posizioni sulla mappa vengono dai confini pubblicati dall'ISTAT (CC BY 4.0) e nel pacchetto non ci sono.",
   },
-  runs: {
-    items: [
-      { title: "La prima volta crea", created: 7894, updated: 0 },
-      { title: "La seconda volta aggiorna", created: 0, updated: 7894 },
-    ],
-    note: "Output vero del comando.",
-  },
+  runs: "Output vero del comando, abbreviato.",
   api: {
     title: "La stessa ricerca, dall'API",
-    text: "Il pacchetto aggiunge anche gli indirizzi web per cercare regioni, province e comuni. Cerca in cima alla pagina e cambia anche questa risposta.",
-    note: "Abbreviata: il primo risultato, con i campi principali.",
-    open: "Apri la risposta completa",
+    text: "Il pacchetto aggiunge anche gli indirizzi web per cercare regioni, province e comuni. Questo cerca «roma».",
+    note: "Il primo risultato, con i campi principali.",
   },
   flow: {
     steps: ["File ISTAT", "Comando di import", "Database"],
@@ -537,6 +529,7 @@ export const italianPlaces = {
   details: en.italianPlaces.details,
 };
 
+// Invented data for the recreated screens. Never copy names from a client.
 export const mockPayment = {
   alt: "Schermata ridisegnata della piattaforma: l'anteprima del pagamento di un cliente, con tre incontri inclusi, uno escluso e il totale.",
   nav: ["Home", "Incontri", "Interpreti", "Contratti", "Fatturazione"],

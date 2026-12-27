@@ -1,4 +1,5 @@
 import {
+  mdiApi,
   mdiGithub,
   mdiLanguagePython,
 } from "@mdi/js";
@@ -20,6 +21,7 @@ export const ui = {
     openSource: "Open source",
     about: "About me",
     how: "How it works",
+    usedIn: "Where it's used",
     decisions: "Decisions",
     also: "Also on this project",
   },
@@ -663,6 +665,146 @@ export const callRecordings = {
 };
 
 // Invented data for the recreated screens. Never copy names from a client.
+const INSTALL = "pip install django-istat-italian-places";
+const PACKAGE_LINKS = [
+  {
+    label: "PyPI",
+    href: "https://pypi.org/project/django-istat-italian-places/",
+    icon: mdiLanguagePython,
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/FraCata00/django-istat-italian-places",
+    icon: mdiGithub,
+  },
+  {
+    label: "Try the API",
+    href: "https://djangoistat.koyeb.app",
+    icon: mdiApi,
+  },
+];
+
+export const italianPlaces = {
+  title: "Every Italian municipality, in one command",
+  ctx: "Open source · Django package on PyPI · since 2023",
+  mock: "places",
+  summary:
+    "Almost every Italian business app needs regions, provinces and municipalities. This package brings the official data from ISTAT, the national statistics office, into a Django project, with search and an API ready to use.",
+  install: INSTALL,
+  actions: PACKAGE_LINKS,
+  search: {
+    label: "Search a municipality",
+    placeholder: "Type a name",
+    tries: ["roma", "ate", "ago", "asco", "engo"],
+    hint: "Many names tell you where they are: “ate” is mostly in Lombardy.",
+    all: "{n} municipalities, one dot each",
+    many: "{n} municipalities.",
+    region: "Most common region: {region}, {share}%",
+    first: "The first {rows} of {n}",
+    none: "No municipality with this name. Check the accents: “Forlì”, not “Forli”.",
+    failed: "The map could not load. Reload the page to try again.",
+    map: "Map of Italy made of one dot for each municipality. The ones found by the search are lit.",
+    source: "The names are those of the package. The positions on the map come from the boundaries published by ISTAT (CC BY 4.0) and are not in the package.",
+  },
+  runs: {
+    items: [
+      { title: "The first time, it creates", created: 7896, updated: 0 },
+      { title: "The second time, it updates", created: 0, updated: 7896 },
+    ],
+    note: "Real output of the command, which is in Italian.",
+  },
+  api: {
+    title: "The same search, from the API",
+    text: "The package also adds the web addresses to search regions, provinces and municipalities. Search at the top of the page and this answer changes too.",
+    note: "Shortened: only the first result.",
+    open: "Open the full answer",
+  },
+  flow: {
+    steps: ["ISTAT file", "Import command", "Database"],
+    results: ["Admin", "API"],
+    text: "One command downloads the list and saves it. The same command updates it.",
+  },
+  usedIn: {
+    text: "It is in production in two company applications.",
+    apps: [
+      { name: "A platform for interpreting services", use: "Provinces and municipalities of customers, interpreters and jobs." },
+      { name: "An order and shipping system", use: "Provinces of orders and warehouses, and their codes for couriers." },
+    ],
+  },
+  part: "I designed, wrote and published it, and I maintain it. A colleague added the filter of municipalities by province.",
+  decisions: [
+    {
+      title: "An import you can safely repeat",
+      problem: "Municipalities change: they merge, or change name or province.",
+      so: "the import recognises each one by its ISTAT code, updates the existing ones and adds the new ones. If something goes wrong, nothing changes.",
+      trade: {
+        label: "The cost:",
+        text: "abolished municipalities stay in the database, to be handled by hand.",
+      },
+    },
+    {
+      title: "A read-only API",
+      problem: "The data belongs to ISTAT, not to whoever uses it.",
+      so: "the API can search and filter, not edit.",
+      trade: {
+        label: "The cost:",
+        text: "corrections go through the admin, and the next import overwrites them.",
+      },
+    },
+    {
+      title: "Keep the original row too",
+      problem: "The ISTAT file has more columns than most projects need.",
+      so: "each municipality keeps its full row, including for example the land registry code.",
+      trade: {
+        label: "The cost:",
+        text: "the database takes more space.",
+      },
+    },
+  ],
+  also: [
+    "The tests run on Python 3.10 to 3.13 and Django 4.2, 5.2 and 6.0.",
+    "Search puts shorter names first: “roma” finds Rome straight away.",
+    "The public API is a second open source project, with Docker and Swagger documentation.",
+  ],
+  stack: ["Python", "Django", "Django REST framework", "django-filter", "pytest", "GitHub Actions"],
+  details: [
+    {
+      title: "Updating thousands of rows with few queries",
+      rows: [
+        {
+          k: "Problem",
+          v: "The file has almost 8,000 municipalities. Looking up and saving them one by one would take thousands of queries.",
+        },
+        {
+          k: "Approach",
+          v: "One query loads the existing rows, indexed by ISTAT code. The new ones go through <code>bulk_create</code> and the others through <code>bulk_update</code>, 500 at a time, inside <code>transaction.atomic</code>.",
+        },
+        {
+          k: "Outcome",
+          v: "Existing rows keep their primary key, so the foreign keys of the host project stay valid after an update.",
+        },
+      ],
+      caption: "Simplified from the package",
+      code: [
+        '<span class="tk">with</span> transaction.<span class="tf">atomic</span>():',
+        '    known = {c.code: c <span class="tk">for</span> c <span class="tk">in</span> <span class="tt">Comune</span>.objects.<span class="tf">all</span>()}',
+        '    new, old = [], []',
+        '    <span class="tk">for</span> row <span class="tk">in</span> rows:',
+        '        fields = <span class="tf">to_fields</span>(row)',
+        '        comune = known.<span class="tf">get</span>(fields[<span class="ts">"code"</span>])',
+        '        <span class="tk">if</span> comune <span class="tk">is</span> <span class="tk">None</span>:',
+        '            new.<span class="tf">append</span>(<span class="tt">Comune</span>(**fields))',
+        '            <span class="tk">continue</span>',
+        '        <span class="tk">for</span> name, value <span class="tk">in</span> fields.<span class="tf">items</span>():',
+        '            <span class="tf">setattr</span>(comune, name, value)',
+        '        old.<span class="tf">append</span>(comune)',
+        '    <span class="tt">Comune</span>.objects.<span class="tf">bulk_create</span>(new, batch_size=<span class="tn">500</span>)',
+        '    <span class="tt">Comune</span>.objects.<span class="tf">bulk_update</span>(old, <span class="tt">FIELDS</span>, batch_size=<span class="tn">500</span>)',
+      ].join("\n"),
+    },
+  ],
+};
+
 export const mockPayment = {
   alt: "Recreated screen of the platform: the preview of a customer payment, with three meetings included, one left out and the total.",
   nav: ["Home", "Meetings", "Interpreters", "Contracts", "Billing"],
@@ -766,21 +908,11 @@ export const toolbox = [
 export const openSource = [
   {
     title: "django-istat-italian-places",
-    tagline: "Django app · published on PyPI · MIT",
-    text: "Official data on Italian regions, provinces and municipalities from ISTAT, the national statistics office, as ready-to-use Django models, fixtures and admin. No need to import it again in every project.",
-    install: "pip install django-istat-italian-places",
-    actions: [
-      {
-        label: "PyPI",
-        href: "https://pypi.org/project/django-istat-italian-places/",
-        icon: mdiLanguagePython,
-      },
-      {
-        label: "GitHub",
-        href: "https://github.com/FraCata00/django-istat-italian-places",
-        icon: mdiGithub,
-      },
-    ],
+    tagline: "Django app · published on PyPI · BSD",
+    text: "Official data on Italian regions, provinces and municipalities from ISTAT, the national statistics office, as Django models with admin and API. One command imports it and keeps it up to date. It is in production in two company applications.",
+    page: "./work/italian-places/",
+    install: INSTALL,
+    actions: PACKAGE_LINKS,
   },
 ];
 

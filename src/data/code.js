@@ -62,3 +62,17 @@ export const findLiveCode = `def find_live(segments):
 
     return [s for s in segments
             if not s.recorded]`;
+
+// Only in the social image.
+export const importCode = `def import_places(rows):
+    """Repeat it to update."""
+    known = {
+        p.code: p
+        for p in Place.objects.all()
+    }
+    new = [
+        row for row in rows
+        if row.code not in known
+    ]
+    Place.objects.bulk_create(new)
+    update(known, rows)`;

@@ -87,11 +87,13 @@
 .hue-phones      { --field: #43654d; --handle: #8ec07c; --accent2: #356647; }
 .hue-chart       { --field: #8a6526; --handle: #fabd2f; --accent2: #7c4f0a; }
 .hue-recording   { --field: #6f3b59; --handle: #d3869b; --accent2: #8f3f71; }
-[data-theme="dark"] :is(.hue-assignments, .hue-phones, .hue-chart, .hue-recording) { --accent2: var(--handle); }
+.hue-places      { --field: #7a3a34; --handle: #fb7462; --accent2: #9d0006; }
+[data-theme="dark"] :is(.hue-assignments, .hue-phones, .hue-chart, .hue-recording, .hue-places) { --accent2: var(--handle); }
 [data-theme="dark"] .hue-assignments { --field: #1e3f46; }
 [data-theme="dark"] .hue-phones      { --field: #2e4639; }
 [data-theme="dark"] .hue-chart       { --field: #5d4726; }
 [data-theme="dark"] .hue-recording   { --field: #4f2e42; }
+[data-theme="dark"] .hue-places      { --field: #542d29; }
 
 /* A number, so that CodeReveal.vue can animate its divider. */
 @property --x { syntax: '<number>'; inherits: true; initial-value: 0; }

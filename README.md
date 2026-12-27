@@ -7,12 +7,13 @@
 
 <a href="https://francescocataldo.dev"><img src="preview.png" width="49%" alt="Home page, light theme" /></a> <a href="https://francescocataldo.dev"><img src="preview-dark.png" width="49%" alt="Home page, dark theme" /></a>
 
-A static site in English and Italian, with a home page and four case studies:
+A static site in English and Italian, with a home page and five case studies:
 [an interpreting services platform](https://francescocataldo.dev/work/interpreting-platform/),
 [a phone interpreting app](https://francescocataldo.dev/work/interpreter-app/),
-[a structural monitoring platform](https://francescocataldo.dev/work/monitoring-platform/) and
-[a phone recording analyser](https://francescocataldo.dev/work/call-recordings/).
-The screens are real, except those of the recording analyser and two details, which are redrawn. All the data is invented. On the home page, a divider shows some invented code behind each screen.
+[a structural monitoring platform](https://francescocataldo.dev/work/monitoring-platform/),
+[a phone recording analyser](https://francescocataldo.dev/work/call-recordings/) and
+[an open source Django package](https://francescocataldo.dev/work/italian-places/).
+The screens are real, except those of the recording analyser and two details, which are redrawn. Their data is invented. The Django package has a map of the Italian municipalities, with public data from ISTAT (CC BY 4.0). On the home page, a divider shows some invented code behind each screen.
 
 ## Stack
 
@@ -51,6 +52,7 @@ scripts/                      # prerendering, checks, social images
 src/
 ├── data/en.js, it.js         # all the text of the site
 ├── data/code.js              # the invented code shown behind the screens
+├── data/comuni.json          # the map of the Django package, written by scripts/comuni.py
 ├── shots.js                  # the real screens of each project
 ├── highlight.js              # colours that code
 ├── i18n.js                   # vue-i18n setup

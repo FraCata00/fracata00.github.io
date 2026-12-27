@@ -40,7 +40,7 @@ export const hero = {
   em: "data-heavy",
   lede: "I'm a full-stack developer in Turin, mostly with Python and Django. I work on products people use every day, from the database to the web app to the phone in their hand.",
   now: "I have 5+ years of experience and work at {company}.",
-  email: "Email me",
+  projects: "See the projects",
   drag: "Drag the divider: code on the left, what people see on the right.",
   note: "Invented code and data",
   slider: "Move the divider between the code and the chart",
@@ -51,7 +51,7 @@ export const hero = {
 
 // The short version on the home page, and the whole story in about/.
 export const about = {
-  text: "I built my first PC at 7, with my dad and my uncle. Today I like to follow things from the database to the screen. I work at Spinforward, on software that people use every day.",
+  text: "I built my first PC at 7, with my dad and my uncle. Today I like to follow things from the database to the screen. I work at Spinforward, on software that people use every day. I use Claude Code and its agents a lot: I study the problem, decide which way to go and review the code.",
   more: "Read my story",
 };
 
@@ -735,7 +735,6 @@ export const toolbox = [
       "Django REST Framework",
       "Celery",
       "Redis",
-      "django-filter",
       "FastAPI",
     ],
   },
@@ -743,9 +742,6 @@ export const toolbox = [
     h: "Data",
     items: [
       "PostgreSQL",
-      "Partial indexes",
-      "EXPLAIN",
-      "json_agg / orjson",
       "NumPy",
       "faster-whisper / Ollama",
     ],
@@ -758,10 +754,11 @@ export const toolbox = [
     h: "Test & ship",
     items: [
       "pytest",
-      "factory_boy",
       "GitLab CI/CD",
       "Docker / Swarm",
       "Traefik · Gunicorn",
+      "Git",
+      "Claude Code",
     ],
   },
 ];

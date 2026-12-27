@@ -47,7 +47,7 @@ for region in regions:
     for p in region["provinces"]:
         provinces[p["code"]] = {
             "name": p["denomination"], "sign": p["auto_code"], "code": p["code"],
-            "region": region["denomination"], "area": region["geographic_partition"], "comuni": [],
+            "region": region["denomination"], "comuni": [],
         }
 
 for comune in sorted(read("comuni"), key=lambda c: c["code"]):

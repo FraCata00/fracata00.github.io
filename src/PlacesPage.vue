@@ -53,7 +53,7 @@ const status = computed(() => {
 })
 
 // The answer of the API to the same search, or to "roma" before there is one.
-const ROMA = { name: 'Roma', code: '058091', province: { name: 'Roma', sign: 'RM', code: '058', area: 'Centro' } }
+const ROMA = { name: 'Roma', code: '058091', province: { name: 'Roma', sign: 'RM' } }
 const answer = computed(() => {
   const searching = places.value.length && word.value
   const text = searching ? word.value : 'roma'
@@ -66,9 +66,7 @@ const answer = computed(() => {
       results: first ? [{
         denomination: first.name,
         code: first.code,
-        progressive: Number(first.code.slice(3)),
-        geographic_partition: first.province.area,
-        province: { denomination: first.province.name, code: first.province.code, auto_code: first.province.sign },
+        province: { denomination: first.province.name, auto_code: first.province.sign },
       }] : [],
     }, null, 2),
   }
@@ -76,7 +74,7 @@ const answer = computed(() => {
 </script>
 
 <template>
-  <CaseStudy name="italianPlaces">
+  <CaseStudy name="italianPlaces" :from="{ id: 'oss', title: 'openSource' }">
     <template #header>
       <div class="hero">
         <div class="intro">
@@ -108,7 +106,7 @@ const answer = computed(() => {
 
         <div class="italy">
           <PlacesMap :places="places" :found="found" :active="pointed ?? chosen" :label="study.search.map" @point="pointed = $event" @pick="choose" />
-          <p class="small">{{ study.search.source }}</p>
+          <p class="small source">{{ study.search.source }}</p>
         </div>
       </div>
     </template>
@@ -137,15 +135,15 @@ Import completato.</pre>
         </figure>
       </div>
       <p class="small">{{ study.runs.note }}</p>
+      <div class="package"><PackageLinks :install="study.install" :actions="study.actions" /></div>
     </template>
 
-    <template #after-how>
+    <template #after-decisions>
       <section>
         <h2 class="display">{{ study.api.title }}</h2>
         <div class="api">
           <div>
             <p>{{ study.api.text }}</p>
-            <PackageLinks :install="study.install" :actions="study.actions" />
           </div>
           <div>
             <pre tabindex="0"><span class="tk">GET</span> {{ answer.path }}
@@ -200,14 +198,19 @@ pre { overflow-x: auto; padding: 18px 20px; border-radius: 10px; background: var
 h2 { margin-bottom: 32px; }
 .claim { font-size: clamp(1.1875rem, 2.4vw, 1.5rem); font-weight: 500; line-height: 1.4; }
 .api { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px clamp(28px, 5vw, 4rem); }
-.api pre { min-height: 24rem; }
+.api pre { min-height: 17.5rem; }
+.package { max-width: 40rem; margin-top: 24px; }
 .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 24px clamp(28px, 5vw, 4rem); margin-top: 24px; }
 .apps dt { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; line-height: 1.2; text-wrap: balance; }
 .apps dd { margin: 8px 0 0; }
 
 @media (max-width: 860px) {
-  .hero { grid-template: none / minmax(0, 1fr); grid-template-areas: 'intro' 'search' 'italy' 'results'; }
-  .italy { width: 100%; max-width: 29rem; margin: 16px auto 0; }
+  .hero { grid-template: none / minmax(0, 1fr); grid-template-areas: 'intro' 'search' 'italy' 'results' 'source'; }
+  /* The map and its note are apart, with the results between them. */
+  .italy { display: contents; }
+  .map { grid-area: italy; width: 100%; max-width: 29rem; margin: 16px auto; }
+  .source { grid-area: source; }
+  .results { min-height: 0; }
   .api { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {

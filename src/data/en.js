@@ -685,7 +685,7 @@ const PACKAGE_LINKS = [
 ];
 
 export const italianPlaces = {
-  title: "Every Italian municipality, in one command",
+  title: "Every Italian municipality, in\u00a0one\u00a0command",
   ctx: "Open source · Django package on PyPI · since 2023",
   mock: "places",
   summary:
@@ -716,7 +716,7 @@ export const italianPlaces = {
   api: {
     title: "The same search, from the API",
     text: "The package also adds the web addresses to search regions, provinces and municipalities. Search at the top of the page and this answer changes too.",
-    note: "Shortened: only the first result.",
+    note: "Shortened: the first result, with its main fields.",
     open: "Open the full answer",
   },
   flow: {

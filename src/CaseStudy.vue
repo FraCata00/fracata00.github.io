@@ -13,7 +13,11 @@ import { keepDots } from './keepDots'
 import { shots } from './shots'
 
 // `name` is the key of a case study in data/.
-const props = defineProps({ name: { type: String, required: true } })
+const props = defineProps({
+  name: { type: String, required: true },
+  // The section of the home page that leads here, with its title in `ui.sections`.
+  from: { type: Object, default: () => ({ id: 'work', title: '' }) },
+})
 
 const { t, tm } = useI18n()
 const study = tm(props.name)
@@ -36,7 +40,7 @@ const mocks = {
 <template>
   <PageShell :home="home" :class="`hue-${study.mock}`">
     <header class="top">
-      <a class="back" :href="`${home}#work`"><v-icon :icon="mdiArrowLeft" size="20" />{{ t('ui.allProjects') }}</a>
+      <a class="back" :href="`${home}#${from.id}`"><v-icon :icon="mdiArrowLeft" size="20" />{{ from.title ? t(`ui.sections.${from.title}`) : t('ui.allProjects') }}</a>
       <!-- PlacesPage.vue has its own opening and more sections. -->
       <slot name="header">
         <h1 class="display">{{ study.title }}</h1>
@@ -67,8 +71,6 @@ const mocks = {
       </div>
     </section>
 
-    <slot name="after-how" />
-
     <section>
       <h2 class="display">{{ t('ui.myPart') }}</h2>
       <p>{{ study.part }}</p>
@@ -87,6 +89,8 @@ const mocks = {
         </div>
       </article>
     </section>
+
+    <slot name="after-decisions" />
 
     <section>
       <h2 class="display">{{ t('ui.sections.also') }}</h2>

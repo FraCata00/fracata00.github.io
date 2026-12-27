@@ -451,7 +451,7 @@ export const callRecordings = {
 const PACKAGE_LINKS = [...en.italianPlaces.actions.slice(0, 2), { ...en.italianPlaces.actions[2], label: "Prova l'API" }];
 
 export const italianPlaces = {
-  title: "Tutti i comuni d'Italia, in un comando",
+  title: "Tutti i comuni d'Italia, in\u00a0un\u00a0comando",
   ctx: "Open source · pacchetto Django su PyPI · dal 2023",
   mock: en.italianPlaces.mock,
   summary:
@@ -482,7 +482,7 @@ export const italianPlaces = {
   api: {
     title: "La stessa ricerca, dall'API",
     text: "Il pacchetto aggiunge anche gli indirizzi web per cercare regioni, province e comuni. Cerca in cima alla pagina e cambia anche questa risposta.",
-    note: "Abbreviata: solo il primo risultato.",
+    note: "Abbreviata: il primo risultato, con i campi principali.",
     open: "Apri la risposta completa",
   },
   flow: {

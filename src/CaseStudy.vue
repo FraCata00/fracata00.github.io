@@ -43,7 +43,7 @@ const mocks = {
       <div class="shot">
         <div class="field">
           <div>
-            <RealShot v-if="real" :shot="real.main" :alt="t(`realScreens.${study.mock}.main`)" />
+            <RealShot v-if="real" eager :shot="real.main" :alt="t(`realScreens.${study.mock}.main`)" />
             <component :is="mocks[study.mock]" v-else />
           </div>
         </div>

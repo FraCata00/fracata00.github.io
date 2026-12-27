@@ -18,6 +18,8 @@ export default defineConfig(({ isSsrBuild }) => ({
   build: {
     rolldownOptions: { input: isSsrBuild ? scripts : pages },
     copyPublicDir: !isSsrBuild,
+    // Inside the CSS, the small fonts of other alphabets would load on every page.
+    assetsInlineLimit: 0,
   },
   ssr: { noExternal: ['vuetify'] },
   // Only the Composition API of vue-i18n is used: leave the legacy one out of the bundle.

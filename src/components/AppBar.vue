@@ -93,12 +93,12 @@ onUnmounted(() => {
 
 <template>
   <v-app-bar flat color="background" class="appbar" height="62">
-    <v-container class="content d-flex align-center py-0">
+    <v-container class="content bar">
       <a v-if="home" class="brand" :href="home">{{ profile.name }} {{ profile.surname }}</a>
       <button v-else type="button" class="brand" :aria-label="`${profile.name} ${profile.surname}, ${t('ui.backToTop')}`" @click="scrollToTop">
         {{ profile.name }} {{ profile.surname }}
       </button>
-      <v-chip size="small" variant="tonal" color="primary" label class="ml-3 otw" :append-icon="mdiPasta">
+      <v-chip size="small" variant="tonal" color="primary" label class="otw" :append-icon="mdiPasta">
         <i>ciao!</i>
       </v-chip>
       <nav class="nav-links" :aria-label="t('ui.nav.label')">
@@ -190,6 +190,9 @@ onUnmounted(() => {
   z-index: 2450 !important;
 }
 
+/* The size of the page column comes from main.css. */
+.bar { display: flex; align-items: center; padding-block: 0; }
+
 .brand {
   font-family: var(--serif);
   font-weight: 500;
@@ -261,6 +264,7 @@ onUnmounted(() => {
 .options :deep(.v-icon) { color: var(--accent); opacity: 1; font-size: 1.25rem; }
 .options :deep(.v-list-subheader) { min-height: 30px; font-size: 0.8125rem; color: var(--ink-soft); opacity: 1; }
 
+.otw { margin-left: 12px; }
 .menu-btn { display: none; }
 
 @media (max-width: 960px) {

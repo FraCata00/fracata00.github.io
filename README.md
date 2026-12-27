@@ -3,15 +3,15 @@
 [![CI & Deploy](https://github.com/FraCata00/fracata00.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/FraCata00/fracata00.github.io/actions/workflows/deploy.yml)
 [![Security scan](https://github.com/FraCata00/fracata00.github.io/actions/workflows/security.yml/badge.svg)](https://github.com/FraCata00/fracata00.github.io/actions/workflows/security.yml)
 
-**[fracata00.github.io](https://fracata00.github.io)** · [in italiano](https://fracata00.github.io/it/)
+**[francescocataldo.dev](https://francescocataldo.dev)** · [in italiano](https://francescocataldo.dev/it/)
 
-<a href="https://fracata00.github.io"><img src="preview.png" width="49%" alt="Home page, light theme" /></a> <a href="https://fracata00.github.io"><img src="preview-dark.png" width="49%" alt="Home page, dark theme" /></a>
+<a href="https://francescocataldo.dev"><img src="preview.png" width="49%" alt="Home page, light theme" /></a> <a href="https://francescocataldo.dev"><img src="preview-dark.png" width="49%" alt="Home page, dark theme" /></a>
 
 A static site in English and Italian, with a home page and four case studies:
-[an interpreting services platform](https://fracata00.github.io/work/interpreting-platform/),
-[a phone interpreting app](https://fracata00.github.io/work/interpreter-app/),
-[a structural monitoring platform](https://fracata00.github.io/work/monitoring-platform/) and
-[a phone recording analyser](https://fracata00.github.io/work/call-recordings/).
+[an interpreting services platform](https://francescocataldo.dev/work/interpreting-platform/),
+[a phone interpreting app](https://francescocataldo.dev/work/interpreter-app/),
+[a structural monitoring platform](https://francescocataldo.dev/work/monitoring-platform/) and
+[a phone recording analyser](https://francescocataldo.dev/work/call-recordings/).
 The screens are real, except those of the recording analyser and two details, which are redrawn. All the data is invented. On the home page, a divider shows some invented code behind each screen.
 
 ## Stack

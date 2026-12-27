@@ -27,7 +27,7 @@ The screens are real, except those of the recording analyser and two details, wh
 
 ## Run it locally
 
-You need the Node version in `.nvmrc`. `check` and `images` also need Chrome, Brave or Chromium.
+You need the Node version in `.nvmrc`. `check` and `images` also need Chrome, Brave or Chromium, and `check` needs WebKit: `npx playwright install webkit`.
 
 ```bash
 npm ci
@@ -35,7 +35,7 @@ npm run dev        # development server
 npm run build      # production build in dist/, with prerendered pages
 npm run preview    # serve the production build
 npm run lint       # ESLint, and the same keys in both languages
-npm run check      # opens every built page in a browser and looks for problems
+npm run check      # opens every built page in Chrome and WebKit and looks for problems
 npm run images     # draws the social images again
 ```
 
@@ -65,7 +65,7 @@ To change a text, edit it in both `src/data/en.js` and `src/data/it.js`.
 
 ## CI and security
 
-- **`deploy.yml`** lints and builds every pull request, then opens the pages in Chrome with `npm run check`. If the check fails, its screenshots are attached to the run. A push to `main` also publishes the site.
+- **`deploy.yml`** lints and builds every pull request, then opens the pages in Chrome, Firefox and WebKit with `npm run check`. If the check fails, its screenshots are attached to the run. A push to `main` also publishes the site.
 - **`security.yml`** runs [Trivy](https://trivy.dev) on pull requests, on `main` and every Monday. It fails on high and critical CVEs in the dependencies, build tools included, and on committed secrets.
 - CodeQL looks for vulnerabilities in the code and in the workflows. It is turned on in the repository settings, so it has no file here.
 - Dependabot proposes updates every month. GitHub Actions must be pinned to a commit SHA, and only those of GitHub and Trivy can run.

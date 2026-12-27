@@ -41,9 +41,12 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Check the pages in a browser
+      - name: Install Firefox and WebKit
+        run: npx playwright install --with-deps firefox webkit
+
+      - name: Check the pages in three browsers
         id: check
-        # Uses the Chrome already installed on the runner.
+        # The third is the Chrome already installed on the runner.
         run: npm run check
         timeout-minutes: 5
 

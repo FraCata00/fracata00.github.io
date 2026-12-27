@@ -1,9 +1,7 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
-import { shots } from '../shots'
 
 const { t, tm } = useI18n()
-const hasShots = Object.keys(shots).length > 0
 </script>
 
 <template>
@@ -12,19 +10,17 @@ const hasShots = Object.keys(shots).length > 0
       <template #em><em>{{ t('ui.talk.em') }}</em></template>
     </i18n-t>
 
-    <v-row class="mt-3">
-      <v-col v-for="l in tm('contacts')" :key="l.label" cols="12" sm="6">
-        <a :href="l.href" :target="l.href.startsWith('http') ? '_blank' : undefined" rel="noopener" class="contact-link">
-          <span class="lab">{{ l.kind }}</span>
-          <span>{{ l.label }}</span>
-        </a>
-      </v-col>
-    </v-row>
+    <div class="links">
+      <a v-for="l in tm('contacts')" :key="l.label" :href="l.href" :target="l.href.startsWith('http') ? '_blank' : undefined" rel="noopener" class="contact-link">
+        <span class="lab">{{ l.kind }}</span>
+        <span>{{ l.label }}</span>
+      </a>
+    </div>
 
     <div class="colophon">
       <span v-for="c in tm('ui.colophon')" :key="c">{{ c }}</span>
     </div>
-    <p v-if="hasShots" class="rights">{{ t('realScreens.rights') }}</p>
+    <p class="rights">{{ t('realScreens.rights') }}</p>
   </footer>
 </template>
 
@@ -34,6 +30,7 @@ const hasShots = Object.keys(shots).length > 0
 .foot::after { display: none; }
 [data-theme="dark"] .foot { --accent: #fe8019; }
 .foot-title { overflow-wrap: anywhere; font-size: clamp(3rem, 1.5rem + 6vw, 6rem); margin-bottom: 20px; }
+.links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 12px; }
 .contact-link { display: flex; flex-wrap: wrap; gap: 0 14px; padding: 12px 0; border-bottom: 1px solid var(--rule); color: inherit; font-size: 1.0625rem; overflow-wrap: anywhere; }
 .contact-link:hover { border-color: currentColor; text-decoration: none; }
 .lab { min-width: 76px; }
@@ -44,5 +41,8 @@ const hasShots = Object.keys(shots).length > 0
 /* Room for the back-to-top button. */
 @media (max-width: 1100px) {
   .foot { padding-bottom: 88px; }
+}
+@media (max-width: 599px) {
+  .links { grid-template-columns: minmax(0, 1fr); }
 }
 </style>

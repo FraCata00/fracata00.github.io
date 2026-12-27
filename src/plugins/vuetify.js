@@ -1,4 +1,5 @@
-import 'vuetify/styles'
+// Without the utility classes (d-flex, mt-3, bg-red…), which are most of its CSS.
+import 'vuetify/styles/core'
 import { createVuetify } from 'vuetify'
 import { aliases, mdi } from 'vuetify/iconsets/mdi-svg'
 

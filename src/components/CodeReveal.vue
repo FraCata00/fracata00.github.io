@@ -37,6 +37,7 @@ function toggle() {
 }
 
 const box = ref(null)
+let start = null
 let dragging = false
 function follow(e) {
   const { left, width } = box.value.getBoundingClientRect()
@@ -47,16 +48,23 @@ function onDown(e) {
   if (e.button || !e.isPrimary) return
   // Keeps the native slider from jumping: the whole box is the handle.
   e.preventDefault()
-  dragging = true
   box.value.setPointerCapture(e.pointerId)
-  // On a phone a tap may be the start of a scroll: wait for the move.
-  if (e.pointerType === 'mouse') follow(e)
+  start = e
+  dragging = e.pointerType === 'mouse'
+  if (dragging) follow(e)
 }
 function onMove(e) {
-  if (dragging && e.isPrimary) follow(e)
+  if (!start || !e.isPrimary) return
+  // A finger drags the divider only sideways: up and down it scrolls the page.
+  const dx = Math.abs(e.clientX - start.clientX)
+  const dy = Math.abs(e.clientY - start.clientY)
+  if (dx > 8 && dx > dy) dragging = true
+  if (dragging) follow(e)
 }
 function onUp(e) {
-  if (e.isPrimary) dragging = false
+  if (!e.isPrimary) return
+  start = null
+  dragging = false
 }
 </script>
 

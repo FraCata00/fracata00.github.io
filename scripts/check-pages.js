@@ -91,6 +91,50 @@ async function check(browser, engine, path, theme, [width, height]) {
   await context.close()
 }
 
+// The two menus of the home page, opened and closed with the keyboard.
+async function checkMenus(browser, engine, path, theme) {
+  for (const [button, menu, [width, height]] of [['.menu-btn', '[role=dialog]', PHONE], ['.options-btn', '.options', COMPUTER]]) {
+    const report = text => problems.push(`${menu} ${theme}-${engine}: ${text}`)
+    const page = await browser.newPage({ viewport: { width, height }, colorScheme: theme, reducedMotion: 'reduce' })
+    await page.goto(server.resolvedUrls.local[0] + path, { waitUntil: 'networkidle' })
+    await page.locator(button).press('Enter')
+    // The menus take a moment to open and to close.
+    await page.waitForTimeout(500)
+    await page.keyboard.press('ArrowDown')
+    if (!await page.locator(`${menu} :focus`).count()) report('the focus does not enter the menu')
+    await page.evaluate(axe.source)
+    const { violations } = await page.evaluate(s => window.axe.run(s), menu)
+    for (const { id } of violations) report(`axe ${id}`)
+    await page.keyboard.press('Escape')
+    await page.waitForTimeout(500)
+    if (!await page.locator(`${button}:focus`).count()) report('the focus does not go back to the button')
+    await page.close()
+  }
+}
+
+// A finger on a screen: up and down it scrolls the page, sideways it moves the
+// divider. Only Chrome can simulate it.
+async function checkSwipe(browser, path) {
+  const page = await browser.newPage({ viewport: { width: PHONE[0], height: PHONE[1] }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' })
+  await page.goto(server.resolvedUrls.local[0] + path, { waitUntil: 'networkidle' })
+  const cdp = await page.context().newCDPSession(page)
+  const box = page.locator('.field .box').first()
+  async function dividerAfter(dx, dy) {
+    await box.evaluate(e => e.scrollIntoView({ block: 'center' }))
+    const { x, y, width, height } = await box.boundingBox()
+    const touch = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints })
+    for (let i = 0; i <= 20; i++) {
+      await touch(i ? 'touchMove' : 'touchStart', [{ x: x + width / 2 + dx * i / 20, y: y + height / 2 + dy * i / 20 }])
+    }
+    await touch('touchEnd', [])
+    await page.waitForTimeout(200)
+    return box.evaluate(e => Number(e.style.getPropertyValue('--x')))
+  }
+  if (await dividerAfter(20, -120) !== 0) problems.push('swipe: scrolling the page moves the divider')
+  if (await dividerAfter(100, 10) < 50) problems.push('swipe: a finger does not move the divider')
+  await page.close()
+}
+
 rmSync(SHOTS, { recursive: true, force: true })
 mkdirSync(SHOTS)
 const problems = []
@@ -103,6 +147,10 @@ try {
     await Promise.all(Array.from({ length: Math.min(4, availableParallelism()) }, async () => {
       while (views.length) await check(browser, engine, ...views.shift())
     }))
+    if (paths.includes('it/')) {
+      await Promise.all(['light', 'dark'].map(theme => checkMenus(browser, engine, 'it/', theme)))
+      if (engine === 'chrome') await checkSwipe(browser, 'it/')
+    }
     await browser.close()
   }
 } finally {

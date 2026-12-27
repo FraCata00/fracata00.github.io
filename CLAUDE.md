@@ -37,8 +37,14 @@ Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind
 
 - The CSP in every HTML page, `public/404.html` included, allows only the site's own files. Put scripts in a file, install fonts from Fontsource, and serve images from the repo.
 - `v-html` in `TechDetails.vue` is safe because its content is written by hand in `src/data/`. Keep it for that content only.
-- Pin GitHub Actions to a commit SHA, with the version in a comment.
+- Pin GitHub Actions to a commit SHA, with the version in a comment. The repository settings refuse unpinned actions, also inside other actions, and allow only those of GitHub and Trivy: Francesco must allow any other one there first.
 - Files in `public/` are published as they are. Check PDFs and images for personal data and metadata first.
+
+## Hosting
+
+- Keep the repository public and its name unchanged. GitHub Free turns Pages off for a private repository. The name `fracata00.github.io` keeps the redirect from the old address and serves the Glassdeck page at `/glassdeck/`.
+- The domain `francescocataldo.dev` is set in the Pages settings: a `CNAME` file is not needed. Its DNS is on Cloudflare with the proxy off, so that GitHub can renew the certificate.
+- The domain sends no email, and its SPF, DKIM and DMARC records reject all of it. Change them before using an address on it.
 
 ## Git
 

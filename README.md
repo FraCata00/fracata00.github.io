@@ -23,6 +23,7 @@ The screens are real, except those of the recording analyser and two details, wh
 | Languages | vue-i18n                                                  |
 | Build     | Vite 8, one prerendered HTML file per page and language   |
 | Hosting   | GitHub Pages, deployed by GitHub Actions                  |
+| Domain    | `francescocataldo.dev`, with the DNS on Cloudflare        |
 
 ## Run it locally
 
@@ -66,7 +67,8 @@ To change a text, edit it in both `src/data/en.js` and `src/data/it.js`.
 
 - **`deploy.yml`** lints and builds every pull request, then opens the pages in Chrome with `npm run check`. If the check fails, its screenshots are attached to the run. A push to `main` also publishes the site.
 - **`security.yml`** runs [Trivy](https://trivy.dev) on pull requests, on `main` and every Monday. It fails on high and critical CVEs in the dependencies, build tools included, and on committed secrets.
-- Dependabot proposes updates every month. GitHub Actions are pinned to a commit SHA.
+- CodeQL looks for vulnerabilities in the code and in the workflows. It is turned on in the repository settings, so it has no file here.
+- Dependabot proposes updates every month. GitHub Actions must be pinned to a commit SHA, and only those of GitHub and Trivy can run.
 - A Content Security Policy in every page allows only the site's own files.
 
 ## License

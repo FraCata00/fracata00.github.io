@@ -22,16 +22,16 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 <template>
   <Teleport to="body">
     <Transition
-      enter-active-class="tw-transition tw-duration-300 tw-ease-out motion-reduce:tw-transition-none"
-      enter-from-class="tw-opacity-0 tw-translate-y-3"
-      leave-active-class="tw-transition tw-duration-200 tw-ease-in motion-reduce:tw-transition-none"
-      leave-to-class="tw-opacity-0 tw-translate-y-3"
+      enter-active-class="tw:transition tw:duration-300 tw:ease-out tw:motion-reduce:transition-none"
+      enter-from-class="tw:opacity-0 tw:translate-y-3"
+      leave-active-class="tw:transition tw:duration-200 tw:ease-in tw:motion-reduce:transition-none"
+      leave-to-class="tw:opacity-0 tw:translate-y-3"
     >
       <button
         v-if="visible"
         type="button"
         :aria-label="t('ui.backToTop')"
-        class="to-top tw-fixed tw-z-[2200] tw-bottom-[calc(20px+env(safe-area-inset-bottom))] tw-right-[calc(20px+env(safe-area-inset-right))] tw-flex tw-h-12 tw-w-12 tw-items-center tw-justify-center tw-rounded-full tw-border tw-border-solid tw-border-ink tw-bg-paper tw-text-ink tw-transition tw-duration-200 hover:tw-bg-ink hover:tw-text-paper"
+        class="to-top tw:fixed tw:z-[2200] tw:bottom-[calc(20px+env(safe-area-inset-bottom))] tw:right-[calc(20px+env(safe-area-inset-right))] tw:flex tw:h-12 tw:w-12 tw:items-center tw:justify-center tw:rounded-full tw:border tw:border-ink tw:bg-paper tw:text-ink tw:transition tw:duration-200 tw:hover:bg-ink tw:hover:text-paper"
         @click="scrollToTop"
       >
         <v-icon :icon="mdiArrowUp" size="22" />

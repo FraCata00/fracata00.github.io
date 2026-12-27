@@ -19,7 +19,7 @@ The screens are real, except those of the recording analyser and two details, wh
 | Part      | Choice                                                    |
 | --------- | --------------------------------------------------------- |
 | Framework | Vue 3, plain JavaScript                                   |
-| UI        | Vuetify 4 and Tailwind CSS 3 (`tw-` prefix)               |
+| UI        | Vuetify 4 and Tailwind CSS 4 (`tw:` prefix)               |
 | Languages | vue-i18n                                                  |
 | Build     | Vite 8, one prerendered HTML file per page and language   |
 | Hosting   | GitHub Pages, deployed by GitHub Actions                  |

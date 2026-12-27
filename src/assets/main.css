@@ -1,6 +1,30 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Tailwind without its reset, which would clash with the one of Vuetify. It looks
+   for class names in src/, but not in the texts. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(tw);
+@import 'tailwindcss/utilities.css' layer(utilities) source('../') prefix(tw);
+@source not '../data';
+
+/* The variables below, which change with the theme, as Tailwind classes. */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-rule-soft: var(--rule-soft);
+  --color-accent: var(--accent);
+  --color-accent2: var(--accent2);
+  --color-code-bg: var(--code-bg);
+  --color-code-fg: var(--code-fg);
+  --font-serif: var(--serif);
+  --font-sans: var(--sans);
+}
+@theme {
+  /* The links of the fullscreen menu come in one after the other. */
+  --animate-menu-rise: menu-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  @keyframes menu-rise {
+    from { opacity: 0; transform: translateY(18px); }
+  }
+}
 
 :root {
   /* gruvbox, light, on ivory: its own papers are too yellow for a whole page */
@@ -169,11 +193,24 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-soft) transparent; }
   .project + .project::after { display: none; }
 }
 
-a { color: var(--accent); text-decoration: none; }
-a:not(.v-btn):hover { text-decoration: underline; text-underline-offset: 3px; }
+@layer base {
+  a { color: var(--accent); text-decoration: none; }
+  a:not(.v-btn):hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* No single words on the last line, where the browser can avoid them. */
-p, li { text-wrap: pretty; }
+  /* No single words on the last line, where the browser can avoid them. */
+  p, li { text-wrap: pretty; }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85em;
+    background: var(--paper2);
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+  }
+
+  section { padding: clamp(44px, 6vw, 80px) 0; }
+}
 
 /* Visible keyboard focus for links, native buttons and custom controls.
    Vuetify's .v-btn handles its own focus ring, so it's excluded. */
@@ -204,15 +241,6 @@ button:not(.v-btn):focus-visible,
 .skip-link:focus {
   transform: translateY(0);
   text-decoration: none;
-}
-
-code {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.85em;
-  background: var(--paper2);
-  padding: 1px 6px;
-  border-radius: 4px;
-  border: 1px solid var(--rule);
 }
 
 /* The colours of the code, in CodeReveal.vue and in the technical details. */
@@ -246,8 +274,6 @@ h2.display,
 
 /* Only for screen readers. */
 .only-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-section { padding: clamp(44px, 6vw, 80px) 0; }
 
 /* High contrast mode removes backgrounds: the screens and the code need theirs. */
 @media (forced-colors: active) {

@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite'
+import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
 import vuetify from 'vite-plugin-vuetify'
 
@@ -25,6 +26,7 @@ export default defineConfig(({ isSsrBuild }) => ({
   // Only the Composition API of vue-i18n is used: leave the legacy one out of the bundle.
   define: { __VUE_I18N_LEGACY_API__: false },
   plugins: [
+    tailwindcss(),
     vue(),
     vuetify({ autoImport: true }),
   ],

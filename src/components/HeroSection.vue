@@ -1,5 +1,5 @@
 <script setup>
-import { mdiEmailOutline, mdiLinkedin } from '@mdi/js'
+import { mdiArrowDown, mdiLinkedin } from '@mdi/js'
 import { useI18n } from 'vue-i18n'
 import { heroCode } from '../data/code'
 import CodeReveal from './CodeReveal.vue'
@@ -22,8 +22,8 @@ const profile = tm('profile')
         </i18n-t>
       </p>
       <div class="tw:flex tw:flex-wrap tw:gap-3 tw:min-[861px]:justify-end">
-        <v-btn :href="`mailto:${profile.email}`" color="primary" variant="flat" size="large" :prepend-icon="mdiEmailOutline">
-          {{ t('hero.email') }}
+        <v-btn href="#work" color="primary" variant="flat" size="large" :prepend-icon="mdiArrowDown">
+          {{ t('hero.projects') }}
         </v-btn>
         <v-btn :href="profile.linkedin" target="_blank" rel="noopener" variant="outlined" size="large" :prepend-icon="mdiLinkedin">
           LinkedIn

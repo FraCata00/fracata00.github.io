@@ -37,7 +37,7 @@ export const hero = {
   title: "Francesco sviluppa il software dietro a servizi {em}.",
   em: "ricchi di dati",
   lede: "Sono uno sviluppatore full-stack di Torino e lavoro soprattutto con Python e Django. Mi occupo di prodotti che le persone usano ogni giorno, dal database alla web app, fino al telefono che hanno in mano.",
-  email: "Scrivimi",
+  projects: "Guarda i progetti",
   now: "Ho oltre 5 anni di esperienza e lavoro in {company}.",
   drag: "Trascina il confine: a sinistra il codice, a destra quello che vede chi lo usa.",
   note: "Codice e dati inventati",

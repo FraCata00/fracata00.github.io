@@ -40,7 +40,7 @@ export const hero = {
   em: "data-heavy",
   lede: "I'm a full-stack developer in Turin, mostly with Python and Django. I work on products people use every day, from the database to the web app to the phone in their hand.",
   now: "I have 5+ years of experience and work at {company}.",
-  email: "Email me",
+  projects: "See the projects",
   drag: "Drag the divider: code on the left, what people see on the right.",
   note: "Invented code and data",
   slider: "Move the divider between the code and the chart",

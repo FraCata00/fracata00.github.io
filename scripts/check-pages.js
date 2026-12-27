@@ -34,7 +34,7 @@ const FLAT = `
   pre span { display: block }
   .box { display: block !important; height: auto !important }
   .box > * { position: static !important; clip-path: none !important }
-  .handle, .box svg, .field svg, .v-btn__overlay, .v-btn__underlay, .v-chip__underlay { display: none !important }
+  .handle, .box svg, .field svg, .map svg, .v-btn__overlay, .v-btn__underlay, .v-chip__underlay { display: none !important }
 `
 
 const paths = globSync('**/index.html', { cwd: 'dist' })

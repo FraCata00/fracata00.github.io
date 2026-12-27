@@ -6,6 +6,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://francescocataldo.dev/about/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://francescocataldo.dev/work/interpreting-platform/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -29,6 +34,11 @@
     <loc>https://francescocataldo.dev/it/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://francescocataldo.dev/it/about/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://francescocataldo.dev/it/work/interpreting-platform/</loc>

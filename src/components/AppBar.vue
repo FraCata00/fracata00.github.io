@@ -33,33 +33,43 @@ const navItems = [
   { id: 'work', href: `${props.home}#work`, label: t('ui.nav.work') },
   { id: 'toolbox', href: `${props.home}#toolbox`, label: t('ui.nav.toolbox') },
   { id: 'oss', href: `${props.home}#oss`, label: t('ui.nav.oss') },
+  { id: 'about', href: `${props.home}#about`, label: t('ui.nav.about') },
   { id: 'contact', href: '#contact', label: t('ui.nav.contact') },
 ]
 
 // Scroll-spy: highlight the nav item for the section currently near the top.
 const activeId = ref('')
 const visibleIds = new Set()
+let atEnd = false
 let observer = null
+let endObserver = null
+// The first section, in document order, that is in the band. When there is none, such
+// as at the top of the page, nothing is highlighted.
+function highlight() {
+  activeId.value = atEnd ? 'contact' : navItems.find(item => visibleIds.has(item.id))?.id ?? ''
+}
 onMounted(() => {
-  const sections = navItems
-    .map(item => document.getElementById(item.id))
-    .filter(Boolean)
-  if (!sections.length || typeof IntersectionObserver === 'undefined') return
+  if (typeof IntersectionObserver === 'undefined') return
   observer = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
         if (e.isIntersecting) visibleIds.add(e.target.id)
         else visibleIds.delete(e.target.id)
       }
-      // first section (in document order) currently in the band; when none are
-      // (e.g. scrolled back up to the hero/top), clear the highlight entirely
-      const current = navItems.find(item => visibleIds.has(item.id))
-      activeId.value = current ? current.id : ''
+      highlight()
     },
-    // thin detection band just below the app bar
-    { rootMargin: '-78px 0px -75% 0px', threshold: 0 },
+    // Thin band just below the app bar. It starts 2px under the point where a link
+    // stops the page (scroll-padding-top), or the section before would count too.
+    { rootMargin: '-80px 0px -75% 0px' },
   )
-  sections.forEach(s => observer.observe(s))
+  navItems.map(item => document.getElementById(item.id)).filter(Boolean).forEach(s => observer.observe(s))
+
+  // On a tall window the page ends before the contacts reach the band.
+  endObserver = new IntersectionObserver((entries) => {
+    atEnd = entries.at(-1).intersectionRatio >= 0.98
+    highlight()
+  }, { threshold: 0.98 })
+  endObserver.observe(document.getElementById('contact'))
 })
 
 // Fullscreen mobile menu
@@ -87,7 +97,8 @@ watch(open, (isOpen) => {
 onUnmounted(() => {
   window.removeEventListener('keydown', onKey)
   setBackground(false)
-  if (observer) observer.disconnect()
+  observer?.disconnect()
+  endObserver?.disconnect()
 })
 </script>
 

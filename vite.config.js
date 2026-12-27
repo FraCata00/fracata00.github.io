@@ -9,11 +9,12 @@ const caseStudies = ['interpreting-platform', 'interpreter-app', 'monitoring-pla
 // Every HTML page of the site is an entry point.
 const pages = ['', 'it/'].flatMap(lang => [
   `${lang}index.html`,
+  `${lang}about/index.html`,
   ...caseStudies.map(slug => `${lang}work/${slug}/index.html`),
 ])
 
 // The scripts of those pages, built a second time for scripts/prerender.js.
-const scripts = ['main', ...caseStudies].map(name => `src/${name}.js`)
+const scripts = ['main', 'about', ...caseStudies].map(name => `src/${name}.js`)
 
 export default defineConfig(({ isSsrBuild }) => ({
   build: {

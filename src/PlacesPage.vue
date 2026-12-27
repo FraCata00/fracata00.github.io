@@ -77,8 +77,8 @@ const status = computed(() => {
           <div class="tries">
             <button v-for="w in study.search.tries" :key="w" type="button" :aria-pressed="query === w" @click="search(query === w ? '' : w)">{{ w }}</button>
           </div>
+          <p class="hint">{{ study.search.hint }}</p>
           <p class="status" role="status">{{ status }}</p>
-          <p v-if="!word" class="hint">{{ study.search.hint }}</p>
         </div>
 
         <div class="results">
@@ -158,6 +158,7 @@ label { display: block; margin-bottom: 6px; font-weight: 600; }
 .field-search :deep(.v-field--focused) { outline: 3px solid color-mix(in srgb, var(--accent2) 35%, transparent); }
 .field-search :deep(input) { opacity: 1; caret-color: var(--accent2); }
 .field-search :deep(input::placeholder) { color: var(--ink-soft); opacity: 1; }
+.field-search :deep(.v-field__clearable) { overflow: visible; }
 .clear { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; border: 0; background: none; color: var(--ink-soft); cursor: pointer; }
 .clear:hover { color: var(--accent2); }
 .tries { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
@@ -165,7 +166,7 @@ label { display: block; margin-bottom: 6px; font-weight: 600; }
 .tries button:hover { border-color: var(--accent2); }
 .tries [aria-pressed='true'] { border-color: var(--accent2); background: var(--accent2); color: var(--paper); }
 .status { margin-top: 16px; font-weight: 600; }
-.hint { color: var(--ink-soft); }
+.hint { margin-top: 12px; color: var(--ink-soft); }
 /* Room for all the rows: what is below does not move while typing. */
 .results { min-height: 14rem; }
 .results ul { margin-top: 6px; padding: 0; list-style: none; }
@@ -186,8 +187,9 @@ h2 { margin-bottom: 32px; }
 .claim { font-size: clamp(1.1875rem, 2.4vw, 1.5rem); font-weight: 500; line-height: 1.4; }
 .api { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 24px clamp(28px, 5vw, 4rem); }
 /* The address and, under it, its answer. */
-.call { overflow: hidden; border-radius: 10px; background: var(--code-bg); }
-.call a { display: block; position: relative; padding: 14px 48px 14px 20px; border-bottom: 1px solid #3c3836; color: var(--code-fg); font: 0.8438rem/1.65 'JetBrains Mono', monospace; font-variant-ligatures: none; text-decoration: none; }
+.call { border-radius: 10px; background: var(--code-bg); }
+.call a { display: block; position: relative; padding: 14px 48px 14px 20px; border-radius: 10px 10px 0 0; border-bottom: 1px solid #3c3836; color: var(--code-fg); font: 0.8438rem/1.65 'JetBrains Mono', monospace; font-variant-ligatures: none; text-decoration: none; }
+.call :focus-visible { outline-color: #fabd2f; outline-offset: -3px; }
 .call a:hover { background: #282828; }
 .call a span { display: inline-block; }
 .call b { color: #b8bb26; font-weight: 400; }
@@ -195,15 +197,18 @@ h2 { margin-bottom: 32px; }
 .package { max-width: 40rem; margin-top: 24px; }
 .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 24px clamp(28px, 5vw, 4rem); margin-top: 24px; }
 .apps dt { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; line-height: 1.2; text-wrap: balance; }
-.apps dd { margin: 8px 0 0; }
+.apps dd { margin: 8px 0 0; text-wrap: pretty; }
 
-@media (max-width: 860px) {
+/* In rem, so that it also works with a larger text in the browser. */
+@media (max-width: 67rem) {
   .hero { grid-template: none / minmax(0, 1fr); grid-template-areas: 'intro' 'search' 'italy' 'results' 'source'; }
   /* The map and its note are apart, with the results between them. */
   .italy { display: contents; }
   .map { grid-area: italy; width: 100%; max-width: 29rem; margin: 16px auto; }
   .source { grid-area: source; }
   .results { min-height: 0; }
+  /* One or two lines, the map stays where it is. */
+  .status { min-height: 2lh; }
 }
 @media (max-width: 600px) {
   pre { padding: 14px; font-size: 0.8125rem; }

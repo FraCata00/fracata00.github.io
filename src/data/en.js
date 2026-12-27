@@ -693,10 +693,10 @@ export const italianPlaces = {
   actions: PACKAGE_LINKS,
   search: {
     label: "Search a municipality",
-    placeholder: "Type a name",
+    placeholder: "Type an Italian name, like Roma",
     clear: "Clear the search",
     tries: ["roma", "ate", "ago", "asco", "engo"],
-    hint: "Many names tell you where they are: “ate” is mostly in Lombardy.",
+    hint: "Many names tell you where they are: “ate” is mostly in Lombardia. Select a dot to see its name.",
     all: "{n} municipalities, one dot each",
     many: "{n} municipalities.",
     region: "Most common region: {region}, {share}%",
@@ -728,8 +728,8 @@ export const italianPlaces = {
   decisions: [
     {
       title: "An import you can safely repeat",
-      problem: "Municipalities change: they merge, or change name or province.",
-      so: "the import recognises each one by its ISTAT code, updates the existing ones and adds the new ones. If something goes wrong, nothing changes.",
+      problem: "Municipalities change: they merge, or change name, province or even code, as in Sardinia in 2026.",
+      so: "the import looks for each one by its ISTAT code and, if that is new, by the previous one. It updates the existing ones and adds the new ones. If something goes wrong, nothing changes.",
       trade: {
         label: "The cost:",
         text: "abolished municipalities stay in the database, to be handled by hand.",
@@ -770,7 +770,7 @@ export const italianPlaces = {
         },
         {
           k: "Approach",
-          v: "One query loads the existing rows, indexed by ISTAT code. The new ones go through <code>bulk_create</code> and the others through <code>bulk_update</code>, 500 at a time, inside <code>transaction.atomic</code>.",
+          v: "One query loads the existing rows, indexed by ISTAT code. A municipality with a new code is found by the previous one, which is a column of the file. The new ones go through <code>bulk_create</code> and the others through <code>bulk_update</code>, 500 at a time, inside <code>transaction.atomic</code>.",
         },
         {
           k: "Outcome",
@@ -784,7 +784,7 @@ export const italianPlaces = {
         '    new, old = [], []',
         '    <span class="tk">for</span> row <span class="tk">in</span> rows:',
         '        fields = <span class="tf">to_fields</span>(row)',
-        '        comune = known.<span class="tf">get</span>(fields[<span class="ts">"code"</span>])',
+        '        comune = known.<span class="tf">get</span>(fields[<span class="ts">"code"</span>]) <span class="tk">or</span> known.<span class="tf">get</span>(row[<span class="tt">OLD_CODE</span>])',
         '        <span class="tk">if</span> comune <span class="tk">is</span> <span class="tk">None</span>:',
         '            new.<span class="tf">append</span>(<span class="tt">Comune</span>(**fields))',
         '            <span class="tk">continue</span>',

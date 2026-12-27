@@ -462,7 +462,7 @@ export const italianPlaces = {
     placeholder: "Scrivi un nome",
     clear: "Cancella la ricerca",
     tries: en.italianPlaces.search.tries,
-    hint: "Molti nomi dicono da dove vengono: «ate» è soprattutto in Lombardia.",
+    hint: "Molti nomi dicono da dove vengono: «ate» è soprattutto in Lombardia. Scegli un punto per vederne il nome.",
     all: "{n} comuni, un punto per ognuno",
     many: "{n} comuni.",
     region: "Regione più presente: {region}, {share}%",
@@ -494,8 +494,8 @@ export const italianPlaces = {
   decisions: [
     {
       title: "Un import da ripetere senza paura",
-      problem: "I comuni cambiano: si fondono, cambiano nome o provincia.",
-      so: "l'import riconosce ogni comune dal codice ISTAT, aggiorna quelli che ci sono e aggiunge i nuovi. Se qualcosa va storto, non cambia nulla.",
+      problem: "I comuni cambiano: si fondono, cambiano nome, provincia o perfino codice, come in Sardegna nel 2026.",
+      so: "l'import cerca ogni comune con il codice ISTAT e, se è nuovo, con quello precedente. Aggiorna quelli che ci sono e aggiunge i nuovi. Se qualcosa va storto, non cambia nulla.",
       trade: {
         label: "Lo svantaggio:",
         text: "i comuni soppressi restano nel database, da gestire a mano.",

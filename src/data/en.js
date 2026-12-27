@@ -9,7 +9,7 @@ import {
 export const ui = {
   skip: "Skip to content",
   backToTop: "Back to top",
-  nav: { label: "Page sections", work: "Work", toolbox: "Toolbox", oss: "Open source", contact: "Contact" },
+  nav: { label: "Page sections", work: "Work", toolbox: "Toolbox", oss: "Open source", about: "About", contact: "Contact" },
   menu: { label: "Menu", open: "Open menu", close: "Close menu" },
   options: "Open options",
   profiles: "Profiles",
@@ -18,6 +18,7 @@ export const ui = {
     projects: "Selected projects",
     toolbox: "Toolbox",
     openSource: "Open source",
+    about: "About me",
     how: "How it works",
     decisions: "Decisions",
     also: "Also on this project",
@@ -46,6 +47,128 @@ export const hero = {
   chart: "Chart with the readings of five sensors over a month. One reading is outside the limits.",
   flag: "Outside range",
   ticks: ["1 May", "8 May", "15 May", "22 May"],
+};
+
+// The short version on the home page, and the whole story in about/.
+export const about = {
+  text: "I built my first PC at 7, with my dad and my uncle. Today I like to follow things from the database to the screen. I work at Spinforward, on software that people use every day.",
+  more: "Read my story",
+};
+
+export const story = {
+  title: "About me",
+  lede: "Full-stack developer in Turin, with 5+ years of experience. From a PC put together with my family to the software I work on today, and what there is outside work.",
+  chapters: [
+    {
+      when: "Age 7",
+      title: "The first PC",
+      text: ["I built it with my dad and my uncle. The monitor still had a cathode-ray tube. I have been fascinated by computers ever since."],
+    },
+    {
+      when: "First year of high school",
+      title: "The basics of programming",
+      text: ["I first met them at the Carlo Grassi technical school, where I studied computer science and networking."],
+      tags: ["C", "Java", "Networking"],
+    },
+    {
+      when: "After high school",
+      title: "From there to work",
+      text: ["I took a higher technical course as a Cloud Specialist. Then I joined Spinforward as an intern on the backend, and Python and Django became my everyday tools."],
+      tags: ["Python", "Django", "Django REST Framework", "PostgreSQL"],
+    },
+    {
+      when: "Since 2024",
+      title: "Years of work, until it stood on its own",
+      text: [
+        "The platform for interpreters took my colleagues and me years of development, and of mistakes too. I worked mostly on billing, bookings and notifications, from the backend to the web app.",
+        "I knew it was ready when the emergency calls came in, one after the other, and the system held. It is the work I'm most proud of.",
+      ],
+      tags: ["Django", "PostgreSQL", "Celery", "Redis", "Nuxt", "Vuetify"],
+      page: "work/interpreting-platform/",
+    },
+    {
+      when: "Since 2026",
+      title: "From the database to the screen",
+      text: [
+        "I like to know what is behind things, all the way to the moment you see them. That is why I'm proud of the monitoring platform too: it collects millions of readings, and they keep growing.",
+        "There, one of the improvements was to take something away: five database indexes were using space, and no search needed them.",
+      ],
+      tags: ["Django", "PostgreSQL", "Celery", "Redis"],
+      page: "work/monitoring-platform/",
+    },
+    {
+      when: "Today",
+      title: "Same screen, new way of working",
+      text: [
+        "I use Claude Code and its agents a lot. With them I am mostly an analyst and a code reviewer: I study the problem, decide which way to go and review the code they write.",
+        "I can do it because years of experience come first: design patterns, databases, Git, Docker and the stack I use every day at work. Without them I would not know what to correct.",
+        "This site is made this way too. The rules I give the agents are in its repository, and nothing goes online until I merge it.",
+      ],
+      tags: ["Analysis", "Code review", "Claude Code", "Agents", "MCP"],
+    },
+  ],
+  // Songs from Francesco's own playlists, and more by Undergrunn. Link to the songs,
+  // not to the playlists or the profile, which show other people.
+  music: {
+    title: "What's playing",
+    text: "While I code, in the car, or with Oslo in mind: a few songs I love, asked for the way I know best. From Norway, Undergrunn above all.",
+    choose: "Choose the songs",
+    note: "Each song opens on Spotify.",
+    playlists: [
+      {
+        label: "While I code",
+        where: "playlist = 'Chill Music'",
+        songs: [
+          { title: "Arctic", artist: "Sleeping At Last", time: "4:52", id: "2MFSlJ5eg2bPAkjuvqvD7m" },
+          { title: "Experience", artist: "Ludovico Einaudi", time: "5:15", id: "1BncfTJAWxrsxyT9culBrj" },
+          { title: "It's Foggy Today", artist: "Evgeny Grinko", time: "3:05", id: "4Uo0rrBWtQx7brH49gBui7" },
+          { title: "Nuvole Bianche", artist: "Ludovico Einaudi", time: "5:57", id: "3weNRklVDqb4Rr5MhKBR3D" },
+          { title: "Opus 56", artist: "Dustin O'Halloran", time: "4:20", id: "28t6ZAKM9CSsiCQeLpGPDe" },
+          { title: "Una Mattina", artist: "Ludovico Einaudi", time: "3:23", id: "0Dkibk70FDp6t7eOZNemNQ" },
+        ],
+      },
+      {
+        label: "In the car",
+        where: "playlist = 'Roadtrip'",
+        songs: [
+          { title: "Freaks", artist: "Surf Curse", time: "2:27", id: "7EkWXAI1wn8Ii883ecd9xr" },
+          { title: "Ride", artist: "Twenty One Pilots", time: "3:34", id: "2Z8WuEywRWYTKe1NybPQEW" },
+          { title: "Safe And Sound", artist: "Capital Cities", time: "3:12", id: "6Z8R6UsFuGXGtiIxiD8ISb" },
+          { title: "Somebody That I Used To Know", artist: "Gotye, Kimbra", time: "4:04", id: "1qDrWA6lyx8cLECdZE7TV7" },
+          { title: "Walking On A Dream", artist: "Empire Of The Sun", time: "3:18", id: "5r5cp9IpziiIsR6b93vcnQ" },
+          { title: "Wonderwall", artist: "Oasis", time: "4:18", id: "2CT3r93YuSHtm57mjxvjhH" },
+        ],
+      },
+      {
+        label: "From Norway",
+        where: "country = 'Norway'",
+        songs: [
+          { title: "Chanel", artist: "Undergrunn", time: "3:04", id: "7j0uEJjr00KB9IzGjn8Nqc" },
+          { title: "Italia", artist: "Undergrunn", time: "2:50", id: "3h2IRgTZrU4hSNCePszT23" },
+          { title: "Michelin Stjerner", artist: "Undergrunn", time: "3:04", id: "4KjHgPOIsA8LlMwyAJRlfv" },
+          { title: "Sannheten", artist: "Delara", time: "3:29", id: "0JOibKHNTVny3eo1PkroUu" },
+          { title: "Villa Parafina", artist: "Undergrunn", time: "2:37", id: "5YnLvCOziCjEF0OMgOPeq1" },
+          { title: "Zanotti", artist: "Undergrunn", time: "4:26", id: "3nT3EBnBlRgn9X00yrOLHE" },
+        ],
+      },
+    ],
+  },
+  flights: {
+    title: "55 flights",
+    text: [
+      "Between 2025 and 2026 I took 55 flights, most of them to Northern Europe, mainly for love.",
+      "For some periods I lived in Oslo and worked remotely for Spinforward: same projects, same colleagues, a bit more snow.",
+      "On the ground there's the gym, and my Opel Astra GS Line.",
+    ],
+    map: "Map of Europe: choose a city",
+    cities: [
+      { name: "Turin", at: [7.69, 45.07], home: true, when: "Home", text: "Where every trip starts." },
+      { name: "Oslo", at: [10.75, 59.91], when: "2025 and 2026", text: "The city I have flown to most. For some periods it was also home, and my office." },
+      { name: "Stavanger", at: [5.73, 58.97], left: true, when: "August 2025", text: "A few days on the west coast of Norway." },
+      { name: "Frankfurt", at: [8.68, 50.11], stop: true, when: "Stopover", text: "On the way north." },
+      { name: "Amsterdam", at: [4.9, 52.37], left: true, stop: true, when: "Stopover", text: "On the way north." },
+    ],
+  },
 };
 
 export const profile = {

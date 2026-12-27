@@ -42,7 +42,8 @@ npm run images     # draws the social images again
 ## Where things are
 
 ```
-index.html, work/<slug>/      # the English pages
+index.html, about/,
+work/<slug>/                  # the English pages
 it/                           # the same pages in Italian
 public/                       # copied as is: 404 page, sitemap, social images, real screens
 scripts/                      # prerendering, checks, social images
@@ -55,6 +56,7 @@ src/
 ├── i18n.js                   # vue-i18n setup
 ├── mountPage.js              # setup shared by all pages
 ├── main.js, App.vue          # the home page
+├── about.js, AboutPage.vue   # the page about me
 ├── <slug>.js, CaseStudy.vue  # the case studies, which share one template
 ├── components/               # sections, app bar, real and redrawn screens (RealShot, Mock*), divider (CodeReveal)
 └── assets/main.css           # colours and shared styles

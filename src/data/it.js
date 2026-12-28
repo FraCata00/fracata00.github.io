@@ -71,14 +71,14 @@ export const story = {
     {
       when: "Dopo il diploma",
       title: "Da lì al lavoro",
-      text: ["Ho frequentato un ITS come Cloud Specialist. Poi sono entrato in Spinforward con uno stage sul backend, e Python e Django sono diventati i miei strumenti di ogni giorno."],
+      text: ["Ho frequentato un ITS per diventare Cloud Specialist. Nel 2021 sono entrato in Spinforward con uno stage sul backend, e Python e Django sono diventati i miei strumenti di ogni giorno."],
       tags: en.story.chapters[2].tags,
     },
     {
       when: "Dal 2024",
       title: "Anni di lavoro, e poi in piedi",
       text: [
-        "La piattaforma per gli interpreti ha richiesto anni di sviluppo con i miei colleghi, e anche di errori. Io ho lavorato soprattutto su fatturazione, prenotazioni e notifiche, dal backend alla web app.",
+        "La piattaforma per gli interpreti è costata a me e ai miei colleghi anni di sviluppo, e anche di errori. Io ho lavorato soprattutto su fatturazione, prenotazioni e notifiche, dal backend alla web app.",
         "Ho capito che stava in piedi quando sono arrivate le chiamate di emergenza, una dopo l'altra, e il sistema ha retto. È il lavoro di cui vado più fiero.",
       ],
       tags: en.story.chapters[3].tags,
@@ -86,10 +86,10 @@ export const story = {
     },
     {
       when: "Dal 2026",
-      title: "Dal database allo schermo",
+      title: "Che cosa c'è dietro un grafico",
       text: [
-        "Mi piace sapere bene quello che c'è dietro, fino al momento in cui lo vedi. Per questo sono fiero anche della piattaforma di monitoraggio: raccoglie milioni di letture, e continuano ad aumentare.",
-        "Lì una volta il miglioramento è stato togliere: cinque indici del database occupavano spazio e nessuna ricerca li usava.",
+        "Mi piace sapere che cosa c'è dietro le cose, fino al momento in cui le vedi. Per questo sono fiero anche della piattaforma di monitoraggio: raccoglie milioni di letture, e continuano ad aumentare.",
+        "Lì uno dei miglioramenti è stato togliere qualcosa: cinque indici del database occupavano spazio e nessuna ricerca li usava.",
       ],
       tags: en.story.chapters[4].tags,
       page: "work/monitoring-platform/",
@@ -100,7 +100,7 @@ export const story = {
       text: [
         "Uso moltissimo Claude Code e i suoi agenti. Con loro faccio soprattutto l'analista e il code reviewer: studio il problema, decido la strada e rivedo il codice che scrivono.",
         "Posso farlo perché prima vengono gli anni di esperienza: i pattern di sviluppo, i database, Git, Docker e lo stack che uso ogni giorno in azienda. Senza, non saprei cosa correggere.",
-        "Anche questo sito è fatto così. Le regole che do agli agenti sono nel suo repository, e niente va online finché non faccio io il merge.",
+        "Anche questo sito è fatto così. Le regole che do agli agenti sono nel suo repository, e niente va online finché non lo approvo io.",
       ],
       tags: ["Analisi", "Code review", "Claude Code", "Agenti", "MCP"],
     },
@@ -119,7 +119,7 @@ export const story = {
   flights: {
     title: "55 voli",
     text: [
-      "Tra il 2025 e il 2026 ho preso 55 voli, quasi tutti verso il Nord Europa, soprattutto per amore.",
+      "Tra il 2025 e il 2026 ho preso 55 voli, la maggior parte da e per il Nord Europa, soprattutto per amore.",
       "Per alcuni periodi ho vissuto a Oslo, lavorando da remoto per Spinforward: stessi progetti, stessi colleghi, un po' più di neve.",
       "A terra ci sono la palestra e la mia Opel Astra GS Line.",
     ],
@@ -142,7 +142,7 @@ export const projects = [
     ctx: "Piattaforma per servizi di interpretariato · web",
     summary:
       "Un ospedale, un comune o una scuola ha bisogno di un interprete. La piattaforma ne trova uno libero, organizza l'incontro di persona, in video o al telefono, e calcola quanto fatturare al cliente e quanto pagare all'interprete.",
-    part: "Sono la persona che ha contribuito di più nel team, tra backend e web app. Gran parte del codice di fatturazione è mia.",
+    part: "Sono la persona del team che ha contribuito di più, tra backend e web app. Gran parte del codice di fatturazione è mia.",
     built: [
       "Fatturazione per clienti e interpreti, con tariffe che cambiano da contratto a contratto.",
       "Prenotazioni su più date, che l'interprete può accettare dal telefono.",
@@ -157,7 +157,7 @@ export const projects = [
     title: "Il telefono squilla, un interprete risponde",
     ctx: "App di interpretariato telefonico · iOS e Android",
     summary:
-      "Gli interpreti ricevono le chiamate ovunque si trovino. L'app dice quale lingua serve, collega la chiamata e ne conserva lo storico.",
+      "Gli interpreti ricevono le chiamate ovunque si trovino. L'app dice quale lingua serve, collega la chiamata e conserva lo storico delle chiamate.",
     part: "Ci lavoro con un team mobile. Mi concentro sull'interfaccia e sui suoi test. I colleghi hanno realizzato gran parte del sistema che gestisce le chiamate e ne hanno esteso i test.",
     built: [
       "Una sola schermata chiara per tutta la chiamata, dallo squillo alla chiusura.",
@@ -174,7 +174,7 @@ export const projects = [
     ctx: "Piattaforma di monitoraggio strutturale · web",
     summary:
       "I sensori su ponti ed edifici registrano come si comporta una struttura nel tempo. La piattaforma raccoglie le letture, le corregge e le trasforma in grafici che gli ingegneri possono controllare.",
-    part: "Ho realizzato il nucleo del backend: il modello dei dati, le correzioni e la prima API dei grafici. I colleghi hanno realizzato l'interfaccia web, gli allarmi, i report e l'importazione delle letture da file.",
+    part: "Ho realizzato il nucleo del backend, la parte che non si vede: come le letture vengono salvate e corrette, e la prima versione del servizio che invia i dati ai grafici. I colleghi hanno realizzato l'interfaccia web, gli allarmi, i report e l'importazione delle letture da file.",
     built: [
       "Dati dei grafici per sensore e periodo, con esportazione in Excel.",
       "Correzioni che ricalcolano in background le letture passate.",
@@ -193,7 +193,7 @@ export const projects = [
     part: "L'ho progettato e realizzato da solo: l'analisi dell'audio, l'API, la pagina web, i test e la guida.",
     built: [
       "Messaggi registrati riconosciuti dal suono, perché si ripetono.",
-      "Una trascrizione che fa partire la chiamata dalla riga su cui fai clic.",
+      "Una trascrizione che fa sentire la registrazione dalla riga su cui fai clic.",
       "Trascrizione e modello linguistico sul computer, senza servizi esterni.",
     ],
     stack: en.projects[3].stack,
@@ -215,7 +215,7 @@ export const interpretingPlatform = {
     results: ["Fattura cliente", "Compenso interprete"],
     text: "La ricerca parte dagli interpreti più adatti e si allarga un passo alla volta, finché qualcuno accetta.",
   },
-  part: "Sono la persona che ha contribuito di più nel team, tra backend e web app. Ho scritto gran parte della fatturazione, delle prenotazioni su più date, delle notifiche nell'app e della documentazione. I colleghi hanno realizzato le stanze video, la console per le emergenze, l'area formazione e gran parte delle chiamate telefoniche.",
+  part: "Sono la persona del team che ha contribuito di più, tra backend e web app. Ho scritto gran parte della fatturazione, delle prenotazioni su più date, delle notifiche nell'app e della documentazione. I colleghi hanno realizzato le stanze video, la console per le emergenze, l'area formazione e gran parte delle chiamate telefoniche.",
   decisions: [
     {
       title: "Un incontro, due importi",
@@ -229,8 +229,8 @@ export const interpretingPlatform = {
     },
     {
       title: "Anteprima e pagamento, un solo calcolo",
-      problem: "Il pagamento di un cliente riassume quanto deve per un periodo. Prima di crearlo, lo staff controlla un'anteprima.",
-      so: "anteprima e pagamento usano la stessa funzione. Quando il pagamento viene creato, i suoi incontri e le sue chiamate gli vengono collegati in un'unica transazione, così i pagamenti successivi li escludono.",
+      problem: "Il pagamento di un cliente somma quanto il cliente deve per un periodo. Prima di crearlo, lo staff controlla un'anteprima.",
+      so: "anteprima e pagamento usano la stessa funzione. Quando il pagamento viene creato, i suoi incontri e le sue chiamate gli vengono collegati nello stesso passaggio, così i pagamenti successivi li escludono.",
       trade: {
         label: "Lo svantaggio:",
         text: "un pagamento sbagliato non si ricalcola. Lo staff lo elimina, incontri e chiamate tornano liberi, e ne crea uno nuovo.",
@@ -301,7 +301,7 @@ export const monitoringPlatform = {
     {
       title: "Il grafico lo costruisce il database",
       problem: "Un grafico può coprire più sensori per un lungo periodo, con un valore per ogni lettura.",
-      so: "PostgreSQL costruisce ogni serie in JSON, e Python si limita ad arrotondare i valori e a inviarli. Non viene creato un oggetto Django per ogni lettura.",
+      so: "il database prepara i punti di ogni linea, e Python si limita ad arrotondare i valori e a inviarli.",
       trade: {
         label: "Lo svantaggio:",
         text: "l'SQL scritto a mano richiede più attenzione. I nomi dei valori misurati, come media o massimo, entrano nella query, quindi sia l'app sia il database accettano solo nomi semplici.",
@@ -331,7 +331,7 @@ export const interpreterApp = {
   ctx: "App di interpretariato telefonico · iOS e Android · 2026",
   mock: en.interpreterApp.mock,
   summary:
-    "Gli interpreti ricevono le chiamate ovunque si trovino. L'app dice quale lingua serve, collega la chiamata e ne conserva lo storico.",
+    "Gli interpreti ricevono le chiamate ovunque si trovino. L'app dice quale lingua serve, collega la chiamata e conserva lo storico delle chiamate.",
   flow: {
     steps: ["Richiesta", "Squillo", "Accettazione", "Conversazione"],
     results: ["Storico"],
@@ -342,7 +342,7 @@ export const interpreterApp = {
     {
       title: "Una chiamata, due server",
       problem: "L'app è collegata a due server, e la stessa chiamata può arrivare da entrambi nello stesso istante.",
-      so: "la prima che arriva prende il posto e l'altra viene rifiutata. Quando il secondo server annulla la sua copia, la conversazione continua.",
+      so: "la prima che arriva fa squillare il telefono, e l'altra viene rifiutata. Quando il secondo server annulla la sua copia, la conversazione continua.",
       trade: {
         label: "Lo svantaggio:",
         text: "l'app deve distinguere due copie che possono avere lo stesso identificativo.",

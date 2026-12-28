@@ -1,4 +1,4 @@
-// Invented code for the home page, the same in both languages. Lines stay
+// Invented code for the screens, the same in both languages. Lines stay
 // under 39 characters, so that they do not wrap on a phone.
 export const heroCode = `SELECT sensor.name,
        json_agg(

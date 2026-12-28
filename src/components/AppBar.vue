@@ -91,11 +91,22 @@ onMounted(() => {
   narrow.addEventListener('change', onWidth)
 })
 
+function onBrand() {
+  open.value = false
+  // After the page can scroll again.
+  nextTick(scrollToTop)
+}
+
+// Going back can restore the page as it was left, with the menu open.
+function onShow(e) {
+  if (e.persisted) open.value = false
+}
+onMounted(() => window.addEventListener('pageshow', onShow))
+
 function setBackground(isOpen) {
   // lock scroll and keep the keyboard out of the page while the overlay is up
   document.documentElement.style.overflow = isOpen ? 'hidden' : ''
-  const main = document.getElementById('main')
-  if (main) main.inert = isOpen
+  for (const el of document.querySelectorAll('#main, .skip-link, .to-top')) el.inert = isOpen
 }
 watch(open, (isOpen) => {
   setBackground(isOpen)
@@ -108,6 +119,7 @@ watch(open, (isOpen) => {
 })
 onUnmounted(() => {
   narrow?.removeEventListener('change', onWidth)
+  window.removeEventListener('pageshow', onShow)
   window.removeEventListener('keydown', onKey)
   setBackground(false)
   observer?.disconnect()
@@ -119,7 +131,7 @@ onUnmounted(() => {
   <v-app-bar flat color="background" class="appbar" height="62">
     <v-container class="content bar">
       <a v-if="home" class="brand" :href="home">{{ profile.name }} {{ profile.surname }}</a>
-      <button v-else type="button" class="brand" :aria-label="`${profile.name} ${profile.surname}, ${t('ui.backToTop')}`" @click="scrollToTop">
+      <button v-else type="button" class="brand" :aria-label="`${profile.name} ${profile.surname}, ${t('ui.backToTop')}`" @click="onBrand">
         {{ profile.name }} {{ profile.surname }}
       </button>
       <v-chip size="small" variant="tonal" color="primary" label class="otw" :append-icon="mdiPasta">

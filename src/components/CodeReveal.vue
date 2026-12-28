@@ -45,7 +45,12 @@ function follow(e) {
 }
 function onDown(e) {
   // One finger moves the divider; a second one is for zooming.
-  if (e.button || !e.isPrimary) return
+  if (!e.isPrimary) {
+    start = null
+    dragging = false
+    return
+  }
+  if (e.button) return
   // Keeps the native slider from jumping: the whole box is the handle.
   e.preventDefault()
   box.value.setPointerCapture(e.pointerId)

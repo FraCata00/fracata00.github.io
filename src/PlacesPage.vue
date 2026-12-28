@@ -31,7 +31,10 @@ function choose(place) {
   chosen.value = place
 }
 
+// What was typed before the scripts were ready: Vue empties the field when it starts.
+const typed = typeof document === 'undefined' ? '' : document.getElementById('places-search')?.value
 onMounted(async () => {
+  if (typed) search(typed)
   try {
     places.value = await loadPlaces()
   } catch {

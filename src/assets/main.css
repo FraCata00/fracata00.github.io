@@ -302,4 +302,6 @@ h2.display,
 @media print {
   .skip-link, .to-top { display: none !important; }
   .v-app-bar { position: absolute !important; }
+  /* Without background colours, Chrome prints this gradient as white over the screen. */
+  .field .box::after { display: none; }
 }

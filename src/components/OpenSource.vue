@@ -9,7 +9,7 @@ const { t, tm } = useI18n()
 <template>
   <section id="oss" class="band">
     <h2 class="display">{{ t('ui.sections.openSource') }}</h2>
-    <article v-for="o in tm('openSource')" :key="o.title" class="tw:mt-6.5 tw:grid tw:grid-cols-1 tw:gap-x-14 tw:gap-y-3.5 tw:min-[769px]:grid-cols-[1fr_1.35fr]">
+    <article v-for="o in tm('openSource')" :key="o.title" class="tw:mt-6.5 tw:grid tw:grid-cols-1 tw:gap-x-14 tw:gap-y-3.5 tw:min-[769px]:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
       <div>
         <h3 class="tw:text-xl/[1.3] tw:font-semibold">{{ o.title }}</h3>
         <p class="tw:font-medium tw:text-accent2">{{ keepDots(o.tagline) }}</p>

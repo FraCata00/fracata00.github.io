@@ -40,17 +40,17 @@ const palette = ['#fb4934', '#fe8019', '#fabd2f', '#b8bb26', '#8ec07c', '#83a598
 
 <style scoped>
 /* An orange field in the light theme, a dark one in the dark theme. */
-.foot { --band: var(--foot); --rule: color-mix(in srgb, var(--foot-ink) 35%, transparent); --ink-soft: var(--foot-ink); --accent: var(--foot-ink); color: var(--foot-ink); padding: clamp(56px, 7vw, 100px) 0 28px; }
+.foot { --band: var(--foot); --handle: #fe8019; --rule: color-mix(in srgb, var(--foot-ink) 35%, transparent); --ink-soft: var(--foot-ink); --accent: var(--foot-ink); color: var(--foot-ink); padding: clamp(56px, 7vw, 100px) 0 28px; }
 .foot::after { display: none; }
 [data-theme="dark"] .foot { --accent: #fe8019; }
 .foot-title { overflow-wrap: anywhere; font-size: clamp(3rem, 1.5rem + 6vw, 6rem); margin-bottom: clamp(24px, 4vw, 3rem); }
 
-.split { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid var(--rule); border-radius: 8px; background: var(--code-bg); }
-.split pre { display: flex; align-items: center; padding: 18px clamp(18px, 3vw, 2.25rem); color: var(--code-fg); font: clamp(0.75rem, 0.65rem + 0.36vw, 0.9375rem)/1.75 'JetBrains Mono', monospace; font-variant-ligatures: none; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; border: 1px solid var(--rule); border-radius: 8px; background: var(--code-bg); }
+.split pre { overflow: hidden; display: flex; align-items: center; padding: 18px clamp(18px, 3vw, 2.25rem); color: var(--code-fg); font: clamp(0.75rem, 0.65rem + 0.36vw, 0.9375rem)/1.75 'JetBrains Mono', monospace; font-variant-ligatures: none; }
 .split code { all: unset; }
 
-.contacts { padding: 12px 36px; border-left: 3px solid var(--handle); background: var(--paper); color: var(--ink); }
-.contacts a { display: flex; flex-wrap: wrap; align-items: center; min-height: 58px; padding-block: 6px; color: inherit; overflow-wrap: anywhere; }
+.contacts { padding: 12px clamp(18px, 3vw, 2.25rem); border-left: 3px solid var(--handle); background: var(--paper); color: var(--ink); }
+.contacts a { display: flex; flex-wrap: wrap; align-items: center; min-height: 3.625rem; padding-block: 6px; color: inherit; overflow-wrap: anywhere; }
 .contacts a + a { border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
 .contacts a:hover { text-decoration: none; }
 .contacts a:hover b { text-decoration: underline; text-underline-offset: 0.25em; }
@@ -72,8 +72,8 @@ const palette = ['#fb4934', '#fe8019', '#fabd2f', '#b8bb26', '#8ec07c', '#83a598
 }
 /* Not enough room side by side: the code goes above. */
 @media (max-width: 860px) {
-  .split { grid-template-columns: 1fr; }
-  .contacts { padding-inline: clamp(18px, 3vw, 2.25rem); border-top: 3px solid var(--handle); border-left: 0; }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .contacts { border-top: 3px solid var(--handle); border-left: 0; }
 }
 @media (max-width: 600px) {
   .contacts { padding: 6px 14px; }

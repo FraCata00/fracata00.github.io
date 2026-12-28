@@ -46,7 +46,8 @@ defineProps({
 .results { flex: 0 0 auto; display: grid; gap: 10px; }
 .results .step { border-color: var(--accent2); color: var(--accent2); }
 
-@media (max-width: 900px) {
+/* In em, so that large text also gets the column. */
+@media (max-width: 56.25em) {
   .flow { flex-direction: column; align-items: stretch; }
   .flow > li + li::before { top: calc(var(--gap) / -2); left: 50%; content: '↓'; }
   .results { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }

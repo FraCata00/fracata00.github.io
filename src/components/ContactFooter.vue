@@ -20,10 +20,10 @@ const { t, tm } = useI18n()
       </a>
     </div>
 
-    <div class="tw:mt-12 tw:flex tw:flex-wrap tw:justify-between tw:gap-x-5 tw:gap-y-1.5 tw:text-[0.875rem]">
+    <div class="colophon tw:mt-12 tw:flex tw:flex-wrap tw:justify-between tw:gap-x-5 tw:gap-y-1.5 tw:text-[0.875rem]">
       <span v-for="c in tm('ui.colophon')" :key="c">{{ c }}</span>
     </div>
-    <p class="tw:mt-2.5 tw:text-[0.875rem]">{{ t('realScreens.rights') }}</p>
+    <p class="colophon tw:mt-2.5 tw:text-[0.875rem]">{{ t('realScreens.rights') }}</p>
   </footer>
 </template>
 
@@ -37,5 +37,10 @@ const { t, tm } = useI18n()
 /* Room for the back-to-top button. */
 @media (max-width: 1100px) {
   .foot { padding-bottom: 88px; }
+}
+/* On a phone the last lines are one column, and the button stays beside them. */
+@media (max-width: 600px) {
+  .foot { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+  .colophon { flex-direction: column; padding-right: 64px; text-wrap: balance; }
 }
 </style>

@@ -1,5 +1,5 @@
 // Opens every page of dist/ in Chrome and in WebKit, the engine of Safari, or in the
-// browsers listed in ENGINES. It fails if something is wrong:
+// browsers listed in ENGINES, in both themes or in those listed in THEMES. It fails if something is wrong:
 // console messages, accessibility and contrast (axe), content outside the page
 // column. Run it after `npm run build`. Screenshots go in .screenshots/: all of them
 // on your computer, those with a problem on GitHub.
@@ -24,6 +24,7 @@ const BROWSERS = [
   { engine: 'firefox', open: () => firefox.launch(), sizes: [COMPUTER, PHONE] },
 ]
 const ENGINES = (process.env.ENGINES ?? 'chrome,webkit').split(',')
+const THEMES = (process.env.THEMES ?? 'light,dark').split(',')
 
 // axe cannot measure a text over a pseudo-element, a gradient or another layer.
 // This gives the blocks of the page a plain background instead of the one on
@@ -178,14 +179,14 @@ const server = await preview({ logLevel: 'warn' })
 try {
   for (const { engine, open, sizes } of BROWSERS.filter(b => ENGINES.includes(b.engine))) {
     const browser = await open()
-    const views = paths.flatMap(path => sizes.flatMap(size => ['light', 'dark'].map(theme => [path, theme, size])))
+    const views = paths.flatMap(path => sizes.flatMap(size => THEMES.map(theme => [path, theme, size])))
     // A few at a time: the computers of GitHub are small.
     await Promise.all(Array.from({ length: Math.min(4, availableParallelism()) }, async () => {
       while (views.length) await check(browser, engine, ...views.shift())
     }))
     if (paths.includes('it/')) {
-      await Promise.all(['light', 'dark'].map(theme => checkMenus(browser, engine, 'it/', theme)))
-      if (engine === 'chrome') await checkSwipe(browser, 'it/')
+      await Promise.all(THEMES.map(theme => checkMenus(browser, engine, 'it/', theme)))
+      if (engine === 'chrome' && THEMES.includes('light')) await checkSwipe(browser, 'it/')
     }
     await browser.close()
   }

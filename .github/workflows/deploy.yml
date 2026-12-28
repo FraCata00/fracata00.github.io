@@ -41,24 +41,6 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Check the pages in a browser
-        id: check
-        # Uses the Chrome already installed on the runner.
-        run: npm run check
-        env:
-          # The other browsers have their own workflow, browsers.yml.
-          ENGINES: chrome
-        timeout-minutes: 5
-
-      - name: Upload the screenshots
-        if: failure() && steps.check.outcome == 'failure'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: screenshots
-          path: .screenshots
-          include-hidden-files: true
-          retention-days: 7
-
       - name: Upload Pages artifact
         # Only ship the artifact on pushes to main, not on PRs.
         if: github.event_name != 'pull_request'
@@ -66,9 +48,55 @@ jobs:
         with:
           path: dist
 
+  check:
+    name: Check (${{ matrix.theme }})
+    runs-on: ubuntu-latest
+    # Most of the time goes here: each theme on its own computer, at the same time.
+    # Building again takes less than passing the pages from the other job.
+    strategy:
+      fail-fast: false
+      matrix:
+        theme: [light, dark]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Check the pages in a browser
+        id: check
+        # Uses the Chrome already installed on the runner.
+        run: npm run check
+        env:
+          # The other browsers have their own workflow, browsers.yml.
+          ENGINES: chrome
+          THEMES: ${{ matrix.theme }}
+        timeout-minutes: 5
+
+      - name: Upload the screenshots
+        if: failure() && steps.check.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots-${{ matrix.theme }}
+          path: .screenshots
+          include-hidden-files: true
+          retention-days: 7
+
   deploy:
     name: Deploy
-    needs: build
+    needs: [build, check]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:

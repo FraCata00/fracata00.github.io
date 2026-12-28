@@ -34,8 +34,7 @@ export const ui = {
   so: "So",
   details: "Technical details",
   talk: { text: "Let's {em}.", em: "talk" },
-  colophon: ["Francesco · Turin, Italy", "Built with Vue, Vuetify & Tailwind"],
-  colours: "Colours:",
+  colophon: { stack: "Built with", colours: "Colours" },
 };
 
 export const hero = {

@@ -31,8 +31,7 @@ export const ui = {
   so: "Quindi",
   details: "Dettagli tecnici (in inglese)",
   talk: { text: "{em}.", em: "Parliamone" },
-  colophon: ["Francesco · Torino", "Fatto con Vue, Vuetify e Tailwind"],
-  colours: "Colori:",
+  colophon: { stack: "Fatto con", colours: "Colori" },
 };
 
 export const hero = {

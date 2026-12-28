@@ -8,6 +8,8 @@ import { scrollToTop } from '../scrollToTop'
 const props = defineProps({
   // Relative path to the home page; empty on the home page itself.
   home: { type: String, default: '' },
+  // On the About page, whose item in the menu is the page itself.
+  about: Boolean,
 })
 
 const { t, tm } = useI18n()
@@ -32,20 +34,21 @@ const navItems = [
   { id: 'work', href: `${props.home}#work`, label: t('ui.nav.work') },
   { id: 'toolbox', href: `${props.home}#toolbox`, label: t('ui.nav.toolbox') },
   { id: 'oss', href: `${props.home}#oss`, label: t('ui.nav.oss') },
-  { id: 'about', href: `${props.home}#about`, label: t('ui.nav.about') },
+  { id: 'about', href: props.about ? '#main' : `${props.home}#about`, label: t('ui.nav.about') },
   { id: 'contact', href: '#contact', label: t('ui.nav.contact') },
 ]
 
 // Scroll-spy: highlight the nav item for the section currently near the top.
-const activeId = ref('')
+const pageId = props.about ? 'about' : ''
+const activeId = ref(pageId)
 const visibleIds = new Set()
 let atEnd = false
 let observer = null
 let endObserver = null
 // The first section, in document order, that is in the band. When there is none, such
-// as at the top of the page, nothing is highlighted.
+// as at the top of the page, only the item of the page itself is highlighted.
 function highlight() {
-  activeId.value = atEnd ? 'contact' : navItems.find(item => visibleIds.has(item.id))?.id ?? ''
+  activeId.value = atEnd ? 'contact' : navItems.find(item => visibleIds.has(item.id))?.id ?? pageId
 }
 onMounted(() => {
   if (typeof IntersectionObserver === 'undefined') return
@@ -135,7 +138,7 @@ onUnmounted(() => {
         {{ profile.name }} {{ profile.surname }}
       </button>
       <v-chip size="small" variant="tonal" color="primary" label class="otw" :append-icon="mdiPasta">
-        <i>ciao!</i>
+        <i lang="it">ciao!</i>
       </v-chip>
       <nav class="nav-links" :aria-label="t('ui.nav.label')">
         <a
@@ -143,7 +146,7 @@ onUnmounted(() => {
           :key="item.href"
           :href="item.href"
           :class="{ active: activeId === item.id }"
-          :aria-current="activeId === item.id ? 'true' : undefined"
+          :aria-current="activeId === item.id ? (pageId === item.id ? 'page' : 'true') : undefined"
         >{{ item.label }}</a>
       </nav>
       <v-spacer />
@@ -199,7 +202,7 @@ onUnmounted(() => {
             :style="{ animationDelay: `${i * 60 + 90}ms` }"
             class="tw:flex tw:animate-menu-rise tw:items-baseline tw:gap-4 tw:border-b tw:border-rule-soft tw:py-2.5 tw:font-serif tw:text-[clamp(2rem,1rem+7vw,3.25rem)] tw:font-medium tw:leading-[1.06] tw:tracking-[-0.02em] tw:transition-[color,padding] tw:duration-200 tw:hover:pl-2 tw:hover:text-accent tw:active:pl-2 tw:active:text-accent tw:motion-reduce:animate-none"
             :class="activeId === item.id ? 'tw:text-accent tw:pl-2' : 'tw:text-ink'"
-            :aria-current="activeId === item.id ? 'true' : undefined"
+            :aria-current="activeId === item.id ? (pageId === item.id ? 'page' : 'true') : undefined"
             @click="open = false"
           >
             {{ item.label }}
@@ -207,11 +210,9 @@ onUnmounted(() => {
         </nav>
 
         <div class="tw:flex tw:items-center tw:gap-1 tw:border-t tw:border-rule tw:pt-[14px]">
-          <v-btn :icon="themeIcon" variant="text" color="primary"
-            :aria-label="`${t('ui.theme.label')} ${themeLabel}`" @click="cycleMode" />
-          <span class="tw:text-[0.9375rem] tw:capitalize tw:text-ink-soft">
-            {{ themeLabel }}
-          </span>
+          <v-btn class="tw:-ml-2 tw:min-h-12" :prepend-icon="themeIcon" variant="text" color="primary" @click="cycleMode">
+            {{ t('ui.theme.title') }}: {{ themeLabel }}
+          </v-btn>
           <span class="tw:flex-1" />
           <v-btn :icon="mdiLinkedin" variant="text" color="primary" :href="profile.linkedin" target="_blank"
             rel="noopener" aria-label="LinkedIn" />

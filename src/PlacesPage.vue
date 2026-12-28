@@ -47,7 +47,8 @@ const number = n => n.toLocaleString(locale.value, { useGrouping: 'always' })
 const status = computed(() => {
   const say = (key, values = {}) => t(`italianPlaces.search.${key}`, values)
   if (failed.value) return say('failed')
-  if (!places.value.length || !word.value) return say('all', { n: number(7894) })
+  if (!word.value) return say('all', { n: number(7894) })
+  if (!places.value.length) return say('loading')
   const n = found.value.length
   if (!n) return say('none')
   if (n === 1) return `${found.value[0].name}, ${found.value[0].province.region}`
@@ -114,10 +115,10 @@ const status = computed(() => {
 
     <template #how>
       <pre tabindex="0" class="run">$ python manage.py import_istat_data
-<b>Comuni creati: 7894, aggiornati: 0</b>
+<b lang="it">Comuni creati: 7894, aggiornati: 0</b>
 
 $ python manage.py import_istat_data
-<b>Comuni creati: 0, aggiornati: 7894</b></pre>
+<b lang="it">Comuni creati: 0, aggiornati: 7894</b></pre>
       <p class="small">{{ study.runs }}</p>
       <div class="package"><PackageLinks :install="study.install" :actions="study.actions" /></div>
     </template>
@@ -204,6 +205,9 @@ h2 { margin-bottom: 32px; }
 
 /* In rem, so that it also works with a larger text in the browser. */
 @media (max-width: 67rem) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); }
+}
+@media (max-width: 62rem) {
   .hero { grid-template: none / minmax(0, 1fr); grid-template-areas: 'intro' 'search' 'italy' 'results' 'source'; }
   /* The map and its note are apart, with the results between them. */
   .italy { display: contents; }

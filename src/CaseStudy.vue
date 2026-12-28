@@ -9,7 +9,7 @@ import MockRecording from './components/MockRecording.vue'
 import RealShot from './components/RealShot.vue'
 import TechDetails from './components/TechDetails.vue'
 import ContactFooter from './components/ContactFooter.vue'
-import { keepDots } from './keepDots'
+import { keepDots, stackLine } from './keepDots'
 import { shots } from './shots'
 
 // `name` is the key of a case study in data/.
@@ -97,7 +97,7 @@ const mocks = {
       <ul class="marks">
         <li v-for="a in study.also" :key="a">{{ a }}</li>
       </ul>
-      <p class="stack">{{ keepDots(study.stack.join(' · ')) }}</p>
+      <p class="stack">{{ stackLine(study.stack) }}</p>
       <TechDetails :items="study.details" />
     </section>
 

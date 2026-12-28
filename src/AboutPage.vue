@@ -13,7 +13,7 @@ const home = '../'
 </script>
 
 <template>
-  <PageShell :home="home">
+  <PageShell :home="home" about>
     <header class="tw:pt-[clamp(16px,3vw,2rem)] tw:pb-[clamp(40px,5vw,4rem)]">
       <a class="tw:mb-4.5 tw:inline-flex tw:min-h-11 tw:items-center tw:gap-2 tw:font-medium" :href="home"><v-icon :icon="mdiArrowLeft" size="20" />Home</a>
       <h1 class="display tw:mb-5 tw:text-[clamp(2.0625rem,1.0625rem+4.3vw,4.5rem)]">{{ story.title }}</h1>

@@ -286,6 +286,8 @@ h2.display,
 /* High contrast mode removes backgrounds: the screens and the code need theirs. */
 @media (forced-colors: active) {
   .field, .stage { forced-color-adjust: none; }
+  /* The selected option of a group is only a background. */
+  [aria-pressed='true']:not(:focus-visible) { outline: 3px solid Highlight; outline-offset: -3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

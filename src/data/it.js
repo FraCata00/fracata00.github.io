@@ -11,7 +11,7 @@ export const ui = {
   menu: { label: "Menu", open: "Apri il menu", close: "Chiudi il menu" },
   options: "Apri le opzioni",
   profiles: "Profili",
-  theme: { title: "Tema", label: "Cambia tema, attuale:", system: "sistema", light: "chiaro", dark: "scuro" },
+  theme: { title: "Tema", system: "sistema", light: "chiaro", dark: "scuro" },
   sections: {
     projects: "Progetti scelti",
     toolbox: "Strumenti",
@@ -467,6 +467,7 @@ export const italianPlaces = {
     many: "{n} comuni.",
     region: "Regione più presente: {region}, {share}%",
     first: "I primi {rows} di {n}",
+    loading: "Sto caricando i comuni…",
     none: "Nessun comune con questo nome.",
     failed: "La mappa non si è caricata. Ricarica la pagina per riprovare.",
     map: "Mappa dell'Italia fatta di un punto per ogni comune. Quelli trovati dalla ricerca sono accesi.",

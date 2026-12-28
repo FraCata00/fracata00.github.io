@@ -88,6 +88,7 @@ pre {
   font-size: 0.8438rem;
   line-height: 1.6;
   font-family: 'JetBrains Mono', monospace;
+  font-variant-ligatures: none;
   max-width: 100%;
   box-sizing: border-box;
 }

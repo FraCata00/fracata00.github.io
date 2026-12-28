@@ -51,10 +51,11 @@ const m = useI18n().tm('mockPayment')
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  gap: 12px;
   padding: 14px 0 8px;
   border-top: 1px solid var(--rule);
 }
-.total b { font-size: 1.1875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.total b { white-space: nowrap; font-size: 1.1875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 600px) {
   .row { grid-template-columns: 18px minmax(0, 1fr) auto; gap: 2px 12px; }

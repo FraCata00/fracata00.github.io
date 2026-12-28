@@ -7,7 +7,7 @@
 
 <a href="https://francescocataldo.dev"><img src="preview.png" width="49%" alt="Home page, light theme" /></a> <a href="https://francescocataldo.dev"><img src="preview-dark.png" width="49%" alt="Home page, dark theme" /></a>
 
-A static site in English and Italian, with a home page and five case studies:
+A static site in English and Italian, with a home page, an About page and five case studies:
 [an interpreting services platform](https://francescocataldo.dev/work/interpreting-platform/),
 [a phone interpreting app](https://francescocataldo.dev/work/interpreter-app/),
 [a structural monitoring platform](https://francescocataldo.dev/work/monitoring-platform/),

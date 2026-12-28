@@ -9,7 +9,7 @@ A project has a card on the home page (`projects`), for any reader, HR included,
 
 ## 1. Find the work
 
-Read the source repository's documentation, history and code for the topic. Check authorship with `git shortlog -sn --no-merges HEAD -- <paths>` and `git log --author=Francesco`.
+Read the source repository's documentation, history and code for the topic. Check authorship with `git shortlog -sn --no-merges HEAD -- <paths>` and `git log --author=Francesco`. For a decision, run `git blame -w -C` on the lines that implement it: a colleague may have written the rest of the file.
 
 Read the code as it is today, not only the commit messages: every technology and technique you name must be there. Done when every claim you plan to make points to a commit or file by Francesco. Credit the rest to the team, or leave it out.
 
@@ -17,10 +17,10 @@ Read the code as it is today, not only the commit messages: every technology and
 
 Copy the shape of an existing project in `src/data/en.js`, and write the same keys in Italian in `src/data/it.js`. Only `details` stay in English.
 
-- Write short sentences. Outside `details`, use no jargon.
+- Write short sentences. Outside `details`, say what a thing does instead of its technical name: "the database", "in the same step", not "PostgreSQL", "in one transaction". Only `stack` lists technologies, with their official names ("Django REST framework").
 - `part` says what Francesco did and what colleagues did.
 - Each of the `decisions` is a real trade-off: `problem`, `so` (what was done), `trade` (what it cost, or what was left out).
-- `note` says that the screen is redrawn and that code and data are invented.
+- `note` says whether the screen is real or redrawn, and that code and data are invented.
 - In `details`, the `v` of each row is HTML: use only `<code>`. `code` is HTML too: copy the spans of an existing entry, and escape `<`, `>` and `&`.
 - The code behind the screen goes in `src/data/code.js`: 10 to 14 lines, under 39 characters each, or they wrap on a phone. Invent it from the idea, never from the client's code. `src/highlight.js` colours only the keywords it lists: add the new ones.
 
@@ -47,6 +47,8 @@ A new page needs:
 - the slug in `vite.config.js`, both URLs in `public/sitemap.xml`, and a card in `scripts/social-images.js`;
 - `page` in its entry of `projects`.
 
-A new screen is a `Mock*.vue` with invented data; use `MockWindow.vue` for a web app. Add it to `CaseStudy.vue`. If it is the main screen of a project, also add it with its snippet to `ProjectsSection.vue`, and give it a `.hue-<mock>` colour in `main.css`: a gruvbox one that no other project has, with a darker `--field` for the dark theme.
+A real screen, allowed by the rules in `CLAUDE.md`, goes in `public/shots/` and `src/shots.js`. A web page also needs `<file>-small.webp`, a crop for phones: put its edges between the elements, so that every icon, label and value is whole.
+
+A redrawn screen is a `Mock*.vue` with invented data; use `MockWindow.vue` for a web app. Add it to `CaseStudy.vue`. If it is the main screen of a project, also add it with its snippet to `ProjectsSection.vue`, and give it a `.hue-<mock>` colour in `main.css`: a gruvbox one that no other project has, with a darker `--field` for the dark theme.
 
 Run `npm run images`, `npm run build` and `npm run check`. Then, at 390 px, press "Show the code" and open the technical details: the snippet must not wrap, and long code must scroll inside its box.

@@ -2,7 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import * as code from '../data/code'
 import { shots } from '../shots'
-import { keepDots } from '../keepDots'
+import { keepDots, stackLine } from '../keepDots'
 import CodeReveal from './CodeReveal.vue'
 import MockRecording from './MockRecording.vue'
 import RealShot from './RealShot.vue'
@@ -47,7 +47,7 @@ const snippets = {
           <ul class="marks">
             <li v-for="b in p.built" :key="b">{{ b }}</li>
           </ul>
-          <p class="tw:mt-2.5 tw:text-[0.9375rem] tw:text-ink-soft">{{ keepDots(p.stack.join(' · ')) }}</p>
+          <p class="tw:mt-2.5 tw:text-[0.9375rem] tw:text-ink-soft">{{ stackLine(p.stack) }}</p>
         </div>
       </div>
       <TechDetails v-if="p.details" :items="p.details" />

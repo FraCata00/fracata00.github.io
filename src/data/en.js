@@ -14,7 +14,7 @@ export const ui = {
   menu: { label: "Menu", open: "Open menu", close: "Close menu" },
   options: "Open options",
   profiles: "Profiles",
-  theme: { title: "Theme", label: "Switch theme, current:", system: "system", light: "light", dark: "dark" },
+  theme: { title: "Theme", system: "system", light: "light", dark: "dark" },
   sections: {
     projects: "Selected projects",
     toolbox: "Toolbox",
@@ -701,6 +701,7 @@ export const italianPlaces = {
     many: "{n} municipalities.",
     region: "Most common region: {region}, {share}%",
     first: "The first {rows} of {n}",
+    loading: "Loading the municipalities…",
     none: "No municipality with this name.",
     failed: "The map could not load. Reload the page to try again.",
     map: "Map of Italy made of one dot for each municipality. The ones found by the search are lit.",

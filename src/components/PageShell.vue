@@ -7,6 +7,8 @@ import BackToTop from './BackToTop.vue'
 defineProps({
   // Relative path to the home page; empty on the home page itself.
   home: { type: String, default: '' },
+  // On the About page.
+  about: Boolean,
 })
 
 const { t } = useI18n()
@@ -16,7 +18,7 @@ const otherPage = inject('otherPage')
 <template>
   <v-app>
     <a href="#main" class="skip-link">{{ t('ui.skip') }}</a>
-    <AppBar :home="home" />
+    <AppBar :home="home" :about="about" />
     <v-main id="main">
       <!-- Shown by theme-init.js to browsers set to Italian. -->
       <p v-if="otherPage.lang === 'it'" class="suggest" lang="it">

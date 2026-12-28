@@ -13,7 +13,7 @@ export const ui = {
   profiles: "Profili",
   theme: { title: "Tema", system: "sistema", light: "chiaro", dark: "scuro" },
   sections: {
-    projects: "Progetti scelti",
+    projects: "Cinque progetti",
     toolbox: "Strumenti",
     openSource: "Open source",
     about: "Chi sono",

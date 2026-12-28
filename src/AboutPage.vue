@@ -79,7 +79,8 @@ const home = '../'
 
 @media (max-width: 680px) {
   .timeline { --line: 7px; --dot: 0.4em; }
-  .timeline > li { grid-template-columns: 1fr; padding-left: 32px; }
+  .timeline > li { grid-template-columns: minmax(0, 1fr); padding-left: 32px; }
+  .timeline h2 { overflow-wrap: anywhere; }
   .moment { justify-items: start; row-gap: 14px; margin-bottom: 20px; }
   .when { padding-top: 0; font-size: 1.1875rem; }
 }

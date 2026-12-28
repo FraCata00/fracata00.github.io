@@ -1,7 +1,6 @@
 <script setup>
 import { computed, inject, nextTick, ref, watch, onMounted, onUnmounted } from 'vue'
 import { mdiCheck, mdiDotsHorizontal, mdiGithub, mdiLinkedin, mdiMenu, mdiClose, mdiPasta, mdiWeatherSunny, mdiWeatherNight, mdiThemeLightDark } from '@mdi/js'
-import { useDisplay } from 'vuetify'
 import { useI18n } from 'vue-i18n'
 import { useAppTheme } from '../composables/useAppTheme'
 import { scrollToTop } from '../scrollToTop'
@@ -82,9 +81,14 @@ function onKey(e) {
   menuButton.value.$el.focus()
 }
 // Above this width the menu button is hidden, so an open menu could not be closed.
-const { mobile } = useDisplay({ mobileBreakpoint: 861 })
-watch(mobile, (isMobile) => {
-  if (!isMobile) open.value = false
+// Keep it the same as in the style below.
+let narrow = null
+function onWidth(e) {
+  if (!e.matches) open.value = false
+}
+onMounted(() => {
+  narrow = window.matchMedia('(max-width: 53.75em)')
+  narrow.addEventListener('change', onWidth)
 })
 
 function setBackground(isOpen) {
@@ -103,6 +107,7 @@ watch(open, (isOpen) => {
   else window.removeEventListener('keydown', onKey)
 })
 onUnmounted(() => {
+  narrow?.removeEventListener('change', onWidth)
   window.removeEventListener('keydown', onKey)
   setBackground(false)
   observer?.disconnect()
@@ -294,18 +299,20 @@ onUnmounted(() => {
 .otw { margin-left: 12px; }
 .menu-btn { display: none; }
 
-@media (max-width: 960px) {
+/* In em, so that the menu also comes in when the browser's text is large. */
+@media (max-width: 60em) {
   .otw { display: none; }
 }
 
-/* Below 860px the Italian labels no longer fit: switch to the fullscreen menu */
-@media (max-width: 860px) {
+/* Below 860px (53.75em) the Italian labels no longer fit: switch to the fullscreen menu */
+@media (max-width: 53.75em) {
   .nav-links { display: none; }
   .options-btn { display: none; }
   .menu-btn { display: inline-flex; }
 }
 
 @media (max-width: 480px) {
-  .brand { font-size: 1.0625rem; }
+  /* Very large text must leave room for the buttons. */
+  .brand { font-size: min(1.0625rem, 5.4vw); }
 }
 </style>

@@ -16,7 +16,7 @@ export const ui = {
   profiles: "Profiles",
   theme: { title: "Theme", system: "system", light: "light", dark: "dark" },
   sections: {
-    projects: "Selected projects",
+    projects: "Five projects",
     toolbox: "Toolbox",
     openSource: "Open source",
     about: "About me",

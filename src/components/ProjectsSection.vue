@@ -10,6 +10,13 @@ import TechDetails from './TechDetails.vue'
 
 const { t, tm } = useI18n()
 
+// The open source package has its own section, further down.
+const { title, ctx, mock } = tm('italianPlaces')
+const index = [
+  ...tm('projects').map(p => ({ title: p.title, ctx: p.ctx, mock: p.mock, href: `#${p.mock}` })),
+  { title, ctx, mock, href: '#oss' },
+]
+
 const snippets = {
   assignments: code.acceptCode,
   phones: code.callCode,
@@ -20,8 +27,21 @@ const snippets = {
 
 <template>
   <section id="work" class="tw:p-0">
-    <h2 class="only-read">{{ t('ui.sections.projects') }}</h2>
-    <article v-for="p in tm('projects')" :key="p.title" class="project tw:py-[clamp(48px,6vw,5.5rem)]" :class="`hue-${p.mock}`">
+    <!-- With the class of a project, for the line that separates it from the first one. -->
+    <div class="project tw:py-[clamp(48px,6vw,5.5rem)]">
+      <h2 class="display">{{ t('ui.sections.projects') }}</h2>
+      <ul class="index tw:mt-6.5 tw:list-none tw:border-b tw:border-rule">
+        <li v-for="p in index" :key="p.href" :class="`hue-${p.mock}`">
+          <a :href="p.href" class="tw:flex tw:items-baseline tw:gap-4 tw:border-t tw:border-rule tw:py-3.5 tw:text-ink">
+            <span class="tw:flex tw:flex-1 tw:flex-col tw:gap-x-6 tw:gap-y-0.5 tw:min-[64em]:flex-row tw:min-[64em]:items-baseline tw:min-[64em]:justify-between">
+              <b class="tw:font-serif tw:text-[clamp(1.25rem,1.0625rem+0.7vw,1.625rem)] tw:leading-[1.25] tw:font-medium tw:tracking-[-0.02em]">{{ p.title }}</b>
+              <span class="tw:text-[0.9375rem] tw:text-ink-soft">{{ keepDots(p.ctx) }}</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <article v-for="p in tm('projects')" :id="p.mock" :key="p.title" class="project tw:py-[clamp(48px,6vw,5.5rem)]" :class="`hue-${p.mock}`">
       <h3 class="display title tw:max-w-[20ch]">{{ p.title }}</h3>
       <p class="ctx">{{ keepDots(p.ctx) }}</p>
       <p class="lede">{{ p.summary }}</p>
@@ -54,3 +74,10 @@ const snippets = {
     </article>
   </section>
 </template>
+
+<style scoped>
+/* The colour of the project. */
+.index a::before { content: ''; flex: none; width: 0.75rem; height: 0.75rem; border-radius: 3px; background: var(--accent2); }
+.index a:hover { text-decoration: none; }
+.index a:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
+</style>

@@ -69,14 +69,14 @@ export const story = {
     {
       when: "First year of high school",
       title: "The basics of programming",
-      text: ["I first met them at the Carlo Grassi technical school, where I studied computer science and networking."],
+      text: ["I first came across them at the Carlo Grassi technical school, where I studied computer science and networking."],
       tags: ["C", "Java", "Networking"],
     },
     {
       when: "After high school",
       title: "From there to work",
-      text: ["I took a higher technical course as a Cloud Specialist. Then I joined Spinforward as an intern on the backend, and Python and Django became my everyday tools."],
-      tags: ["Python", "Django", "Django REST Framework", "PostgreSQL"],
+      text: ["I took a higher technical course to become a Cloud Specialist. In 2021 I joined Spinforward as an intern on the backend, and Python and Django became my everyday tools."],
+      tags: ["Python", "Django", "Django REST framework", "PostgreSQL"],
     },
     {
       when: "Since 2024",
@@ -90,7 +90,7 @@ export const story = {
     },
     {
       when: "Since 2026",
-      title: "From the database to the screen",
+      title: "What is behind a chart",
       text: [
         "I like to know what is behind things, all the way to the moment you see them. That is why I'm proud of the monitoring platform too: it collects millions of readings, and they keep growing.",
         "There, one of the improvements was to take something away: five database indexes were using space, and no search needed them.",
@@ -104,7 +104,7 @@ export const story = {
       text: [
         "I use Claude Code and its agents a lot. With them I am mostly an analyst and a code reviewer: I study the problem, decide which way to go and review the code they write.",
         "I can do it because years of experience come first: design patterns, databases, Git, Docker and the stack I use every day at work. Without them I would not know what to correct.",
-        "This site is made this way too. The rules I give the agents are in its repository, and nothing goes online until I merge it.",
+        "This site is made this way too. The rules I give the agents are in its repository, and nothing goes online until I approve it.",
       ],
       tags: ["Analysis", "Code review", "Claude Code", "Agents", "MCP"],
     },
@@ -158,7 +158,7 @@ export const story = {
   flights: {
     title: "55 flights",
     text: [
-      "Between 2025 and 2026 I took 55 flights, most of them to Northern Europe, mainly for love.",
+      "Between 2025 and 2026 I took 55 flights, most of them to and from Northern Europe, mainly for love.",
       "For some periods I lived in Oslo and worked remotely for Spinforward: same projects, same colleagues, a bit more snow.",
       "On the ground there's the gym, and my Opel Astra GS Line.",
     ],
@@ -206,7 +206,7 @@ export const projects = [
     title: "The phone rings, an interpreter answers",
     ctx: "Phone interpreting app · iOS and Android",
     summary:
-      "Interpreters take calls wherever they are. The app tells them which language is needed, connects the call and keeps their history.",
+      "Interpreters take calls wherever they are. The app tells them which language is needed, connects the call and keeps a history of their calls.",
     part: "I work on it with a mobile team. My focus is the interface and its tests. Colleagues built most of the calling engine and extended the call tests.",
     built: [
       "One clear screen for the whole call, from ringing to hanging up.",
@@ -223,7 +223,7 @@ export const projects = [
     ctx: "Structural monitoring platform · web",
     summary:
       "Sensors on bridges and buildings record how a structure behaves over time. The platform collects the readings, corrects them and turns them into charts that engineers can check.",
-    part: "I built the core of the backend: the data model, the corrections and the first chart API. Colleagues built the web interface, the alerts, the reports and the import of readings from files.",
+    part: "I built the core of the backend, the part users don't see: how readings are stored and corrected, and the first version of the service that sends data to the charts. Colleagues built the web interface, the alerts, the reports and the import of readings from files.",
     built: [
       "Chart data by sensor and period, with export to Excel.",
       "Corrections that recalculate past readings in the background.",
@@ -242,7 +242,7 @@ export const projects = [
     part: "I designed and built it on my own: the audio analysis, the API, the web page, the tests and the guide.",
     built: [
       "Recorded messages found by their sound, because they repeat.",
-      "A transcript that plays the call from the line you click.",
+      "A transcript that plays the recording from the line you click.",
       "Transcription and language model on the computer, with no outside services.",
     ],
     stack: ["Python", "FastAPI", "faster-whisper", "Nuxt 4"],
@@ -279,8 +279,8 @@ export const interpretingPlatform = {
     },
     {
       title: "Preview and payment, one calculation",
-      problem: "A customer payment adds up what they owe for a period. Before creating it, the staff check a preview.",
-      so: "the preview and the payment use the same function. Creating the payment also links its meetings and calls to it in one transaction, so later payments leave them out.",
+      problem: "A customer payment adds up what the customer owes for a period. Before creating it, the staff check a preview.",
+      so: "the preview and the payment use the same function. Creating the payment also links its meetings and calls to it in the same step, so later payments leave them out.",
       trade: {
         label: "The cost:",
         text: "a wrong payment is not recalculated. The staff delete it, its meetings and calls are free again, and they create a new one.",
@@ -309,7 +309,7 @@ export const interpretingPlatform = {
     "Around 300 automated tests on billing and bookings. I wrote most of the billing ones.",
     "User and developer guides, kept next to the code.",
   ],
-  stack: ["Django", "DRF", "PostgreSQL", "Celery", "Redis", "Nuxt 4", "Vuetify"],
+  stack: ["Django", "Django REST framework", "PostgreSQL", "Celery", "Redis", "Nuxt 4", "Vuetify"],
   details: [
     {
       title: "Billing rules that name what is missing",
@@ -401,7 +401,7 @@ export const monitoringPlatform = {
     {
       title: "Let the database build the chart",
       problem: "A chart can cover several sensors over a long period, with one value for every reading.",
-      so: "PostgreSQL builds each series as JSON, and Python only rounds the values and sends them. No Django object is created for each reading.",
+      so: "the database prepares the points of each line, and Python only rounds the values and sends them.",
       trade: {
         label: "The cost:",
         text: "hand-written SQL needs more care. The names of the measured values, such as mean or maximum, become part of the query, so both the app and the database accept only simple names.",
@@ -422,7 +422,7 @@ export const monitoringPlatform = {
     "I wrote almost half of the automated tests on readings, corrections and charts.",
     "I started the team's log of technical decisions, which records why each choice was made.",
   ],
-  stack: ["Django", "DRF", "PostgreSQL", "Celery", "Redis"],
+  stack: ["Django", "Django REST framework", "PostgreSQL", "Celery", "Redis"],
   details: [
     {
       title: "Finding the right correction",
@@ -458,7 +458,7 @@ export const interpreterApp = {
   ctx: "Phone interpreting app · iOS and Android · 2026",
   mock: "phones",
   summary:
-    "Interpreters take calls wherever they are. The app tells them which language is needed, connects the call and keeps their history.",
+    "Interpreters take calls wherever they are. The app tells them which language is needed, connects the call and keeps a history of their calls.",
   flow: {
     steps: ["Request", "Ringing", "Acceptance", "Conversation"],
     results: ["Call history"],
@@ -469,7 +469,7 @@ export const interpreterApp = {
     {
       title: "One call, two servers",
       problem: "The app is connected to two servers, and the same call can arrive from both at the same moment.",
-      so: "the first copy to arrive takes the place, and the other is rejected. When the second server cancels its copy, the conversation goes on.",
+      so: "the first copy to arrive rings, and the other is rejected. When the second server cancels its copy, the conversation goes on.",
       trade: {
         label: "The cost:",
         text: "the app has to tell apart two copies that may have the same identifier.",
@@ -580,7 +580,7 @@ export const callRecordings = {
       so: "the tool compares the sounds first. Anything heard twice or more is a recorded message.",
       trade: {
         label: "The cost:",
-        text: "a message heard only once looks like a person. That's why “live” is always shown as an estimate, one click away from listening.",
+        text: "a message heard only once looks like a person. That's why “live” is always shown as an estimate, and one click plays the recording.",
       },
     },
     {
@@ -692,7 +692,7 @@ export const italianPlaces = {
   install: INSTALL,
   actions: PACKAGE_LINKS,
   search: {
-    label: "Search a municipality",
+    label: "Search for a municipality",
     placeholder: "Type an Italian name, like Roma",
     clear: "Clear the search",
     tries: ["roma", "ate", "ago", "asco", "engo"],
@@ -868,7 +868,7 @@ export const toolbox = [
     items: [
       "Python",
       "Django",
-      "Django REST Framework",
+      "Django REST framework",
       "Celery",
       "Redis",
       "FastAPI",

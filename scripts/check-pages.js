@@ -1,7 +1,8 @@
 // Opens every page of dist/ in Chrome and in WebKit, the engine of Safari, or in the
 // browsers listed in ENGINES. It fails if something is wrong:
 // console messages, accessibility and contrast (axe), content outside the page
-// column. Run it after `npm run build`. Screenshots go in .screenshots/.
+// column. Run it after `npm run build`. Screenshots go in .screenshots/: all of them
+// on your computer, those with a problem on GitHub.
 //
 //   npx playwright install webkit   once, and after an update of Playwright
 //   npm run check                   every page
@@ -54,22 +55,41 @@ function outsideColumn() {
     .map(e => `${e.tagName.toLowerCase()}.${e.classList[0] ?? ''}`)
 }
 
+// Opens a page and waits until it has loaded everything, also what it asks for after
+// the start, like the map of the municipalities. The "networkidle" of Playwright
+// does the same, but waits half a second every time.
+async function visit(page, path) {
+  const loading = new Set()
+  page.on('request', r => loading.add(r))
+  for (const end of ['requestfinished', 'requestfailed']) page.on(end, r => loading.delete(r))
+  await page.goto(server.resolvedUrls.local[0] + path)
+  for (let quiet = 0; quiet < 3; quiet = loading.size ? 0 : quiet + 1) await page.waitForTimeout(50)
+}
+
+// The screens load when they come near the window: the screenshot needs them all.
+const loadScreens = page => page.$$eval('img', all => Promise.all(all.map((img) => {
+  img.loading = 'eager'
+  return img.decode()
+})))
+
+const shoot = (page, name) => page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true })
+
 async function check(browser, engine, path, theme, [width, height]) {
   const name = `${path.replaceAll('/', '_') || 'home_'}${theme}-${width}-${engine}`
-  const report = text => problems.push(`${name}: ${text}`)
+  let failed = false
+  const report = (text) => {
+    failed = true
+    problems.push(`${name}: ${text}`)
+  }
   // Its own context, so that it is a window and not a tab in the background.
   const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme, reducedMotion: 'reduce' })
   const page = await context.newPage()
   page.on('console', m => report(`console: ${m.text()}`))
   page.on('pageerror', e => report(`error: ${e.message}`))
 
-  await page.goto(server.resolvedUrls.local[0] + path, { waitUntil: 'networkidle' })
-  // The screens load when they come near the window: the screenshot needs them all.
-  await page.$$eval('img', all => Promise.all(all.map((img) => {
-    img.loading = 'eager'
-    return img.decode()
-  })))
-  await page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true })
+  await visit(page, path)
+  await loadScreens(page)
+  if (!process.env.CI) await shoot(page, name)
 
   const outside = await page.evaluate(outsideColumn)
   if (outside.length) report(`outside the column: ${outside.slice(0, 5).join(', ')}`)
@@ -88,6 +108,15 @@ async function check(browser, engine, path, theme, [width, height]) {
     return data.messageKey !== 'elmPartiallyObscured' || !relatedNodes.every(n => document.querySelector(n.target).contains(text))
   }), incomplete.filter(r => r.id === 'color-contrast').flatMap(r => r.nodes))
   if (unknown.length) report(`contrast not measured: ${unknown.map(({ target, any: [{ data, relatedNodes }] }) => `${target} (${data.messageKey} ${relatedNodes.map(n => n.target)})`).join(', ')}`)
+
+  // The screenshots are a third of the time: on GitHub, only of what has a problem.
+  // The page is opened again, because this one is without its backgrounds.
+  if (process.env.CI && failed) {
+    const again = await context.newPage()
+    await visit(again, path)
+    await loadScreens(again)
+    await shoot(again, name)
+  }
   await context.close()
 }
 
@@ -101,7 +130,7 @@ async function checkMenus(browser, engine, path, theme) {
   ]) {
     const report = text => problems.push(`${menu} ${theme}-${engine}: ${text}`)
     const page = await browser.newPage({ viewport: { width, height }, colorScheme: theme, reducedMotion: 'reduce' })
-    await page.goto(server.resolvedUrls.local[0] + path, { waitUntil: 'networkidle' })
+    await visit(page, path)
     await page.locator(button).press('Enter')
     // The menus take a moment to open and to close.
     await page.waitForTimeout(500)
@@ -123,7 +152,7 @@ async function checkMenus(browser, engine, path, theme) {
 // divider. Only Chrome can simulate it.
 async function checkSwipe(browser, path) {
   const page = await browser.newPage({ viewport: { width: PHONE[0], height: PHONE[1] }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' })
-  await page.goto(server.resolvedUrls.local[0] + path, { waitUntil: 'networkidle' })
+  await visit(page, path)
   const cdp = await page.context().newCDPSession(page)
   const box = page.locator('.field .box').first()
   async function dividerAfter(dx, dy) {

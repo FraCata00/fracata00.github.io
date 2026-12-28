@@ -297,3 +297,11 @@ h2.display,
   .lede { font-size: 1.0625rem; }
   .field { padding: 16px; }
 }
+
+/* On paper only the content is useful, and a fixed bar would cover it on every page. */
+@media print {
+  .skip-link, .to-top { display: none !important; }
+  .v-app-bar { position: absolute !important; }
+  /* Without background colours, Chrome prints this gradient as white over the screen. */
+  .field .box::after { display: none; }
+}

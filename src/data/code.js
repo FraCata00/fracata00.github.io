@@ -1,4 +1,4 @@
-// Invented code for the home page, the same in both languages. Lines stay
+// Invented code for the screens, the same in both languages. Lines stay
 // under 39 characters, so that they do not wrap on a phone.
 export const heroCode = `SELECT sensor.name,
        json_agg(
@@ -76,3 +76,9 @@ export const importCode = `def import_places(rows):
     ]
     Place.objects.bulk_create(new)
     update(known, rows)`;
+
+// Behind the contacts, on every page.
+export const contactsCode = `SELECT kind, address
+FROM contacts
+WHERE person = 'francesco'
+ORDER BY kind;`

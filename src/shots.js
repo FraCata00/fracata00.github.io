@@ -10,7 +10,7 @@ export const shots = {
     second: { phones: ['phone-calls', 'phone-in-call'] },
   },
   chart: {
-    main: { file: 'monitoring-chart', size: [1150, 540], small: [530, 405] },
-    second: { file: 'monitoring-readings', size: [1150, 588], small: [520, 356] },
+    main: { file: 'monitoring-chart', size: [1150, 540], small: [540, 400] },
+    second: { file: 'monitoring-readings', size: [1150, 588], small: [518, 356] },
   },
 }

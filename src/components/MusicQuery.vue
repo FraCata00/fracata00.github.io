@@ -42,4 +42,6 @@ LIMIT 6;`))
 <style scoped>
 pre { padding: clamp(18px, 3vw, 1.75rem); background: var(--code-bg); color: var(--code-fg); font: 0.875rem/1.75 'JetBrains Mono', monospace; font-variant-ligatures: none; white-space: pre-wrap; }
 pre code { all: unset; }
+/* Inside the row: the rounded box cuts what is outside. */
+li a:focus-visible { outline-offset: -3px; }
 </style>

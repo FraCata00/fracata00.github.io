@@ -21,7 +21,8 @@ const profile = tm('profile')
           <template #company><a class="tw:underline" :href="profile.companyUrl" target="_blank" rel="noopener">{{ profile.company }}</a></template>
         </i18n-t>
       </p>
-      <div class="tw:flex tw:flex-wrap tw:gap-3 tw:min-[861px]:justify-end">
+      <!-- On a phone the buttons fill the line, like the text and the chart. -->
+      <div class="tw:flex tw:flex-wrap tw:gap-3 tw:max-[600px]:*:grow tw:min-[861px]:justify-end">
         <v-btn href="#work" color="primary" variant="flat" size="large" :prepend-icon="mdiArrowDown">
           {{ t('hero.projects') }}
         </v-btn>

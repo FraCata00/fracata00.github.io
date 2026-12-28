@@ -3,7 +3,7 @@
 // of the spans in the technical details: main.css colours both.
 const KEYWORDS = [
   'def|return|if|not|for|in|raise|class|extends|final|const|required',
-  'SELECT|FROM|JOIN|ON|WHERE|BETWEEN|AND|GROUP|ORDER|BY|AS|LIMIT',
+  'SELECT|UPDATE|SET|ILIKE|FROM|JOIN|ON|WHERE|BETWEEN|AND|GROUP|ORDER|BY|AS|LIMIT',
 ].join('|')
 
 const PATTERN = new RegExp([

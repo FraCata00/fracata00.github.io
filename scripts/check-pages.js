@@ -91,16 +91,23 @@ async function check(browser, engine, path, theme, [width, height]) {
   await context.close()
 }
 
-// The two menus of the home page, opened and closed with the keyboard.
+// The two menus and the search, with a word in it, opened and closed with the keyboard.
 async function checkMenus(browser, engine, path, theme) {
-  for (const [button, menu, [width, height]] of [['.menu-btn', '[role=dialog]', PHONE], ['.options-btn', '.options', COMPUTER]]) {
+  for (const [button, menu, [width, height], word = ''] of [
+    ['.menu-btn', '[role=dialog]', PHONE],
+    ['.options-btn', '.options', COMPUTER],
+    ['.search-btn', '.v-command-palette', PHONE, 'django'],
+    ['.search-field', '.v-command-palette', COMPUTER, 'django'],
+  ]) {
     const report = text => problems.push(`${menu} ${theme}-${engine}: ${text}`)
     const page = await browser.newPage({ viewport: { width, height }, colorScheme: theme, reducedMotion: 'reduce' })
     await page.goto(server.resolvedUrls.local[0] + path, { waitUntil: 'networkidle' })
     await page.locator(button).press('Enter')
     // The menus take a moment to open and to close.
     await page.waitForTimeout(500)
+    await page.keyboard.type(word)
     await page.keyboard.press('ArrowDown')
+    if (word && !await page.locator(`${menu} a[aria-selected=true]`).count()) report(`no result for "${word}"`)
     if (!await page.locator(`${menu} :focus`).count()) report('the focus does not enter the menu')
     await page.evaluate(axe.source)
     const { violations } = await page.evaluate(s => window.axe.run(s), menu)

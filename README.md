@@ -13,7 +13,7 @@ A static site in English and Italian, with a home page, an About page and five c
 [a structural monitoring platform](https://francescocataldo.dev/work/monitoring-platform/),
 [a phone recording analyser](https://francescocataldo.dev/work/call-recordings/) and
 [an open source Django package](https://francescocataldo.dev/work/italian-places/).
-The screens are real, except those of the recording analyser and two details, which are redrawn. Their data is invented. The Django package has a map of the Italian municipalities, with public data from ISTAT (CC BY 4.0). On the home page, a divider shows some invented code behind each screen.
+The screens are real, except those of the recording analyser and two details, which are redrawn. Their data is invented. The Django package has a map of the Italian municipalities, with public data from ISTAT (CC BY 4.0). On the home page, a divider shows some invented code behind each screen. `⌘K`, `Ctrl K` or `/` searches the whole site.
 
 ## Stack
 
@@ -22,6 +22,7 @@ The screens are real, except those of the recording analyser and two details, wh
 | Framework | Vue 3, plain JavaScript                                   |
 | UI        | Vuetify 4 and Tailwind CSS 4 (`tw:` prefix)               |
 | Languages | vue-i18n                                                  |
+| Search    | MiniSearch, in the command palette of Vuetify             |
 | Build     | Vite 8, one prerendered HTML file per page and language   |
 | Hosting   | GitHub Pages, deployed by GitHub Actions                  |
 | Domain    | `francescocataldo.dev`, with the DNS on Cloudflare        |
@@ -55,6 +56,7 @@ src/
 ├── data/comuni.json          # the map of the Django package, written by scripts/comuni.py
 ├── shots.js                  # the real screens of each project
 ├── highlight.js              # colours that code
+├── search.js                 # the search of the site, from the texts in data/
 ├── i18n.js                   # vue-i18n setup
 ├── mountPage.js              # setup shared by all pages
 ├── main.js, App.vue          # the home page

@@ -20,6 +20,7 @@
     "@fontsource/ibm-plex-sans": "^6.0.0",
     "@fontsource/jetbrains-mono": "^6.0.0",
     "@mdi/js": "^7.4.47",
+    "minisearch": "^7.3.0",
     "vue": "^3.5.13",
     "vue-i18n": "^11.6.0",
     "vuetify": "^4.4.2"

@@ -22,7 +22,7 @@ const home = '../'
 
     <section>
       <ol class="timeline" role="list">
-        <li v-for="(c, i) in story.chapters" :key="c.title">
+        <li v-for="(c, i) in story.chapters" :id="`chapter-${i + 1}`" :key="c.title">
           <div class="moment">
             <p class="when display">{{ c.when }}</p>
             <StoryScreen :step="i" />
@@ -39,7 +39,7 @@ const home = '../'
       </ol>
     </section>
 
-    <section class="tw:grid tw:grid-cols-1 tw:gap-x-14 tw:gap-y-6.5 tw:min-[769px]:grid-cols-[1fr_1.35fr]">
+    <section id="music" class="tw:grid tw:grid-cols-1 tw:gap-x-14 tw:gap-y-6.5 tw:min-[769px]:grid-cols-[1fr_1.35fr]">
       <div>
         <h2 class="display tw:mb-5">{{ story.music.title }}</h2>
         <p>{{ story.music.text }}</p>
@@ -47,7 +47,7 @@ const home = '../'
       <MusicQuery />
     </section>
 
-    <section class="band tw:grid tw:grid-cols-1 tw:items-center tw:gap-x-14 tw:gap-y-8 tw:min-[769px]:grid-cols-[1fr_1.35fr]">
+    <section id="flights" class="band tw:grid tw:grid-cols-1 tw:items-center tw:gap-x-14 tw:gap-y-8 tw:min-[769px]:grid-cols-[1fr_1.35fr]">
       <div>
         <h2 class="display tw:mb-5">{{ story.flights.title }}</h2>
         <p v-for="p in story.flights.text" :key="p" class="tw:not-first:mt-4">{{ p }}</p>

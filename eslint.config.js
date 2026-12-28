@@ -22,6 +22,8 @@ export default [
       "vue/html-closing-bracket-newline": "off",
       "vue/first-attribute-linebreak": "off",
       "vue/html-self-closing": "off",
+      // Vuetify has slots with a dot in the name
+      "vue/valid-v-slot": ["error", { allowModifiers: true }],
     },
   },
 ];

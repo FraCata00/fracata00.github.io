@@ -1,6 +1,6 @@
 <script setup>
 import { computed, inject, nextTick, ref, watch, onMounted, onUnmounted } from 'vue'
-import { mdiCheck, mdiDotsHorizontal, mdiGithub, mdiLinkedin, mdiMenu, mdiClose, mdiPasta, mdiWeatherSunny, mdiWeatherNight, mdiThemeLightDark } from '@mdi/js'
+import { mdiCheck, mdiDotsHorizontal, mdiGithub, mdiLinkedin, mdiMagnify, mdiMenu, mdiClose, mdiPasta, mdiTranslate, mdiWeatherSunny, mdiWeatherNight, mdiThemeLightDark } from '@mdi/js'
 import { useI18n } from 'vue-i18n'
 import { useAppTheme } from '../composables/useAppTheme'
 import { scrollToTop } from '../scrollToTop'
@@ -12,9 +12,14 @@ const props = defineProps({
   about: Boolean,
 })
 
+defineEmits(['search'])
+
 const { t, tm } = useI18n()
 const profile = tm('profile')
 const otherPage = inject('otherPage')
+// Only the other language has a link.
+const languages = [{ lang: 'it', name: 'Italiano' }, { lang: 'en', name: 'English' }]
+  .map(l => (l.lang === otherPage.lang ? { ...l, href: otherPage.href } : l))
 
 const { mode, setMode } = useAppTheme()
 
@@ -28,6 +33,12 @@ function cycleMode() {
   const next = themeCycle[(themeCycle.indexOf(mode.value) + 1) % themeCycle.length]
   setMode(next)
 }
+
+// The keys of the search. The page does not know the computer until it is mounted.
+const shortcut = ref('⌘K')
+onMounted(() => {
+  if (!/Mac|iPhone|iPad/.test(navigator.platform)) shortcut.value = 'Ctrl K'
+})
 
 // The contact footer is on every page; the other sections are on the home page.
 const navItems = [
@@ -150,8 +161,11 @@ onUnmounted(() => {
         >{{ item.label }}</a>
       </nav>
       <v-spacer />
-      <a class="lang-switch" :href="otherPage.href" :hreflang="otherPage.lang" :lang="otherPage.lang"
-        :aria-label="otherPage.lang === 'it' ? 'IT, Italiano' : 'EN, English'">{{ otherPage.lang }}</a>
+      <button type="button" class="search-field" aria-keyshortcuts="/ Meta+K Control+K" @click="$emit('search')">
+        {{ t('ui.search.open') }}<kbd aria-hidden="true">{{ shortcut }}</kbd>
+      </button>
+      <v-btn class="search-btn" :icon="mdiMagnify" variant="text" color="primary" :aria-label="t('ui.search.open')"
+        aria-keyshortcuts="/ Meta+K Control+K" @click="open = false; $emit('search')" />
       <v-menu location="bottom end" offset="6" z-index="2460">
         <template #activator="{ props: activator }">
           <v-btn v-bind="activator" class="options-btn" :icon="mdiDotsHorizontal" variant="text" color="primary"
@@ -164,6 +178,12 @@ onUnmounted(() => {
             <v-list-item v-for="m in themeCycle" :key="m" :title="t(`ui.theme.${m}`)" :prepend-icon="themeIcons[m]"
               :append-icon="mode === m ? mdiCheck : undefined" role="menuitemradio" :aria-checked="mode === m"
               @click="setMode(m)" />
+          </div>
+          <div role="group" :aria-label="t('ui.language')">
+            <v-list-subheader aria-hidden="true">{{ t('ui.language') }}</v-list-subheader>
+            <v-list-item v-for="l in languages" :key="l.lang" :title="l.name" :prepend-icon="mdiTranslate"
+              :append-icon="l.href ? undefined : mdiCheck" :href="l.href" :lang="l.lang" :hreflang="l.href && l.lang"
+              role="menuitemradio" :aria-checked="!l.href" />
           </div>
           <div role="group" :aria-label="t('ui.profiles')">
             <v-list-subheader aria-hidden="true">{{ t('ui.profiles') }}</v-list-subheader>
@@ -214,6 +234,8 @@ onUnmounted(() => {
             {{ t('ui.theme.title') }}: {{ themeLabel }}
           </v-btn>
           <span class="tw:flex-1" />
+          <a class="lang-switch" :href="otherPage.href" :hreflang="otherPage.lang" :lang="otherPage.lang"
+            :aria-label="otherPage.lang === 'it' ? 'IT, Italiano' : 'EN, English'">{{ otherPage.lang }}</a>
           <v-btn :icon="mdiLinkedin" variant="text" color="primary" :href="profile.linkedin" target="_blank"
             rel="noopener" aria-label="LinkedIn" />
           <v-btn :icon="mdiGithub" variant="text" color="primary" :href="profile.github" target="_blank"
@@ -312,15 +334,23 @@ onUnmounted(() => {
 .otw { margin-left: 12px; }
 .menu-btn { display: none; }
 
+/* The search looks like the links, with its keys. Next to the menu button it is the lens. */
+.search-btn { display: none; }
+.search-field { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 11px; border: 0; background: none; color: var(--ink); font: 1rem var(--sans); white-space: nowrap; cursor: pointer; }
+.search-field:hover { color: var(--accent); }
+.search-field kbd { min-width: 1.75em; color: var(--ink-soft); font: 0.875rem var(--sans); text-align: start; }
+
 /* In em, so that the menu also comes in when the browser's text is large. */
 @media (max-width: 60em) {
   .otw { display: none; }
+  .nav-links { gap: 0; margin-left: 12px; }
+  .nav-links a { padding-inline: 6px; }
 }
 
 /* Below 860px (53.75em) the Italian labels no longer fit: switch to the fullscreen menu */
 @media (max-width: 53.75em) {
-  .nav-links { display: none; }
-  .options-btn { display: none; }
+  .nav-links, .search-field, .options-btn { display: none; }
+  .search-btn { display: inline-flex; }
   .menu-btn { display: inline-flex; }
 }
 

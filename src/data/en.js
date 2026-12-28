@@ -13,6 +13,7 @@ export const ui = {
   nav: { label: "Page sections", work: "Work", toolbox: "Toolbox", oss: "Open source", about: "About", contact: "Contact" },
   menu: { label: "Menu", open: "Open menu", close: "Close menu" },
   options: "Open options",
+  language: "Language",
   profiles: "Profiles",
   theme: { title: "Theme", system: "system", light: "light", dark: "dark" },
   sections: {
@@ -34,6 +35,28 @@ export const ui = {
   so: "So",
   details: "Technical details",
   talk: { text: "Let's {em}.", em: "talk" },
+  search: {
+    open: "Search",
+    label: "Search the portfolio",
+    placeholder: "A project, a technology, a word",
+    clear: "Close the search",
+    tries: ["invoices", "Flutter", "interpreters", "PostgreSQL", "Oslo"],
+    try: "Try with",
+    none: "Nothing with these words.",
+    one: "1 result",
+    many: "{n} results",
+    kinds: { project: "Project", decision: "Decision", tool: "Toolbox", about: "About me", contact: "Contact", command: "Command" },
+    // `also` has other words that find the command.
+    actions: {
+      light: { title: "Turn on the light", also: "light theme day white" },
+      dark: { title: "Turn off the light", also: "dark theme night black" },
+      system: { title: "Theme of the device", also: "automatic" },
+      lang: { title: "Leggi in italiano", also: "italian language lingua" },
+      email: { title: "Copy my email", also: "contact write mail address" },
+    },
+    copied: "Email copied.",
+    notCopied: "The browser did not allow the copy: {email}",
+  },
   colophon: { stack: "Built with", colours: "Colours" },
 };
 

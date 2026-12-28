@@ -1,5 +1,6 @@
 <script setup>
-import { inject } from 'vue'
+import { defineAsyncComponent, inject, ref, watch } from 'vue'
+import { useHotkey } from 'vuetify'
 import { useI18n } from 'vue-i18n'
 import AppBar from './AppBar.vue'
 import BackToTop from './BackToTop.vue'
@@ -13,12 +14,21 @@ defineProps({
 
 const { t } = useI18n()
 const otherPage = inject('otherPage')
+
+// Loaded the first time it opens: most visits do without.
+const SiteSearch = defineAsyncComponent(() => import('./SiteSearch.vue'))
+const searching = ref(false)
+const searched = ref(false)
+watch(searching, () => { searched.value = true })
+// Ctrl+K where there is no ⌘. On an Italian keyboard the slash needs Shift.
+useHotkey('cmd+k', () => { searching.value = !searching.value }, { inputs: true })
+for (const key of ['/', 'shift+/']) useHotkey(key, () => { searching.value = true })
 </script>
 
 <template>
   <v-app>
     <a href="#main" class="skip-link">{{ t('ui.skip') }}</a>
-    <AppBar :home="home" :about="about" />
+    <AppBar :home="home" :about="about" @search="searching = true" />
     <v-main id="main">
       <!-- Shown by theme-init.js to browsers set to Italian. -->
       <p v-if="otherPage.lang === 'it'" class="suggest" lang="it">
@@ -29,6 +39,7 @@ const otherPage = inject('otherPage')
       </v-container>
     </v-main>
     <BackToTop />
+    <SiteSearch v-if="searched" v-model="searching" :home="home" />
   </v-app>
 </template>
 

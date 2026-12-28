@@ -5,8 +5,8 @@ Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind
 ## Checks
 
 - CI runs `npm run lint`, `npm run build` and `npm run check`. There are no unit tests. A hook runs the lint when you finish a turn.
-- `npm run check`, after a build, opens every page in both themes: in Chrome at five widths, in WebKit (the engine of Safari) at two. Firefox runs only on GitHub, in `browsers.yml`: do not install it on this computer. It fails on console messages, accessibility problems, low contrast and content outside the page column. On the Italian home page it also opens the two menus and, in Chrome, swipes over a screen. `npm run check -- it/work` checks only those pages.
-- After a visible change, run it and look at the screenshots in `.screenshots/`. They do not show the open menu, keyboard focus, large text, printing or the code behind the screens: open those yourself if you changed them.
+- `npm run check`, after a build, opens every page in both themes: in Chrome at five widths, in WebKit (the engine of Safari) at two. Firefox runs only on GitHub, in `browsers.yml`: do not install it on this computer. It fails on console messages, accessibility problems, low contrast and content outside the page column. On the Italian home page it also opens the two menus and the search and, in Chrome, swipes over a screen. `npm run check -- it/work` checks only those pages.
+- After a visible change, run it and look at the screenshots in `.screenshots/`. They do not show the open menu, the search, keyboard focus, large text, printing or the code behind the screens: open those yourself if you changed them.
 - If the first screen changes, replace `preview.png` and `preview-dark.png`: the English home page at 1280×800, for the README.
 
 ## Prerendering
@@ -24,6 +24,7 @@ Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind
 - Use `t()` for single strings and `tm()` for lists and objects. `t()` treats `{`, `}`, `@` and `|` as syntax; `tm()` returns them as they are.
 - The role and stack are repeated in the `<head>` of `index.html` and `it/index.html` (meta tags, JSON-LD) and in `scripts/social-images.js`.
 - Run `npm run images` after a change to the role, a case study title, `src/data/code.js` or the colours. It draws the social images again.
+- `src/search.js` builds the search from these texts, so a changed text needs nothing else. A new kind of content does: add it to `siteEntries`, with an `id` on the page for its link.
 - To add or rewrite a project or a case study, use the `case-study` skill.
 
 ## Styling

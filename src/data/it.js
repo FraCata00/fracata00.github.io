@@ -10,6 +10,7 @@ export const ui = {
   nav: { label: "Sezioni della pagina", work: "Progetti", toolbox: "Strumenti", oss: "Open source", about: "Chi sono", contact: "Contatti" },
   menu: { label: "Menu", open: "Apri il menu", close: "Chiudi il menu" },
   options: "Apri le opzioni",
+  language: "Lingua",
   profiles: "Profili",
   theme: { title: "Tema", system: "sistema", light: "chiaro", dark: "scuro" },
   sections: {
@@ -31,6 +32,27 @@ export const ui = {
   so: "Quindi",
   details: "Dettagli tecnici (in inglese)",
   talk: { text: "{em}.", em: "Parliamone" },
+  search: {
+    open: "Cerca",
+    label: "Cerca nel portfolio",
+    placeholder: "Un progetto, una tecnologia, una parola",
+    clear: "Chiudi la ricerca",
+    tries: ["fatture", "Flutter", "interpreti", "PostgreSQL", "Oslo"],
+    try: "Prova con",
+    none: "Niente con queste parole.",
+    one: "1 risultato",
+    many: "{n} risultati",
+    kinds: { project: "Progetto", decision: "Decisione", tool: "Strumenti", about: "Chi sono", contact: "Contatti", command: "Comando" },
+    actions: {
+      light: { title: "Accendi la luce", also: "tema chiaro giorno bianco light" },
+      dark: { title: "Spegni la luce", also: "tema scuro notte nero dark" },
+      system: { title: "Tema del dispositivo", also: "automatico" },
+      lang: { title: "Read in English", also: "inglese lingua language" },
+      email: { title: "Copia la mia email", also: "contatto scrivere mail indirizzo" },
+    },
+    copied: "Email copiata.",
+    notCopied: "Il browser non ha permesso la copia: {email}",
+  },
   colophon: { stack: "Fatto con", colours: "Colori" },
 };
 

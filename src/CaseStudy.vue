@@ -78,7 +78,7 @@ const mocks = {
 
     <section>
       <h2 class="display">{{ t('ui.sections.decisions') }}</h2>
-      <article v-for="d in study.decisions" :key="d.title" class="decision">
+      <article v-for="(d, i) in study.decisions" :id="`decision-${i + 1}`" :key="d.title" class="decision">
         <h3 class="display">{{ d.title }}</h3>
         <p>{{ d.problem }}</p>
         <p><b>{{ t('ui.so') }}</b> {{ d.so }}</p>

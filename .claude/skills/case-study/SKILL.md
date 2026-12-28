@@ -45,6 +45,7 @@ A new page needs:
 - `work/<slug>/index.html` and `it/work/<slug>/index.html`, copied from another case study, with their own meta tags and `hreflang` links;
 - `src/<slug>.js`, which passes the key of the text to `CaseStudy.vue`;
 - the slug in `vite.config.js`, both URLs in `public/sitemap.xml`, and a card in `scripts/social-images.js`;
+- its key in `STUDIES` of `src/search.js`, for the search;
 - `page` in its entry of `projects`. The index at the top of the projects lists it by itself, but its title says how many there are: update `ui.sections.projects`.
 
 A real screen, allowed by the rules in `CLAUDE.md`, goes in `public/shots/` and `src/shots.js`. A web page also needs `<file>-small.webp`, a crop for phones: put its edges between the elements, so that every icon, label and value is whole.

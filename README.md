@@ -71,8 +71,8 @@ To change a text, edit it in both `src/data/en.js` and `src/data/it.js`.
 
 ## CI and security
 
-- **`deploy.yml`** lints and builds every pull request, then opens the pages in Chrome with `npm run check`. If the check fails, its screenshots are attached to the run. A push to `main` also publishes the site.
-- **`browsers.yml`** does the same check in Firefox and in WebKit, the engine of Safari, on pull requests. It is separate, so that a slow download of the browsers does not delay the site.
+- **`deploy.yml`** lints and builds every pull request, then opens the pages in Chrome with `npm run check`. If the check fails, the screenshots of the pages with a problem are attached to the run. A push to `main` also publishes the site.
+- **`browsers.yml`** does the same check in Firefox and in WebKit, the engine of Safari, at the same time, on pull requests. It is separate, so that a slow download of the browsers does not delay the site.
 - **`security.yml`** runs [Trivy](https://trivy.dev) on pull requests, on `main` and every Monday. It fails on high and critical CVEs in the dependencies, build tools included, and on committed secrets.
 - CodeQL looks for vulnerabilities in the code and in the workflows. It is turned on in the repository settings, so it has no file here.
 - Dependabot proposes updates every month. GitHub Actions must be pinned to a commit SHA, and only those of GitHub and Trivy can run.

@@ -76,3 +76,9 @@ export const importCode = `def import_places(rows):
     ]
     Place.objects.bulk_create(new)
     update(known, rows)`;
+
+// Behind the contacts, on every page.
+export const contactsCode = `SELECT kind, address
+FROM contacts
+WHERE person = 'francesco'
+ORDER BY kind;`

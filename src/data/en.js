@@ -910,21 +910,10 @@ export const openSource = [
   },
 ];
 
+// In the order of the query behind them.
 export const contacts = [
+  { kind: "Email", label: profile.email, href: `mailto:${profile.email}` },
   { kind: "GitHub", label: "@FraCata00", href: "https://github.com/FraCata00" },
-  {
-    kind: "PyPI",
-    label: "FraCata00",
-    href: "https://pypi.org/user/FraCata00/",
-  },
-  {
-    kind: "Email",
-    label: profile.email,
-    href: `mailto:${profile.email}`,
-  },
-  {
-    kind: "LinkedIn",
-    label: "/in/francesco-cataldo",
-    href: "https://www.linkedin.com/in/francesco-cataldo/",
-  },
+  { kind: "LinkedIn", label: "/in/francesco-cataldo", href: "https://www.linkedin.com/in/francesco-cataldo/" },
+  { kind: "PyPI", label: "FraCata00", href: "https://pypi.org/user/FraCata00/" },
 ];

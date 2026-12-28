@@ -6,7 +6,7 @@ Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind
 
 - CI runs `npm run lint`, `npm run build` and `npm run check`. There are no unit tests. A hook runs the lint when you finish a turn.
 - `npm run check`, after a build, opens every page in both themes: in Chrome at five widths, in WebKit (the engine of Safari) at two. Firefox runs only on GitHub, in `browsers.yml`: do not install it on this computer. It fails on console messages, accessibility problems, low contrast and content outside the page column. On the Italian home page it also opens the two menus and, in Chrome, swipes over a screen. `npm run check -- it/work` checks only those pages.
-- After a visible change, run it and look at the screenshots in `.screenshots/`. They do not show the open menu, keyboard focus or the code behind the screens: open those yourself if you changed them.
+- After a visible change, run it and look at the screenshots in `.screenshots/`. They do not show the open menu, keyboard focus, large text, printing or the code behind the screens: open those yourself if you changed them.
 - If the first screen changes, replace `preview.png` and `preview-dark.png`: the English home page at 1280×800, for the README.
 
 ## Prerendering
@@ -32,6 +32,7 @@ Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind
 - Vuetify's utility classes (`d-flex`, `mt-3`, `text-center`) are not loaded, because they were most of the CSS: use the Tailwind ones, with the prefix (`tw:flex`, `tw:hover:underline`).
 - Tailwind is for layout, spacing and simple text. Its colours and fonts are the variables of `main.css`, listed there under `@theme`. Keep in the `<style>` of the component what is long or unusual as a class: animations, pseudo-elements, changes to Vuetify, states of a parent. That CSS wins over the classes, so do not set the same property in both.
 - Above 2200 px the root font size grows, and the whole site with it. Use `rem` for the widths and the large spaces that must grow with the text.
+- Pages must work with the browser's text at 200%. Columns that hold text are `minmax(0, 1fr)`, or a long word pushes the others out of the window, where the page cuts them. Breakpoints that depend on the length of a text are in `em` or `rem`. Test with `Page.setFontSizes` of the DevTools protocol: a font size set on `html` does not move the media queries.
 - Keep the colours calm. Each project has its own, in the `.hue-<mock>` classes. Orange (`--accent`) is for the brand, the navigation and the contacts.
 - Everything stays inside the page column. Only a background colour (`.band`) fills the window.
 - The opening of `CodeReveal.vue` is the only animation that starts by itself. Do not add others.

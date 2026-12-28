@@ -54,8 +54,8 @@ const palette = ['#fb4934', '#fe8019', '#fabd2f', '#b8bb26', '#8ec07c', '#83a598
 @media (max-width: 1100px) {
   .foot { padding-bottom: 88px; }
 }
-/* On a phone the last lines are one column, and the button stays beside them. */
-@media (max-width: 600px) {
+/* With the menu of the phone the last lines are one column, and the button stays beside them. */
+@media (max-width: 53.75em) {
   .foot { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
   .colophon { flex-direction: column; align-items: flex-start; padding-right: 64px; text-wrap: balance; }
   .gruvbox { margin-block: 6px; }

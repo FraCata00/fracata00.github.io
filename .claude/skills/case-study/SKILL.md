@@ -44,7 +44,7 @@ A new page needs:
 
 - `work/<slug>/index.html` and `it/work/<slug>/index.html`, copied from another case study, with their own meta tags and `hreflang` links;
 - `src/<slug>.js`, which passes the key of the text to `CaseStudy.vue`;
-- the slug in `vite.config.js`, both URLs in `public/sitemap.xml`, and a card in `scripts/social-images.js`;
+- the slug in `vite.config.js`, both URLs in `public/sitemap.xml` with the date as `lastmod`, and a card in `scripts/social-images.js`;
 - its key in `STUDIES` of `src/search.js`, for the search;
 - `page` in its entry of `projects`. The index at the top of the projects lists it by itself, but its title says how many there are: update `ui.sections.projects`.
 

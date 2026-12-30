@@ -24,6 +24,7 @@ Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind
 - Use `t()` for single strings and `tm()` for lists and objects. `t()` treats `{`, `}`, `@` and `|` as syntax; `tm()` returns them as they are.
 - The role and stack are repeated in the `<head>` of `index.html` and `it/index.html` (meta tags, JSON-LD) and in `scripts/social-images.js`.
 - Run `npm run images` after a change to the role, a case study title, `src/data/code.js` or the colours. It draws the social images again.
+- When the content of a page changes, update its `lastmod` in `public/sitemap.xml`. Do not change it for style or code alone: Google ignores the dates if they are not true.
 - `src/search.js` builds the search from these texts, so a changed text needs nothing else. A new kind of content does: add it to `siteEntries`, with an `id` on the page for its link.
 - To add or rewrite a project or a case study, use the `case-study` skill.
 

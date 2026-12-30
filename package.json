@@ -11,7 +11,7 @@
     "dev": "vite",
     "build": "vite build && vite build --ssr --outDir dist-ssr --logLevel warn && node scripts/prerender.js",
     "preview": "vite preview",
-    "lint": "eslint . --ext .js,.vue && node scripts/check-i18n.js",
+    "lint": "eslint . --ext .js,.vue && node scripts/check-i18n.js && node scripts/check-sitemap.js",
     "check": "node scripts/check-pages.js",
     "images": "node scripts/social-images.js"
   },

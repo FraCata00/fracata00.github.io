@@ -36,7 +36,7 @@ npm ci
 npm run dev        # development server
 npm run build      # production build in dist/, with prerendered pages
 npm run preview    # serve the production build
-npm run lint       # ESLint, and the same keys in both languages
+npm run lint       # ESLint, the same keys in both languages, and every page in the sitemap
 npm run check      # opens every built page in Chrome and WebKit and looks for problems
 npm run images     # draws the social images again
 ```

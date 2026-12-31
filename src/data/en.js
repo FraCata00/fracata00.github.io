@@ -1,5 +1,6 @@
 import {
   mdiApi,
+  mdiBookOpenPageVariantOutline,
   mdiGithub,
   mdiLanguagePython,
 } from "@mdi/js";
@@ -700,6 +701,11 @@ const PACKAGE_LINKS = [
     icon: mdiGithub,
   },
   {
+    label: "Documentation",
+    href: "https://francescocataldo.dev/django-istat-italian-places/",
+    icon: mdiBookOpenPageVariantOutline,
+  },
+  {
     label: "Try the API",
     href: "https://djangoistat.koyeb.app",
     icon: mdiApi,
@@ -779,9 +785,9 @@ export const italianPlaces = {
     },
   ],
   also: [
-    "The tests run on Python 3.10 to 3.13 and Django 4.2, 5.2 and 6.0.",
+    "The tests run on Python 3.10 to 3.14 and Django 4.2, 5.2, 6.0 and 6.1.",
     "Search puts shorter names first: “roma” finds Rome straight away.",
-    "The public API is a second open source project, with Docker and Swagger documentation.",
+    "The public API is a second open source project, with Docker and a page to try every request.",
   ],
   stack: ["Python", "Django", "Django REST framework", "django-filter", "pytest", "GitHub Actions"],
   details: [

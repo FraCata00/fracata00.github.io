@@ -469,7 +469,8 @@ export const callRecordings = {
   details: en.callRecordings.details,
 };
 
-const PACKAGE_LINKS = [...en.italianPlaces.actions.slice(0, 2), { ...en.italianPlaces.actions[2], label: "Prova l'API" }];
+const [PYPI, GITHUB, DOCS, API] = en.italianPlaces.actions;
+const PACKAGE_LINKS = [PYPI, GITHUB, { ...DOCS, label: "Documentazione" }, { ...API, label: "Prova l'API" }];
 
 export const italianPlaces = {
   title: "Tutti i comuni d'Italia, in\u00a0un\u00a0comando",
@@ -544,9 +545,9 @@ export const italianPlaces = {
     },
   ],
   also: [
-    "I test girano su Python dalla 3.10 alla 3.13 e Django 4.2, 5.2 e 6.0.",
+    "I test girano su Python dalla 3.10 alla 3.14 e Django 4.2, 5.2, 6.0 e 6.1.",
     "La ricerca mette prima i nomi più corti: «roma» trova subito Roma.",
-    "L'API pubblica è un secondo progetto open source, con Docker e documentazione Swagger.",
+    "L'API pubblica è un secondo progetto open source, con Docker e una pagina per provare ogni richiesta.",
   ],
   stack: en.italianPlaces.stack,
   details: en.italianPlaces.details,

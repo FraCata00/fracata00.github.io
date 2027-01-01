@@ -10,7 +10,7 @@ export default [
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",
-      globals: { ...globals.browser },
+      globals: { ...globals.browser, __BUILD_YEAR__: "readonly" },
     },
     rules: {
       "vue/multi-word-component-names": "off",

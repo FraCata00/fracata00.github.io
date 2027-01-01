@@ -25,7 +25,8 @@ export default defineConfig(({ isSsrBuild }) => ({
   },
   ssr: { noExternal: ['vuetify'] },
   // Only the Composition API of vue-i18n is used: leave the legacy one out of the bundle.
-  define: { __VUE_I18N_LEGACY_API__: false },
+  // The year in the footer is fixed at build time, so that the first render matches the prerendered HTML.
+  define: { __VUE_I18N_LEGACY_API__: false, __BUILD_YEAR__: new Date().getFullYear() },
   plugins: [
     tailwindcss(),
     vue(),

@@ -1,4 +1,5 @@
 <script setup>
+import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { contactsCode } from '../data/code'
 import { highlight } from '../highlight'
@@ -8,6 +9,10 @@ const query = highlight(contactsCode)
 
 // The bright colours of gruvbox, in a row as a terminal shows its palette.
 const palette = ['#fb4934', '#fe8019', '#fabd2f', '#b8bb26', '#8ec07c', '#83a598', '#d3869b']
+
+// The prerendered page has the year of the build: the browser updates it after hydration.
+const year = ref(__BUILD_YEAR__)
+onMounted(() => { year.value = new Date().getFullYear() })
 </script>
 
 <template>
@@ -28,6 +33,7 @@ const palette = ['#fb4934', '#fe8019', '#fabd2f', '#b8bb26', '#8ec07c', '#83a598
     </div>
 
     <div class="colophon tw:mt-8 tw:flex tw:flex-wrap tw:items-center tw:gap-x-6">
+      <p>© {{ year }} Francesco Cataldo</p>
       <p>{{ t('ui.colophon.stack') }} Vue, Vuetify, Tailwind</p>
       <a class="tw:inline-flex tw:min-h-11 tw:items-center tw:gap-2.5" href="https://github.com/morhetz/gruvbox" target="_blank" rel="noopener">
         <span>{{ t('ui.colophon.colours') }} <u>gruvbox</u></span>

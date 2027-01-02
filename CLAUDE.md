@@ -54,4 +54,4 @@ Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind
 
 ## Git
 
-Branch from `main` and open a PR. Commits are one line in English, Conventional Commits style. Screenshots for a PR go in `docs/screenshots/<topic>/`, linked by commit SHA; delete those of merged PRs, which keep working from the history.
+Branch from `main` and open a PR. Commits are one line in English, Conventional Commits style. Add screenshots to a PR only when the design or the layout changes. Push them to the `screenshots` branch, in `<topic>/`, and link them by commit SHA. Never merge or delete that branch.

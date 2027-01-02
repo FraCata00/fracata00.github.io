@@ -50,7 +50,7 @@ Francesco Cataldo's portfolio: a static site (Vue 3, vue-i18n, Vuetify, Tailwind
 
 - Keep the repository public and its name unchanged. GitHub Free turns Pages off for a private repository. The name `fracata00.github.io` keeps the redirect from the old address and serves the Glassdeck page at `/glassdeck/`.
 - The domain `francescocataldo.dev` is set in the Pages settings: a `CNAME` file is not needed. Its DNS is on Cloudflare with the proxy off, so that GitHub can renew the certificate. Ignore the Cloudflare notice "Proxying is required for most security and performance features": the proxy could also add scripts that the CSP blocks and a second cache to clear after a deploy.
-- The domain sends no email, and its SPF, DKIM and DMARC records reject all of it. Change them before using an address on it.
+- `hello@francescocataldo.dev` only receives: Cloudflare Email Routing forwards it to Francesco's own mailbox. Keep its MX, SPF and DKIM records, and only one SPF record. DMARC rejects email sent from the domain: to send from it, add the sending service to SPF and DKIM first.
 
 ## Git
 

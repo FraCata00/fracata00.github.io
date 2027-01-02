@@ -24,6 +24,9 @@ const BROWSERS = [
   { engine: 'firefox', open: () => firefox.launch(), sizes: [COMPUTER, PHONE] },
 ]
 const ENGINES = (process.env.ENGINES ?? 'chrome,webkit').split(',')
+for (const engine of ENGINES) {
+  if (!BROWSERS.some(b => b.engine === engine)) throw new Error(`unknown browser in ENGINES: ${engine}`)
+}
 const THEMES = (process.env.THEMES ?? 'light,dark').split(',')
 
 // axe cannot measure a text over a pseudo-element, a gradient or another layer.
@@ -131,6 +134,9 @@ async function checkMenus(browser, engine, path, theme) {
   ]) {
     const report = text => problems.push(`${menu} ${theme}-${engine}: ${text}`)
     const page = await browser.newPage({ viewport: { width, height }, colorScheme: theme, reducedMotion: 'reduce' })
+    // Chrome says it when the search opens, because the button has the focus. It is not a problem.
+    page.on('console', m => m.text().startsWith('Autofocus processing was blocked') || report(`console: ${m.text()}`))
+    page.on('pageerror', e => report(`error: ${e.message}`))
     await visit(page, path)
     await page.locator(button).press('Enter')
     // The menus take a moment to open and to close.

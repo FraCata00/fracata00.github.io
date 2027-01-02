@@ -124,12 +124,12 @@ export const story = {
         "Posso farlo perché prima vengono gli anni di esperienza: i pattern di sviluppo, i database, Git, Docker e lo stack che uso ogni giorno in azienda. Senza, non saprei cosa correggere.",
         "Anche questo sito è fatto così. Le regole che do agli agenti sono nel suo repository, e niente va online finché non lo approvo io.",
       ],
-      tags: ["Analisi", "Code review", "Claude Code", "Agenti", "MCP"],
+      tags: ["Analisi", "Code review", "Claude Code", "Agenti", "AI", "MCP"],
     },
   ],
   music: {
     title: "Quello che suona",
-    text: "Mentre programmo, in macchina o pensando a Oslo: qualche brano che amo, chiesto nel modo che conosco meglio. Dalla Norvegia, soprattutto gli Undergrunn.",
+    text: "Mentre programmo, in macchina o pensando a Oslo: qualche brano che amo, scelto con una query, il modo che conosco meglio. Dalla Norvegia, soprattutto gli Undergrunn.",
     choose: "Scegli i brani",
     note: "Ogni brano si apre su Spotify.",
     playlists: [
@@ -185,7 +185,7 @@ export const projects = [
       "Una sola schermata chiara per tutta la chiamata, dallo squillo alla chiusura.",
       "Home, profilo e storico delle chiamate ridisegnati.",
       "Una guida all'uso per gli interpreti.",
-      "I primi test automatici che fanno chiamate vere su un server di prova.",
+      "I primi test automatici con chiamate vere, fatte da un server di prova a un telefono.",
     ],
     stack: en.projects[1].stack,
     mock: en.projects[1].mock,
@@ -418,14 +418,14 @@ export const callRecordings = {
   flow: {
     steps: ["Registrazione", "Suoni e pause", "Ripetizioni", "Trascrizione", "Controllo dei testi"],
     results: ["Linea del tempo", "Testo da ascoltare"],
-    text: "Un messaggio registrato suona uguale ogni volta. Una persona no.",
+    text: "Un messaggio registrato suona quasi uguale ogni volta. Una persona no.",
   },
   part: "L'ho progettato e realizzato da solo: l'analisi dell'audio, l'API, la pagina web, i test e la guida.",
   decisions: [
     {
       title: "Cercare le ripetizioni, non il significato",
       problem:
-        "Le parole da sole non dicono se a parlare è una persona o una macchina, e trascrivere ore di audio è lento.",
+        "Spesso le parole da sole non bastano per distinguere una persona da una macchina, e trascrivere ore di audio è lento.",
       so: "lo strumento confronta prima i suoni. Quello che si sente due o più volte è un messaggio registrato.",
       trade: {
         label: "Lo svantaggio:",
@@ -444,7 +444,7 @@ export const callRecordings = {
     {
       title: "Nel dubbio, è una persona",
       problem: "Una segreteria si sente una volta sola, ma le sue parole la tradiscono.",
-      so: "un piccolo modello linguistico, facoltativo, legge quei testi. Se non è sicuro deve rispondere «persona», perché perdere una persona è peggio che perdere un messaggio.",
+      so: "un piccolo modello linguistico, facoltativo, legge quei testi. Se non è sicuro deve rispondere «persona», perché scambiare una persona per un messaggio registrato è peggio del contrario.",
       trade: {
         label: "Lo svantaggio:",
         text: "qualche messaggio registrato resta segnato come voce dal vivo.",
@@ -485,7 +485,7 @@ export const italianPlaces = {
     placeholder: "Scrivi un nome",
     clear: "Cancella la ricerca",
     tries: en.italianPlaces.search.tries,
-    hint: "Molti nomi dicono da dove vengono: «ate» è soprattutto in Lombardia. Scegli un punto per vederne il nome.",
+    hint: "Molti nomi fanno capire dove si trova il comune: «ate» è soprattutto in Lombardia. Scegli un punto per vederne il nome.",
     all: "{n} comuni, un punto per ognuno",
     many: "{n} comuni.",
     region: "Regione più presente: {region}, {share}%",
@@ -522,7 +522,7 @@ export const italianPlaces = {
       so: "l'import cerca ogni comune con il codice ISTAT e, se è nuovo, con quello precedente. Aggiorna quelli che ci sono e aggiunge i nuovi. Se qualcosa va storto, non cambia nulla.",
       trade: {
         label: "Lo svantaggio:",
-        text: "i comuni soppressi restano nel database, da gestire a mano.",
+        text: "i comuni e le province soppressi restano nel database, da gestire a mano.",
       },
     },
     {
@@ -602,6 +602,7 @@ export const mockRecording = {
 
 export const realScreens = {
   note: "Schermata vera; codice e dati sono inventati. © Spinforward",
+  noteStudy: "Schermata vera, con dati inventati. © Spinforward",
   rights: "Le schermate dei prodotti sono di Spinforward o dei suoi clienti. La licenza MIT di questo sito non le comprende.",
   assignments: {
     main: "Gli incontri di oggi: orario, ente, lingua e stato",

@@ -13,7 +13,7 @@ A static site in English and Italian, with a home page, an About page and five c
 [a structural monitoring platform](https://francescocataldo.dev/work/monitoring-platform/),
 [a phone recording analyser](https://francescocataldo.dev/work/call-recordings/) and
 [an open source Django package](https://francescocataldo.dev/work/italian-places/).
-The screens are real, except those of the recording analyser and two details, which are redrawn. Their data is invented. The Django package has a map of the Italian municipalities, with public data from ISTAT (CC BY 4.0). On the home page, a divider shows some invented code behind each screen. `⌘K`, `Ctrl K` or `/` searches the whole site.
+The screens are real, except those of the recording analyser and two details, which are redrawn. Their data is invented. The page of the Django package has a map of the Italian municipalities, with public data from ISTAT (CC BY 4.0). On the home page, a divider shows some invented code behind each screen. `⌘K`, `Ctrl K` or `/` searches the whole site.
 
 ## Stack
 

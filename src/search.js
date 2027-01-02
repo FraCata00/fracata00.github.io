@@ -4,10 +4,10 @@ import MiniSearch from 'minisearch'
 // index to download or to keep up to date.
 
 // Without accents and capitals. "fatture" also finds "fattura" and "fatturazione",
-// "invoices" also "invoice".
+// "invoices" also "invoice", "servizio" also "servizi".
 function processTerm(term) {
   const plain = term.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-  return plain.length > 5 ? plain.replace(/(?:[aeio]|s)$/, '') : plain
+  return plain.length > 5 ? plain.replace(/(?:i?[aeio]|e?s)$/, '') : plain
 }
 // The words of a text also have "sql" for PostgreSQL: a search starts from the start of a word.
 function textTerms(word) {

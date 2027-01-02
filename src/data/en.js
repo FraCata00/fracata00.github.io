@@ -204,7 +204,7 @@ export const profile = {
   companyUrl: "https://spinforward.it",
   github: "https://github.com/FraCata00",
   linkedin: "https://www.linkedin.com/in/francesco-cataldo/",
-  email: "francy111200@gmail.com",
+  email: "hello@francescocataldo.dev",
 };
 
 // Projects open the page and are written for any reader. The technical part of

@@ -18,8 +18,9 @@ def accept(booking, interpreter):
     dates = booking.dates.open()
     dates = dates.select_for_update()
 
-    if not all(d.fits(interpreter)
-               for d in dates):
+    if not dates or not all(
+            d.fits(interpreter)
+            for d in dates):
         raise NotAvailable
 
     for date in dates:

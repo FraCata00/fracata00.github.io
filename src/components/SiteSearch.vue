@@ -21,6 +21,12 @@ const icons = { light: mdiWeatherSunny, dark: mdiWeatherNight, system: mdiThemeL
 
 const search = createSearch(tm, props.home, otherPage.lang)
 const query = ref('')
+const input = ref(null)
+// The button of the word disappears: without the focus in the field, the arrows would do nothing.
+function tryWord(word) {
+  query.value = word
+  input.value.focus()
+}
 // The answer of a command, until the next word.
 const done = ref('')
 watch([query, open], () => { done.value = '' })
@@ -54,9 +60,10 @@ async function select({ command, href }, event) {
   // A click follows the link by itself. Enter is pressed in the field.
   else if (event.type === 'keydown') window.open(href, href.startsWith('http') ? '_blank' : '_self', 'noopener')
 }
-// After a command the search stays open: the page changes behind it.
+// After a command the search stays open: the page changes behind it. Not for the other
+// language, or going back would show the search still open.
 function onSelect({ item, preventDefault }) {
-  if (item.command) preventDefault()
+  if (item.command && item.command !== 'lang') preventDefault()
 }
 
 // The search as a query, in the language of the songs and of the footer. A command has its own.
@@ -84,7 +91,7 @@ const QueryLine = {
     <template #input="{ props: field }">
       <div class="search-bar">
         <v-icon :icon="mdiMagnify" />
-        <input v-bind="field" v-model="query" type="text" :aria-label="t('ui.search.label')" :placeholder="t('ui.search.placeholder')"
+        <input ref="input" v-bind="field" v-model="query" type="text" :aria-label="t('ui.search.label')" :placeholder="t('ui.search.placeholder')"
           autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
         <button type="button" class="close" :aria-label="t('ui.search.clear')" @click="open = false"><v-icon :icon="mdiClose" /></button>
       </div>
@@ -94,7 +101,7 @@ const QueryLine = {
       <p class="status" role="status">{{ status }}</p>
       <div v-if="!results.length || !query.trim()" class="tries">
         <span>{{ t('ui.search.try') }}</span>
-        <button v-for="w in tm('ui.search.tries')" :key="w" type="button" @click="query = w">{{ w }}</button>
+        <button v-for="w in tm('ui.search.tries')" :key="w" type="button" @click="tryWord(w)">{{ w }}</button>
       </div>
     </template>
     <!-- The status says it. -->

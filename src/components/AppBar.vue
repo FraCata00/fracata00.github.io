@@ -10,6 +10,8 @@ const props = defineProps({
   home: { type: String, default: '' },
   // On the About page, whose item in the menu is the page itself.
   about: Boolean,
+  // The search is open.
+  searching: Boolean,
 })
 
 defineEmits(['search'])
@@ -105,6 +107,11 @@ onMounted(() => {
   narrow.addEventListener('change', onWidth)
 })
 
+// The search opens also from the keyboard, over the menu.
+watch(() => props.searching, (searching) => {
+  if (searching) open.value = false
+})
+
 function onBrand() {
   open.value = false
   // After the page can scroll again.
@@ -165,7 +172,7 @@ onUnmounted(() => {
         {{ t('ui.search.open') }}<kbd aria-hidden="true">{{ shortcut }}</kbd>
       </button>
       <v-btn class="search-btn" :icon="mdiMagnify" variant="text" color="primary" :aria-label="t('ui.search.open')"
-        aria-keyshortcuts="/ Meta+K Control+K" @click="open = false; $emit('search')" />
+        aria-keyshortcuts="/ Meta+K Control+K" @click="$emit('search')" />
       <v-menu location="bottom end" offset="6" z-index="2460">
         <template #activator="{ props: activator }">
           <v-btn v-bind="activator" class="options-btn" :icon="mdiDotsHorizontal" variant="text" color="primary"
@@ -229,7 +236,7 @@ onUnmounted(() => {
           </a>
         </nav>
 
-        <div class="tw:flex tw:items-center tw:gap-1 tw:border-t tw:border-rule tw:pt-[14px]">
+        <div class="tw:flex tw:flex-wrap tw:items-center tw:gap-1 tw:border-t tw:border-rule tw:pt-[14px]">
           <v-btn class="tw:-ml-2 tw:min-h-12" :prepend-icon="themeIcon" variant="text" color="primary" @click="cycleMode">
             {{ t('ui.theme.title') }}: {{ themeLabel }}
           </v-btn>

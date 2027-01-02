@@ -43,7 +43,7 @@ export const ui = {
     clear: "Close the search",
     tries: ["invoices", "Flutter", "interpreters", "PostgreSQL", "Oslo"],
     try: "Try with",
-    none: "Nothing with these words.",
+    none: "No results for these words.",
     one: "1 result",
     many: "{n} results",
     kinds: { project: "Project", decision: "Decision", tool: "Toolbox", about: "About me", contact: "Contact", command: "Command" },
@@ -51,12 +51,12 @@ export const ui = {
     actions: {
       light: { title: "Turn on the light", also: "light theme day white" },
       dark: { title: "Turn off the light", also: "dark theme night black" },
-      system: { title: "Theme of the device", also: "automatic" },
+      system: { title: "Use the device theme", also: "automatic" },
       lang: { title: "Leggi in italiano", also: "italian language lingua" },
       email: { title: "Copy my email", also: "contact write mail address" },
     },
     copied: "Email copied.",
-    notCopied: "The browser did not allow the copy: {email}",
+    notCopied: "The browser blocked the copy. The address is {email}",
   },
   colophon: { stack: "Built with", colours: "Colours" },
 };
@@ -83,7 +83,7 @@ export const about = {
 
 export const story = {
   title: "About me",
-  lede: "Full-stack developer in Turin, with 5+ years of experience. From a PC put together with my family to the software I work on today, and what there is outside work.",
+  lede: "Full-stack developer in Turin, with 5+ years of experience. From a PC put together with my family to the software I work on today, and my life outside work.",
   chapters: [
     {
       when: "Age 7",
@@ -106,7 +106,7 @@ export const story = {
       when: "Since 2024",
       title: "Years of work, until it stood on its own",
       text: [
-        "The platform for interpreters took my colleagues and me years of development, and of mistakes too. I worked mostly on billing, bookings and notifications, from the backend to the web app.",
+        "The platform for interpreters took my colleagues and me years of work, mistakes included. I worked mostly on billing, bookings and notifications, from the backend to the web app.",
         "I knew it was ready when the emergency calls came in, one after the other, and the system held. It is the work I'm most proud of.",
       ],
       tags: ["Django", "PostgreSQL", "Celery", "Redis", "Nuxt", "Vuetify"],
@@ -130,14 +130,14 @@ export const story = {
         "I can do it because years of experience come first: design patterns, databases, Git, Docker and the stack I use every day at work. Without them I would not know what to correct.",
         "This site is made this way too. The rules I give the agents are in its repository, and nothing goes online until I approve it.",
       ],
-      tags: ["Analysis", "Code review", "Claude Code", "Agents", "MCP"],
+      tags: ["Analysis", "Code review", "Claude Code", "Agents", "AI", "MCP"],
     },
   ],
   // Songs from Francesco's own playlists, and more by Undergrunn. Link to the songs,
   // not to the playlists or the profile, which show other people.
   music: {
     title: "What's playing",
-    text: "While I code, in the car, or with Oslo in mind: a few songs I love, asked for the way I know best. From Norway, Undergrunn above all.",
+    text: "While I code, in the car, or with Oslo in mind: a few songs I love, chosen with a query, the way I know best. From Norway, Undergrunn above all.",
     choose: "Choose the songs",
     note: "Each song opens on Spotify.",
     playlists: [
@@ -236,7 +236,7 @@ export const projects = [
       "One clear screen for the whole call, from ringing to hanging up.",
       "A redesigned home, profile and call history.",
       "A user guide for interpreters.",
-      "The first automated tests that place real calls on a test server.",
+      "The first automated tests with real calls, made by a test server to a phone.",
     ],
     stack: ["Flutter", "Dart", "Patrol"],
     mock: "phones",
@@ -593,14 +593,14 @@ export const callRecordings = {
   flow: {
     steps: ["Recording", "Sounds and pauses", "Repetitions", "Transcription", "Text check"],
     results: ["Timeline", "Transcript"],
-    text: "A recorded message sounds the same every time. A person doesn't.",
+    text: "A recorded message sounds almost the same every time. A person doesn't.",
   },
   part: "I designed and built it on my own: the audio analysis, the API, the web page, the tests and the guide.",
   decisions: [
     {
       title: "Look for repetition, not meaning",
       problem:
-        "Words alone don't tell whether a person or a machine is speaking, and transcribing hours of audio is slow.",
+        "Words alone are often not enough to tell a person from a machine, and transcribing hours of audio is slow.",
       so: "the tool compares the sounds first. Anything heard twice or more is a recorded message.",
       trade: {
         label: "The cost:",
@@ -619,7 +619,7 @@ export const callRecordings = {
     {
       title: "When in doubt, it's a person",
       problem: "A voicemail greeting is heard only once, but its words give it away.",
-      so: "a small, optional language model reads those texts. If unsure it must answer “person”, because missing a person is worse than missing a message.",
+      so: "a small, optional language model reads those texts. If unsure it must answer “person”, because taking a person for a recorded message is worse than the opposite.",
       trade: {
         label: "The cost:",
         text: "some recorded messages stay marked as live.",
@@ -725,7 +725,7 @@ export const italianPlaces = {
     placeholder: "Type an Italian name, like Roma",
     clear: "Clear the search",
     tries: ["roma", "ate", "ago", "asco", "engo"],
-    hint: "Many names tell you where they are: “ate” is mostly in Lombardia. Select a dot to see its name.",
+    hint: "Many names tell you where they are: “ate” is mostly in Lombardy. Select a dot to see its name.",
     all: "{n} municipalities, one dot each",
     many: "{n} municipalities.",
     region: "Most common region: {region}, {share}%",
@@ -739,7 +739,7 @@ export const italianPlaces = {
   runs: "Real output of the command, shortened. It is in Italian.",
   api: {
     title: "The same search, from the API",
-    text: "The package also adds the web addresses to search regions, provinces and municipalities. This one searches “roma”.",
+    text: "The package also adds the web addresses to search regions, provinces and municipalities. This one searches for “roma”.",
     note: "The first result, with its main fields.",
   },
   flow: {
@@ -762,7 +762,7 @@ export const italianPlaces = {
       so: "the import looks for each one by its ISTAT code and, if that is new, by the previous one. It updates the existing ones and adds the new ones. If something goes wrong, nothing changes.",
       trade: {
         label: "The cost:",
-        text: "abolished municipalities stay in the database, to be handled by hand.",
+        text: "abolished municipalities and provinces stay in the database, to be handled by hand.",
       },
     },
     {
@@ -814,7 +814,7 @@ export const italianPlaces = {
         '    new, old = [], []',
         '    <span class="tk">for</span> row <span class="tk">in</span> rows:',
         '        fields = <span class="tf">to_fields</span>(row)',
-        '        comune = known.<span class="tf">get</span>(fields[<span class="ts">"code"</span>]) <span class="tk">or</span> known.<span class="tf">get</span>(row[<span class="tt">OLD_CODE</span>])',
+        '        comune = known.<span class="tf">get</span>(fields[<span class="ts">"code"</span>]) <span class="tk">or</span> known.<span class="tf">get</span>(row[<span class="tt">OLD_CODE</span>].<span class="tf">zfill</span>(<span class="tn">6</span>))',
         '        <span class="tk">if</span> comune <span class="tk">is</span> <span class="tk">None</span>:',
         '            new.<span class="tf">append</span>(<span class="tt">Comune</span>(**fields))',
         '            <span class="tk">continue</span>',
@@ -877,6 +877,8 @@ export const mockRecording = {
 
 export const realScreens = {
   note: "Real screen, in Italian; code and data are invented. © Spinforward",
+  // On the case studies, where the screens have no code behind them.
+  noteStudy: "Real screen, in Italian, with invented data. © Spinforward",
   rights: "The product screens belong to Spinforward or its clients. The MIT licence of this site does not cover them.",
   assignments: {
     main: "Today's meetings: time, organisation, language and status",
@@ -914,7 +916,7 @@ export const toolbox = [
   },
   {
     h: "Web & mobile",
-    items: ["Vue 3", "Nuxt 4", "Vuetify", "vue-i18n", "Flutter / Dart", "Patrol"],
+    items: ["TypeScript", "Vue 3", "Nuxt 4", "Vuetify", "vue-i18n", "Flutter / Dart", "Patrol"],
   },
   {
     h: "Test & ship",

@@ -53,7 +53,7 @@ const mocks = {
               <component :is="mocks[study.mock]" v-else />
             </div>
           </div>
-          <p class="note">{{ real ? t('realScreens.note') : study.note }}</p>
+          <p class="note">{{ real ? t('realScreens.noteStudy') : study.note }}</p>
         </div>
       </slot>
     </header>
@@ -67,7 +67,7 @@ const mocks = {
       <slot name="how" />
       <div v-if="real" class="shot">
         <div class="field"><div><RealShot :shot="real.second" :alt="t(`realScreens.${study.mock}.second`)" /></div></div>
-        <p class="note">{{ t('realScreens.note') }}</p>
+        <p class="note">{{ t('realScreens.noteStudy') }}</p>
       </div>
     </section>
 

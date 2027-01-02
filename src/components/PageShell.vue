@@ -16,10 +16,23 @@ const { t } = useI18n()
 const otherPage = inject('otherPage')
 
 // Loaded the first time it opens: most visits do without.
-const SiteSearch = defineAsyncComponent(() => import('./SiteSearch.vue'))
 const searching = ref(false)
 const searched = ref(false)
-watch(searching, () => { searched.value = true })
+// A failed download, or a file deleted by a new version of the site: the browser does
+// not ask for it again, so the next click reloads the page.
+let broken = false
+const SiteSearch = defineAsyncComponent({
+  loader: () => import('./SiteSearch.vue'),
+  onError(error, retry, fail) {
+    broken = true
+    searching.value = searched.value = false
+    fail()
+  },
+})
+watch(searching, (open) => {
+  if (open && broken) location.reload()
+  else if (open) searched.value = true
+})
 // Ctrl+K where there is no ⌘. On an Italian keyboard the slash needs Shift.
 useHotkey('cmd+k', () => { searching.value = !searching.value }, { inputs: true })
 for (const key of ['/', 'shift+/']) useHotkey(key, () => { searching.value = true })
@@ -28,7 +41,7 @@ for (const key of ['/', 'shift+/']) useHotkey(key, () => { searching.value = tru
 <template>
   <v-app>
     <a href="#main" class="skip-link">{{ t('ui.skip') }}</a>
-    <AppBar :home="home" :about="about" @search="searching = true" />
+    <AppBar :home="home" :about="about" :searching="searching" @search="searching = true" />
     <v-main id="main">
       <!-- Shown by theme-init.js to browsers set to Italian. -->
       <p v-if="otherPage.lang === 'it'" class="suggest" lang="it">

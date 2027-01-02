@@ -5,7 +5,7 @@
 
 The municipalities come from the public API, so from the package itself. Their
 position comes from the boundaries of ISTAT (CC BY 4.0), which the package does not
-have: https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/
+have: https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/
 
     uv run scripts/comuni.py <folder of the unzipped boundaries>
 """

@@ -220,15 +220,18 @@ html { scrollbar-width: thin; scrollbar-color: var(--ink-soft) transparent; }
   section { padding: clamp(44px, 6vw, 5rem) 0; }
 }
 
-/* Visible keyboard focus for links, native buttons and custom controls.
-   Vuetify's .v-btn handles its own focus ring, so it's excluded. */
+/* Visible keyboard focus for links, buttons and custom controls. */
 a:focus-visible,
-button:not(.v-btn):focus-visible,
-[tabindex]:not(.v-btn):focus-visible {
+button:focus-visible,
+[tabindex]:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 3px;
 }
+a:focus-visible,
+button:not(.v-btn):focus-visible,
+[tabindex]:not(.v-btn):focus-visible { border-radius: 3px; }
+/* The ring of Vuetify is too pale, and disappears on a filled button. */
+.v-btn:focus-visible::after { opacity: 0; }
 
 /* Skip-to-content link: visually hidden until focused */
 .skip-link {

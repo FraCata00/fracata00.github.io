@@ -6,6 +6,14 @@ import { renderToString } from 'vue/server-renderer'
 
 const SERVER = 'dist-ssr'
 
+// The fonts of the titles and of the text. The browser would find them only after the
+// CSS, and on a slow network the letters would change two seconds later.
+const fonts = ['fraunces-latin-opsz-normal', 'ibm-plex-sans-latin-400-normal'].map((name) => {
+  const files = globSync(`assets/${name}-*.woff2`, { cwd: 'dist' })
+  if (files.length !== 1) throw new Error(`expected one font ${name}`)
+  return `<link rel="preload" href="/${files[0]}" as="font" type="font/woff2" crossorigin>\n`
+}).join('')
+
 for (const file of globSync('**/index.html', { cwd: 'dist' })) {
   const source = readFileSync(file, 'utf8')
   const find = (pattern) => {
@@ -29,7 +37,7 @@ for (const file of globSync('**/index.html', { cwd: 'dist' })) {
     page = page.replace(marker, () => text)
   }
   // Vuetify finds its style by this id and reuses it.
-  insert('</head>', `<style id="vuetify-theme-stylesheet">${css}</style>\n</head>`)
+  insert('</head>', `${fonts}<style id="vuetify-theme-stylesheet">${css}</style>\n</head>`)
   // The mobile menu is a teleport to the body: Vue needs its place to hydrate it.
   insert('<body>', `<body>${context.teleports?.body ?? ''}`)
   insert('<div id="app"></div>', `<div id="app">${html}</div>`)
